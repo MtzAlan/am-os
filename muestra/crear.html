@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crear muestra · AFM</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:#f2f2f7;color:#0f172a}
+main{max-width:560px;margin:0 auto;padding:28px 18px}h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}p{color:#64748b;margin:0 0 20px}
+form{background:#fff;border-radius:20px;padding:20px;display:grid;gap:14px;box-shadow:0 10px 30px -20px rgba(0,0,0,.3)}
+label{font-size:13px;font-weight:600;color:#64748b;display:grid;gap:6px}input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:12px;width:100%}
+.out{margin-top:18px;background:#fff;border-radius:20px;padding:20px;display:none;gap:12px}.out.on{display:grid}
+.link{word-break:break-all;font-size:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}button,a.b{flex:1;font:inherit;font-weight:600;font-size:15px;padding:13px 16px;border-radius:999px;border:0;cursor:pointer;text-align:center;text-decoration:none}
+.p{background:#0f172a;color:#fff}.g{background:#25d366;color:#fff}.s{background:#e2e8f0;color:#0f172a}
+</style></head><body><main>
+<h1>Crear muestra</h1><p>Llena los datos del negocio y comparte el enlace de su página de muestra.</p>
+<form id="f">
+<label>Nombre del negocio<input name="n" required placeholder="Ej. Calpa Cel"></label>
+<label>Giro<select name="g"><option value="celulares">Reparación de celulares</option><option value="computadoras">Reparación de computadoras</option><option value="taller">Taller mecánico</option><option value="estetica">Estética, barbería o uñas</option><option value="restaurante">Restaurante o fonda</option><option value="cafe">Cafetería</option></select></label>
+<label>WhatsApp del negocio (10 dígitos)<input name="tel" inputmode="numeric" placeholder="3312345678"></label>
+<label>Dirección<input name="dir" placeholder="Calle y número, colonia, municipio"></label>
+<button class="p" type="submit">Generar enlace</button>
+</form>
+<div class="out" id="o"><div class="link" id="l"></div>
+<div class="btns"><a class="b s" id="v" target="_blank">Ver muestra</a><button class="s" id="c" type="button">Copiar enlace</button></div>
+<label>Mensaje para el negocio<textarea id="m" rows="6"></textarea></label>
+<div class="btns"><a class="b g" id="w" target="_blank">Enviar por WhatsApp</a></div></div>
+</main><script>
+const f=document.getElementById('f'),$=i=>document.getElementById(i);
+const qs=new URLSearchParams(location.search);['n','g','tel','dir'].forEach(k=>{if(qs.get(k))f.elements[k].value=qs.get(k)});
+function gen(e){e&&e.preventDefault();const d=Object.fromEntries(new FormData(f));d.tel=(d.tel||'').replace(/\D/g,'').slice(-10);
+const u=new URL('./',location.href);Object.entries(d).forEach(([k,v])=>v&&u.searchParams.set(k,v));const link=u.toString();
+$('l').textContent=link;$('v').href=link;
+const m=`Hola, buen día. Soy Alan, hago páginas web para negocios de Guadalajara. Le preparé una muestra gratis de cómo se vería la página de ${d.n}:\n\n${link}\n\nSi le gusta, la dejamos lista con sus fotos y precios reales. ¿Qué le parece?`;
+$('m').value=m;$('w').href=d.tel?`https://wa.me/52${d.tel}?text=${encodeURIComponent(m)}`:`https://wa.me/?text=${encodeURIComponent(m)}`;$('o').classList.add('on')}
+f.addEventListener('submit',gen);$('m').addEventListener('input',()=>{const d=new FormData(f);const t=(d.get('tel')||'').replace(/\D/g,'').slice(-10);$('w').href=t?`https://wa.me/52${t}?text=${encodeURIComponent($('m').value)}`:'#'});
+$('c').onclick=()=>navigator.clipboard.writeText($('l').textContent).then(()=>{$('c').textContent='¡Copiado!';setTimeout(()=>$('c').textContent='Copiar enlace',1500)});
+if(qs.get('n'))gen();
+</script></body></html>

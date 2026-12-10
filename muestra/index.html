@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muestra de página web</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--c:#2563eb;--c2:#1e40af;--soft:#eff6ff;--ink:#0f172a;--mut:#64748b;--bg:#ffffff;--line:#e2e8f0;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+.demo b{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:17px}
+.links{display:flex;gap:22px;font-size:14px;color:var(--mut)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.wa{background:#25d366;color:#fff;box-shadow:0 8px 24px -8px rgba(37,211,102,.6)}
+.pri{background:var(--c);color:#fff;box-shadow:0 8px 24px -10px var(--c)}
+.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.sm{padding:9px 15px;font-size:14px}
+.hero{background:radial-gradient(1200px 500px at 80% -10%,var(--soft),transparent 60%),linear-gradient(180deg,#fff, #f8fafc);padding:70px 0 60px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--c2);background:var(--soft);padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.05;letter-spacing:-.03em;margin:16px 0 14px}
+.lead{font-size:18px;color:var(--mut);max-width:34ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.facts{display:flex;gap:22px;margin-top:26px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.facts b{color:var(--ink)}
+.card-hero{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 30px 60px -30px rgba(15,23,42,.25)}
+.big-ico{font-size:64px;line-height:1;width:96px;height:96px;border-radius:24px;background:var(--soft);display:grid;place-items:center;margin-bottom:18px}
+.card-hero h3{font-size:19px;margin-bottom:6px}
+.card-hero p{color:var(--mut);font-size:14px}
+.status{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+section{padding:72px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;line-height:1.15}
+.sub{color:var(--mut);max-width:48ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:#fff;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s}
+.svc:hover{border-color:var(--c);box-shadow:0 14px 30px -20px var(--c)}
+.svc .i{font-size:26px}
+.svc h3{font-size:17px}
+.svc p{color:var(--mut);font-size:14px;flex:1}
+.price{font-weight:700;color:var(--c2)}
+.note{font-size:12px;color:var(--mut);margin-top:14px}
+.alt{background:#f8fafc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.why div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.why b{display:block;font-size:26px;color:var(--c);letter-spacing:-.02em}
+.why span{font-size:14px;color:var(--mut)}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.menu .cat{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:#fff}
+.menu h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--c2);margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row:last-child{border-bottom:0}
+.row small{display:block;color:var(--mut);font-size:13px}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px}
+label{font-size:13px;font-weight:600;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--c);outline-offset:1px;border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;font-size:15px}
+.stars{color:#f59e0b;letter-spacing:2px;margin-bottom:8px}
+.rev cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--mut)}
+.loc{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:stretch}
+.info{border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:16px;align-content:start}
+.info dt{font-size:13px;color:var(--mut);font-weight:600}
+.info dd{font-size:16px}
+.hours div{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+iframe{width:100%;min-height:340px;height:100%;border:0;border-radius:22px;background:#f1f5f9}
+footer{padding:36px 0 90px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.float{position:fixed;right:18px;bottom:18px;z-index:9;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.35)}
+.float svg{width:30px;height:30px;fill:#fff}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+@media (max-width:860px){.hero .wrap,.book,.loc{grid-template-columns:1fr}.grid,.revs{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr 1fr}.links{display:none}.menu{grid-template-columns:1fr}}
+@media (max-width:560px){.hide-sm{display:none}.grid,.revs{grid-template-columns:1fr}.hero{padding:44px 0 40px}.cta .btn{flex:1}.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Muestra gratuita preparada para <b id="dN"></b> · Diseño: <b>AFM</b> · Los textos y precios son de ejemplo</div>
+<nav><div class="wrap">
+  <a class="logo" href="#"><span class="mark" id="mark"></span><span id="navName"></span></a>
+  <div class="links" id="links"></div>
+  <a class="btn wa sm" id="navWa" target="_blank" rel="noopener">WhatsApp</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="reveal">
+    <span class="eyebrow" id="eyebrow"></span>
+    <h1 id="h1"></h1>
+    <p class="lead" id="lead"></p>
+    <div class="cta">
+      <a class="btn wa" id="heroWa" target="_blank" rel="noopener"></a>
+      <a class="btn ghost" id="heroCall"></a>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+  <div class="card-hero reveal">
+    <div class="big-ico" id="bigIco"></div>
+    <h3 id="cardT"></h3>
+    <p id="cardP"></p>
+    <div class="status"><span class="dot"></span><span id="openTxt">Abierto hoy</span></div>
+  </div>
+</div></header>
+
+<section id="servicios"><div class="wrap">
+  <div class="sec-h reveal"><div><h2 id="svcH"></h2><p class="sub" id="svcSub"></p></div></div>
+  <div id="svcBody"></div>
+  <p class="note">* Precios de ejemplo. En la página final van los precios reales del negocio.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="why reveal" id="why"></div>
+</div></section>
+
+<section id="extra"><div class="wrap" id="extraBody"></div></section>
+
+<section class="alt" id="resenas"><div class="wrap">
+  <div class="sec-h reveal"><div><h2>Lo que dicen nuestros clientes</h2><p class="sub">Aquí se mostrarán las reseñas reales de Google del negocio. Estas son de ejemplo.</p></div></div>
+  <div class="revs" id="revs"></div>
+</div></section>
+
+<section id="ubicacion"><div class="wrap">
+  <div class="sec-h reveal"><div><h2>Visítanos</h2><p class="sub">Estamos para atenderte. Escríbenos antes de venir y te apartamos lugar.</p></div></div>
+  <div class="loc">
+    <dl class="info reveal">
+      <div><dt>Dirección</dt><dd id="addr"></dd></div>
+      <div><dt>Teléfono y WhatsApp</dt><dd id="telTxt"></dd></div>
+      <div><dt>Horario</dt><dd class="hours" id="hours"></dd></div>
+      <a class="btn wa" id="locWa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    </dl>
+    <iframe id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa"></iframe>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> <span id="fN"></span>. Todos los derechos reservados.</span>
+  <span>Página diseñada por <b>AFM</b></span>
+</div></footer>
+
+<a class="float" id="floatWa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+(function(){
+const q=new URLSearchParams(location.search);
+const T={
+ celulares:{c:'#2563eb',c2:'#1e40af',soft:'#eff6ff',ico:'📱',eyebrow:'Reparación de celulares',
+  h1:n=>`Tu celular como nuevo, el mismo día.`,lead:'Cambio de pantalla, batería y centro de carga para todas las marcas. Diagnóstico gratis y garantía por escrito.',
+  waTxt:'Cotizar por WhatsApp',facts:[['30 min','pantallas en stock'],['90 días','de garantía'],['Gratis','diagnóstico']],
+  card:['Diagnóstico gratis','Trae tu equipo o mándanos foto por WhatsApp y te cotizamos al momento.'],
+  svcH:'Reparaciones más pedidas',svcSub:'Trabajamos iPhone, Samsung, Motorola, Xiaomi, Huawei y más.',
+  svc:[['🔲','Cambio de pantalla','Pantallas originales y compatibles, instalación en el momento.','desde $650'],['🔋','Cambio de batería','Recupera la duración de tu batería con pila nueva.','desde $450'],['🔌','Centro de carga','¿Ya no carga o hay que mover el cable? Lo arreglamos.','desde $350'],['💧','Equipo mojado','Limpieza y rescate de equipos con humedad.','desde $500'],['📷','Cámara y bocina','Reparación de cámaras, micrófono y bocina.','desde $400'],['🛡️','Accesorios','Micas, fundas, cargadores y audífonos.','desde $99']],
+  why:[['Mismo día','en la mayoría de reparaciones'],['Garantía','por escrito en cada trabajo'],['Refacciones','de calidad, sin sorpresas'],['WhatsApp','cotización en minutos']],
+  rev:[['Me cambiaron la pantalla en media hora y quedó perfecta.','Laura G.'],['Muy honestos, me dijeron que solo era la batería y me ahorré dinero.','Jorge R.'],['Excelente servicio y buen precio. Los recomiendo.','Ana M.']],
+  hours:[['Lun a Vie','10:00 – 20:00'],['Sábado','10:00 – 18:00'],['Domingo','Cerrado']],extra:'cotiza'},
+ computadoras:{c:'#0f766e',c2:'#115e59',soft:'#ecfdf5',ico:'💻',eyebrow:'Reparación de computadoras',
+  h1:n=>`Tu laptop o PC lista y funcionando.`,lead:'Mantenimiento, formateo, cambio de pantalla y mejoras de velocidad para laptops y computadoras de escritorio.',
+  waTxt:'Cotizar por WhatsApp',facts:[['24 a 48 h','tiempo de entrega'],['Gratis','diagnóstico'],['Garantía','en cada servicio']],
+  card:['Diagnóstico sin costo','Cuéntanos qué le pasa a tu equipo por WhatsApp y te decimos cuánto cuesta.'],
+  svcH:'Servicios',svcSub:'Laptops, computadoras de escritorio, Mac y equipos para oficina.',
+  svc:[['🧹','Mantenimiento','Limpieza interna y cambio de pasta térmica.','desde $450'],['⚡','Disco SSD','Tu equipo hasta 5 veces más rápido.','desde $900'],['🖥️','Pantalla de laptop','Cambio de pantalla y bisagras.','desde $1,200'],['🛠️','Formateo','Sistema limpio, respaldo de tu información.','desde $400'],['🦠','Virus y lentitud','Eliminación de virus y optimización.','desde $350'],['🏢','Soporte a empresas','Pólizas de mantenimiento para oficinas.','cotiza']],
+  why:[['Rápido','24 a 48 horas'],['Respaldo','tu información segura'],['Garantía','en cada servicio'],['Empresas','pólizas mensuales']],
+  rev:[['Mi laptop quedó rapidísima con el SSD. Súper recomendados.','Daniel P.'],['Me recuperaron archivos que ya daba por perdidos.','Sofía L.'],['Atención muy profesional y a buen precio.','Ricardo T.']],
+  hours:[['Lun a Vie','9:00 – 19:00'],['Sábado','10:00 – 15:00'],['Domingo','Cerrado']],extra:'cotiza'},
+ taller:{c:'#dc2626',c2:'#991b1b',soft:'#fef2f2',ico:'🔧',eyebrow:'Taller mecánico',
+  h1:n=>`Mecánica confiable para tu auto.`,lead:'Servicio, frenos, suspensión, afinación y diagnóstico por computadora. Te explicamos todo antes de reparar.',
+  waTxt:'Agendar por WhatsApp',facts:[['Diagnóstico','por computadora'],['Presupuesto','antes de reparar'],['Garantía','en mano de obra']],
+  card:['Agenda tu servicio','Escríbenos por WhatsApp, te damos fecha y presupuesto sin compromiso.'],
+  svcH:'Servicios del taller',svcSub:'Trabajamos todas las marcas de autos y camionetas.',
+  svc:[['🛢️','Cambio de aceite','Aceite y filtro con revisión de 20 puntos.','desde $750'],['🛑','Frenos','Balatas, discos y líquido de frenos.','desde $900'],['⚙️','Afinación','Bujías, filtros y limpieza de inyectores.','desde $1,400'],['🔍','Diagnóstico','Escaneo por computadora y revisión general.','desde $400'],['🚗','Suspensión','Amortiguadores, rótulas y terminales.','cotiza'],['❄️','Clima','Carga de gas y reparación de aire acondicionado.','desde $800']],
+  why:[['Honestos','te enseñamos la pieza cambiada'],['Garantía','en mano de obra'],['Todas','las marcas'],['WhatsApp','fotos y avances de tu auto']],
+  rev:[['Me explicaron todo y el precio fue el que me dijeron.','Miguel A.'],['Rápidos y honestos, ya es mi taller de confianza.','Patricia S.'],['Me mandaron fotos por WhatsApp del avance. Excelente.','Fernando C.']],
+  hours:[['Lun a Vie','8:30 – 18:30'],['Sábado','9:00 – 14:00'],['Domingo','Cerrado']],extra:'cita'},
+ estetica:{c:'#db2777',c2:'#9d174d',soft:'#fdf2f8',ico:'💇‍♀️',eyebrow:'Estética y belleza',
+  h1:n=>`Luce increíble. Agenda en segundos.`,lead:'Cortes, color, uñas, pestañas y tratamientos. Elige tu servicio y aparta tu cita por WhatsApp.',
+  waTxt:'Agendar cita',facts:[['Citas','en línea'],['Productos','profesionales'],['Ambiente','cómodo y seguro']],
+  card:['Aparta tu cita','Elige servicio, día y hora. Te confirmamos por WhatsApp al instante.'],
+  svcH:'Servicios',svcSub:'Para dama, caballero y niños.',
+  svc:[['✂️','Corte','Corte y peinado a tu estilo.','desde $180'],['🎨','Color y tinte','Tinte, mechas y balayage.','desde $650'],['💅','Uñas','Gelish, acrílico y manicure.','desde $250'],['👁️','Pestañas y cejas','Lifting, extensiones y diseño.','desde $350'],['💆‍♀️','Tratamientos','Keratina, hidratación y botox capilar.','desde $700'],['👰','Eventos','Peinado y maquillaje para tu evento.','desde $900']],
+  why:[['Citas','sin esperas'],['Expertas','en color y uñas'],['Higiene','material esterilizado'],['Recordatorio','por WhatsApp']],
+  rev:[['Me encantó mi balayage, justo lo que quería.','Valeria H.'],['Las uñas me duran perfecto, súper detallistas.','Mariana C.'],['Agendé por WhatsApp y me atendieron puntual.','Daniela R.']],
+  hours:[['Mar a Sáb','10:00 – 20:00'],['Domingo','10:00 – 15:00'],['Lunes','Cerrado']],extra:'cita'},
+ restaurante:{c:'#ea580c',c2:'#9a3412',soft:'#fff7ed',ico:'🍽️',eyebrow:'Restaurante',
+  h1:n=>`Comida casera, hecha con cariño.`,lead:'Consulta nuestro menú, haz tu pedido por WhatsApp y pasa a recogerlo o pide a domicilio.',
+  waTxt:'Pedir por WhatsApp',facts:[['Menú','digital con QR'],['Pedidos','por WhatsApp'],['Para llevar','y a domicilio']],
+  card:['Menú digital con QR','Tus clientes escanean el código en la mesa y ven el menú con fotos y precios.'],
+  svcH:'Nuestro menú',svcSub:'Precios de ejemplo. El menú se actualiza en minutos.',
+  menu:[['Desayunos',[['Chilaquiles verdes o rojos','con huevo o pollo','$95'],['Huevos al gusto','con frijoles y tortillas','$85'],['Molletes','con pico de gallo','$75']]],['Comida corrida',[['Menú del día','sopa, guisado, arroz y agua','$120'],['Pollo en mole','con arroz y frijoles','$135'],['Carne en su jugo','estilo Jalisco','$150']]],['Antojitos',[['Tacos dorados (4)','de papa o pollo','$80'],['Torta ahogada','con salsa de la casa','$90'],['Quesadillas (3)','de flor, chicharrón o queso','$85']]],['Bebidas',[['Agua fresca','jamaica, horchata o del día','$35'],['Café de olla','','$30'],['Refresco','','$30']]]],
+  why:[['Casero','recetas de la casa'],['Rápido','pedido listo en 20 min'],['QR','menú en cada mesa'],['WhatsApp','pedidos sin llamadas']],
+  rev:[['La carne en su jugo está buenísima, como la de mi abuela.','Luis M.'],['Pedí por WhatsApp y estuvo listo rapidísimo.','Karla V.'],['Muy buen sazón y porciones generosas.','Óscar N.']],
+  hours:[['Lun a Sáb','8:00 – 18:00'],['Domingo','9:00 – 16:00']],extra:'pedido'}
+};
+T.cafe=Object.assign({},T.restaurante,{c:'#92400e',c2:'#78350f',soft:'#fef3c7',ico:'☕',eyebrow:'Cafetería',h1:()=>'Tu café de todos los días.',lead:'Café de especialidad, postres y desayunos. Consulta el menú y pide por WhatsApp para llevar.',menu:[['Café',[['Americano','','$45'],['Latte','con leche de tu elección','$60'],['Capuchino','','$60'],['Frappé','moka, vainilla o caramelo','$75']]],['Postres',[['Pastel del día','','$65'],['Galletas','de la casa','$30'],['Pan dulce','','$25']]],['Desayunos',[['Chilaquiles','con huevo','$95'],['Bagel','de jamón o salmón','$90'],['Fruta con yogurt','y granola','$70']]],['Otras bebidas',[['Chai latte','','$65'],['Té','varios sabores','$40'],['Smoothie','fresa o mango','$70']]]],why:[['Especialidad','café de Jalisco y Chiapas'],['Wifi','para trabajar'],['QR','menú en cada mesa'],['WhatsApp','pedidos para llevar']]});
+const alias={celular:'celulares','reparación de celulares':'celulares',computadora:'computadoras','reparación de computadoras':'computadoras',talleres:'taller',auto:'taller',estética:'estetica',esteticas:'estetica',salon:'estetica',barberia:'estetica',restaurantes:'restaurante',comida:'restaurante','café':'cafe',cafeteria:'cafe'};
+let g=(q.get('g')||'celulares').toLowerCase().trim(); g=T[g]?g:(alias[g]||'celulares');
+const t=T[g];
+const n=(q.get('n')||'Tu Negocio').trim().slice(0,60);
+const tel=(q.get('tel')||'').replace(/\D/g,'').slice(-10);
+const dir=(q.get('dir')||'Guadalajara, Jalisco').trim().slice(0,140);
+const r=document.documentElement.style; r.setProperty('--c',t.c); r.setProperty('--c2',t.c2); r.setProperty('--soft',t.soft);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=(m)=>tel?`https://wa.me/52${tel}?text=${encodeURIComponent(m)}`:'#';
+const hola=`Hola ${n}, vi su página y quiero información.`;
+document.title=`${n} · ${t.eyebrow}`;
+$('dN').textContent=n;$('navName').textContent=n;$('fN').textContent=n;$('mark').textContent=t.ico;
+$('yr').textContent=new Date().getFullYear();
+$('eyebrow').textContent=`${t.ico} ${t.eyebrow}`;
+$('h1').textContent=t.h1(n);$('lead').textContent=t.lead;
+['navWa','heroWa','locWa','floatWa'].forEach(i=>$(i).href=wa(hola));
+$('heroWa').textContent=t.waTxt;
+const telFmt=tel?`${tel.slice(0,2)} ${tel.slice(2,6)} ${tel.slice(6)}`:'33 0000 0000';
+$('heroCall').innerHTML=`Llamar<span class="hide-sm"> · ${telFmt}</span>`;$('heroCall').href=tel?`tel:+52${tel}`:'#';
+$('facts').innerHTML=t.facts.map(f=>`<span><b>${esc(f[0])}</b> ${esc(f[1])}</span>`).join('');
+$('bigIco').textContent=t.ico;$('cardT').textContent=t.card[0];$('cardP').textContent=t.card[1];
+$('links').innerHTML=`<a href="#servicios">${t.menu?'Menú':'Servicios'}</a><a href="#extra">${t.extra==='cita'?'Citas':t.extra==='pedido'?'Pedidos':'Cotiza'}</a><a href="#resenas">Reseñas</a><a href="#ubicacion">Ubicación</a>`;
+$('svcH').textContent=t.svcH;$('svcSub').textContent=t.svcSub;
+if(t.menu){$('svcBody').innerHTML=`<div class="menu">${t.menu.map(c=>`<div class="cat reveal"><h3>${esc(c[0])}</h3>${c[1].map(i=>`<div class="row"><span>${esc(i[0])}${i[1]?`<small>${esc(i[1])}</small>`:''}</span><b class="price">${esc(i[2])}</b></div>`).join('')}</div>`).join('')}</div>`}
+else{$('svcBody').innerHTML=`<div class="grid">${t.svc.map(s=>`<article class="svc reveal"><span class="i">${s[0]}</span><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><span class="price">${esc(s[3])}</span></article>`).join('')}</div>`}
+$('why').innerHTML=t.why.map(w=>`<div><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div>`).join('');
+const opts=(t.menu?t.menu.flatMap(c=>c[1].map(i=>i[0])):t.svc.map(s=>s[1])).map(o=>`<option>${esc(o)}</option>`).join('');
+const ex={cita:['Agenda tu cita','Elige el servicio, el día y la hora. Te confirmamos por WhatsApp y te mandamos un recordatorio un día antes.','Solicitar cita'],
+ pedido:['Haz tu pedido','Arma tu pedido y envíalo por WhatsApp. Te avisamos cuando esté listo.','Enviar pedido'],
+ cotiza:['Cotiza en un minuto','Dinos qué equipo tienes y qué le pasa. Te respondemos por WhatsApp con precio y tiempo de entrega.','Pedir cotización']}[t.extra];
+$('extraBody').innerHTML=`<div class="book"><div class="reveal"><h2>${ex[0]}</h2><p class="sub" style="margin-top:10px">${ex[1]}</p><div class="why" style="grid-template-columns:1fr 1fr;margin-top:22px"><div><b>1</b><span>Llenas el formulario</span></div><div><b>2</b><span>Te confirmamos por WhatsApp</span></div></div></div>
+<form id="f" class="reveal"><div><label>Tu nombre</label><input name="nom" required placeholder="Nombre"></div>
+<div><label>${t.extra==='pedido'?'Platillo':'Servicio'}</label><select name="srv">${opts}</select></div>
+${t.extra==='cita'?`<div class="two"><div><label>Día</label><input type="date" name="dia" required></div><div><label>Hora</label><input type="time" name="hora" required></div></div>`:t.extra==='pedido'?`<div class="two"><div><label>Cantidad</label><input type="number" name="cant" min="1" value="1"></div><div><label>Entrega</label><select name="ent"><option>Paso a recoger</option><option>A domicilio</option></select></div></div>`:`<div><label>Marca y modelo</label><input name="mod" placeholder="Ej. Samsung A54"></div>`}
+<div><label>Comentarios</label><textarea name="com" rows="3" placeholder="Opcional"></textarea></div>
+<button class="btn wa" type="submit">${ex[2]} por WhatsApp</button></form></div>`;
+$('f').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));let m=`Hola ${n}, soy ${d.nom}. `;
+ if(t.extra==='cita')m+=`Quiero agendar ${d.srv} el ${d.dia} a las ${d.hora}.`;else if(t.extra==='pedido')m+=`Quiero pedir ${d.cant} × ${d.srv} (${d.ent}).`;else m+=`Quiero cotizar ${d.srv}${d.mod?` para ${d.mod}`:''}.`;
+ if(d.com)m+=` ${d.com}`;if(tel)window.open(wa(m),'_blank','noopener');else alert('En la página final este botón abre el WhatsApp del negocio con el mensaje:\n\n'+m);});
+$('revs').innerHTML=t.rev.map(v=>`<div class="rev reveal"><div class="stars">★★★★★</div>“${esc(v[0])}”<cite>— ${esc(v[1])} · reseña de ejemplo</cite></div>`).join('');
+$('addr').textContent=dir;$('telTxt').textContent=telFmt;
+$('hours').innerHTML=t.hours.map(h=>`<div><span>${esc(h[0])}</span><span>${esc(h[1])}</span></div>`).join('');
+$('map').src=`https://maps.google.com/maps?q=${encodeURIComponent(n+', '+dir)}&z=15&output=embed`;
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
