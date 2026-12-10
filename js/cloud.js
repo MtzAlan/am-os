@@ -88,19 +88,21 @@
     await pull(); A.cloud.watch('estado', pull);
     lotes();
   }
-  // lotes diarios: archivos lotes/AAAA-MM-DD.json listados en lotes/index.json; se agregan solo los prospectos que aún no existen.
+  // lotes diarios: archivos lotes/AAAA-MM-DD.json listados en lotes/index.json. Cada prospecto se agrega una sola vez:
+  // los ya importados se anotan en la nube (meta/lotes), así un lote que crece se completa y lo que el dueño elimina no regresa.
   async function lotes() {
     try {
       const idx = await (await fetch('lotes/index.json', { cache: 'no-store' })).json();
-      let done = []; try { done = JSON.parse(localStorage.getItem('am-os-lotes') || '[]'); } catch (e) {}
-      for (const f of idx) {
-        if (done.includes(f)) continue;
+      const meta = (await A.cloud.get('meta', 'lotes')) || {}; const seen = new Set(meta.ids || []); const nuevos = [];
+      for (const f of idx.slice(-14)) {
         const rows = await (await fetch('lotes/' + f, { cache: 'no-store' })).json();
-        await A.cloud.addMissing('prospectos', rows.map((p) => { const d = Object.assign({}, p); delete d.id; return { id: p.id, data: d }; }));
-        done.push(f);
+        rows.forEach((p) => { if (!p || !p.id || seen.has(p.id)) return; seen.add(p.id); const d = Object.assign({}, p); delete d.id; nuevos.push({ id: p.id, data: d }); });
       }
-      try { localStorage.setItem('am-os-lotes', JSON.stringify(done.slice(-120))); } catch (e) {}
+      if (!nuevos.length) return;
+      await A.cloud.addMissing('prospectos', nuevos);
+      await A.cloud.set('meta', 'lotes', { ids: [...seen].slice(-5000) });
       if (A.prospectos && A.prospectos.reload) A.prospectos.reload();
+      A.toast(nuevos.length === 1 ? 'Llegó 1 prospecto nuevo.' : 'Llegaron ' + nuevos.length + ' prospectos nuevos.');
     } catch (e) {}
   }
 
