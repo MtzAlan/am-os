@@ -147,3 +147,12 @@ html.tabs-min #tabs a svg{width:22px;height:22px}
 .gate-b{width:100%;height:50px;border-radius:14px;background:var(--f-blue);color:#fff;font-size:16px;font-weight:600;justify-content:center}
 .gate-b:disabled{opacity:.6}
 .gate-alt{margin-top:14px;border:0;background:none;color:var(--f-blue);font:inherit;font-size:15px;cursor:pointer;padding:8px}
+
+/* ---------- aviso de versión nueva ---------- */
+#upd{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:300;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:99px;background:var(--glass);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border:.5px solid var(--sep);box-shadow:var(--shadow-lg);font-size:14.5px;font-weight:500;max-width:calc(100vw - 24px);animation:upd-in .5s var(--spring) both}
+#upd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#upd button{flex:none;border:0;border-radius:99px;height:34px;padding:0 16px;background:var(--f-blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#upd button:disabled{opacity:.6}
+@keyframes upd-in{from{opacity:0;transform:translateX(-50%) translateY(-24px)}}
+@media(max-width:899px){#upd{top:auto;bottom:calc(96px + env(safe-area-inset-bottom));animation-name:upd-in-b}}
+@keyframes upd-in-b{from{opacity:0;transform:translateX(-50%) translateY(24px)}}

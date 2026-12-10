@@ -219,7 +219,7 @@
     if (activity) A.data.actividad.unshift(Object.assign({ id: A.id('a'), fecha: A.today(), texto: activity, tipo: 'nota' }, meta || {}));
     A.persist(); A.render();
   };
-  A.reset = () => { try { localStorage.removeItem(KEY); } catch (e) {} A.load(); A.render(); A.toast('Datos de muestra restaurados'); };
+  A.reset = () => { if (!window.confirm('¿Borrar clientes, proyectos, tareas y finanzas y empezar en blanco? Los prospectos no se tocan.')) return; A.data = window.AIDEN_SEED(); A.persist(); A.render(); A.toast('Datos borrados'); };
   const by = (k) => (id) => A.data[k].find((x) => x.id === id);
   A.get = { cliente: by('clientes'), proyecto: by('proyectos'), persona: by('equipo'), oportunidad: by('oportunidades'), tarea: by('tareas'), factura: by('facturas'), documento: by('documentos') };
   A.name = { cliente: (id) => A.get.cliente(id)?.nombre || '—', persona: (id) => A.get.persona(id)?.nombre || 'Sin asignar', proyecto: (id) => A.get.proyecto(id)?.nombre || '—' };
@@ -382,8 +382,8 @@
   A.settings = function () {
     const cur = A.theme();
     A.sheet({ title: 'Ajustes', html: `<div class="cap">Apariencia</div><div style="text-align:center;margin-bottom:6px">${A.seg('theme', [['auto', 'Automática'], ['light', 'Clara'], ['dark', 'Oscura']], cur)}</div>
-      <div class="cap">Datos</div><div class="group"><button class="row" data-reset><span class="t" style="color:var(--red)">Restaurar datos de muestra</span></button></div>
-      <p class="foot-note">Este prototipo guarda tus cambios solo en este navegador. Los nombres, cifras y documentos son datos de muestra.</p>
+      <div class="cap">Datos</div><div class="group"><button class="row" data-reset><span class="t" style="color:var(--red)">Borrar todo y empezar en blanco</span></button></div>
+      <p class="foot-note">Aquí solo aparece lo que tú captures.</p>
       <div class="cap">Atajos en Mac</div><div class="group"><div class="row"><span class="t">Buscar o ir a un módulo</span><span class="v">⌘K o /</span></div><div class="row"><span class="t">Cambiar de módulo</span><span class="v">1 – 9, 0</span></div><div class="row"><span class="t">Nuevo elemento</span><span class="v">N</span></div></div>`,
       onOpen(el, close) { el.addEventListener('click', (e) => { const b = e.target.closest('[data-seg] button'); if (b) { A.theme(b.dataset.v); el.querySelectorAll('[data-seg] button').forEach((x) => x.classList.toggle('on', x === b)); } if (e.target.closest('[data-reset]')) { close(); A.reset(); } }); } });
   };

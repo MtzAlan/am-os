@@ -4,6 +4,31 @@
   const C = window.AM_CONFIG || {}, T = 'am_docs';
   const standalone = !window.claude && window.top === window && location.protocol === 'https:';
   if (standalone && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  /* ---------- aviso de versión nueva ---------- */
+  if ((standalone || window.AM_UPDATE_TEST) && C.version) {
+    let shown = false;
+    const banner = () => {
+      if (shown) return; shown = true;
+      const d = document.createElement('div'); d.id = 'upd'; d.setAttribute('role', 'status');
+      d.innerHTML = '<span>Hay una versión nueva de AM OS</span><button type="button">Actualizar</button>';
+      document.body.appendChild(d);
+      d.querySelector('button').addEventListener('click', async (e) => {
+        e.target.disabled = true; e.target.textContent = 'Actualizando…';
+        try {
+          const urls = ['./', 'index.html', ...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map((n) => n.src || n.href).filter((u) => u.startsWith(location.origin))];
+          await Promise.all(urls.map((u) => fetch(u, { cache: 'reload' }).catch(() => {})));
+          if (window.caches) await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+        } catch (err) {}
+        location.reload();
+      });
+    };
+    const check = async () => {
+      if (shown || document.hidden) return;
+      try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const j = await r.json(); if (j && j.v && String(j.v) !== String(C.version)) banner(); } catch (e) {}
+    };
+    setTimeout(check, 4000); setInterval(check, 5 * 60000);
+    document.addEventListener('visibilitychange', check); window.addEventListener('online', check);
+  }
   if (!C.supabaseUrl || !C.supabaseKey) return;
 
   let sb = null, uid = null;

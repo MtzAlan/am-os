@@ -1,7 +1,7 @@
 /* AM OS — datos de muestra. Todas las fechas son relativas a hoy para que el prototipo siempre se vea "vivo".
    Nada aquí es real: nombres, cifras y documentos son de ejemplo. */
-window.AIDEN_SEED_VERSION = 4;
-window.AIDEN_SEED = function () {
+window.AIDEN_SEED_VERSION = 5;
+window.AIDEN_SEED_DEMO = function () {
   const pad = (n) => String(n).padStart(2, '0');
   const D = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
   const YM = (back) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - back); return d.getFullYear() + '-' + pad(d.getMonth() + 1); };
@@ -218,4 +218,11 @@ window.AIDEN_SEED = function () {
   const historial = ING.map((v, i) => ({ ym: YM(11 - i), ingresos: v, gastos: GAS[i] }));
 
   return { empresa: { nombre: 'AM', moneda: 'MXN' }, equipo, clientes, proyectos, tareas, asignaciones, oportunidades, cotizaciones, facturas, pagos, gastos, recursosTec, recurrentes, cambios, documentos, actividad, solicitudes, historial };
+};
+
+/* Estado inicial real: en blanco. Solo existe la persona dueña; todo lo demás lo captura el usuario. */
+window.AIDEN_SEED = function () {
+  return { empresa: { nombre: 'AM', moneda: 'MXN' },
+    equipo: [{ id: 'e1', nombre: 'Alan Martínez', puesto: 'Director', especialidad: '', habilidades: [], capacidad: 40, costoHora: 0, sueldoMes: 0, rendimiento: 1 }],
+    clientes: [], proyectos: [], tareas: [], asignaciones: [], oportunidades: [], cotizaciones: [], facturas: [], pagos: [], gastos: [], recursosTec: [], recurrentes: [], cambios: [], documentos: [], actividad: [], solicitudes: [], historial: [] };
 };
