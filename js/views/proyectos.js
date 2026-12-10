@@ -346,13 +346,13 @@
           ${row('gauge', 'purple', 'Costo consumido', fmt.pct(con), over ? 'down' : '')}
         </div></aside>
         <section class="fin" aria-label="Cifras del proyecto">
-          ${fig('doc', 'blue', 'Presupuesto aprobado', fmt.money(p.presupuesto), 'precio vendido')}
+          ${fig('doc', 'blue', 'Presupuesto aprobado', fmt.money(p.presupuesto), p.iva ? 'con IVA: ' + fmt.money(contr * 1.16) : 'precio vendido')}
           ${fig('repeat', 'orange', 'Cambios aprobados', (cam ? '+' : '') + fmt.money(cam), nCam ? pl(nCam, 'cambio') : 'sin cambios')}
           ${fig('check', 'indigo', 'Contratado total', fmt.money(contr), 'presupuesto + cambios')}
           ${fig('card', 'pink', 'Costos reales', fmt.money(costo), over ? 'Sobrecosto de ' + fmt.money(costo - p.presupuestoCosto) : fmt.pct(con) + ' del presupuestado', over ? 'down' : '', over ? 'down b' : '')}
           ${fig('mail', 'teal', 'Facturado', fmt.money(fact), fmt.pct(contr ? fact / contr : 0) + ' del contratado')}
           ${fig('dollar', 'green', 'Cobrado', fmt.money(cob), fact - cob > 0 ? fmt.money(fact - cob) + ' por cobrar' : fact ? 'al corriente' : 'sin facturas emitidas')}
-          ${fig('chart', 'mint', 'Utilidad', fmt.money(uti), 'contratado − costos', uti < 0 ? 'down' : '')}
+          ${fig('chart', 'mint', 'Neto para ti', fmt.money(uti), 'precio sin IVA − gastos', uti < 0 ? 'down' : '')}
           ${fig('gauge', 'purple', 'Margen de utilidad', fmt.pct(calc.proyMargen(p)), 'sobre lo contratado', uti < 0 ? 'down' : '')}
         </section>
         <div class="pd-main"><div class="pd-seg">${A.seg('sec', secs, u.sec)}</div><div class="pd-sec s-${u.sec}">${body}</div></div>
@@ -470,7 +470,11 @@
     const cp = calc.proyCostoPersonal(p), g = calc.proyGastos(p), costo = cp + g, pre = p.presupuestoCosto, max = Math.max(pre, costo, 1), over = costo > pre && pre > 0;
     const fs = A.data.facturas.filter((f) => f.proyectoId === p.id), pagos = A.data.pagos.filter((x) => A.get.factura(x.facturaId)?.proyectoId === p.id).sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
     const gastos = A.data.gastos.filter((x) => x.proyectoId === p.id).sort((a, b) => (a.fecha < b.fecha ? 1 : -1)), per = personasDe(p).filter((x) => x.h > 0);
-    return `<div class="cap">Costo presupuestado contra real</div>
+    const contr = calc.proyContratado(p), iva = p.iva ? contr * 0.16 : 0, ln = (l, v, cls) => `<div class="row"><span class="t grow">${l}</span><span class="v num ${cls || ''}">${v}</span></div>`;
+    return `<div class="sec cb-sec">Neto del proyecto<button class="btn more" data-act="gasto-new">${icon('plus')}Agregar gasto</button></div>
+      <div class="group">${ln('Precio del proyecto', fmt.money(contr))}${p.iva ? ln('IVA 16%', '+' + fmt.money(iva), 'muted') + ln('<b>Total a cobrar con IVA</b>', '<b>' + fmt.money(contr + iva) + '</b>') : ''}${gastos.length ? gastos.map((x) => ln('Gasto: ' + esc(x.concepto), '−' + fmt.money(x.monto), 'down')).join('') : ln('Gastos (dominio, hosting…)', fmt.money(0), 'muted')}${cp ? ln('Costo de personal', '−' + fmt.money(cp), 'down') : ''}${ln('<b>Neto para ti</b>', '<b>' + fmt.money(contr - costo) + '</b>', contr - costo < 0 ? 'down' : 'up')}</div>
+      <p class="foot-note">${p.iva ? 'El IVA lo cobras y lo entregas al SAT, por eso no cuenta como ganancia tuya.' : 'Si vas a facturar este proyecto, toca Editar y elige "Con factura" para ver el total con IVA.'}</p>
+      <div class="cap">Costo presupuestado contra real</div>
       <div class="panel flat fz-cost"><div class="fz-h"><div><span class="fz-v num ${over ? 'down' : ''}">${fmt.money(costo)}</span><span class="muted"> de ${fmt.money(pre)} presupuestados</span></div>${over ? A.pill('Sobrecosto de ' + fmt.money(costo - pre), 'red') : `<span class="muted num">${fmt.money(pre - costo)} disponibles</span>`}</div>
         <div class="fz-bar"><i class="a" style="width:${(cp / max) * 100}%"></i><i class="b" style="width:${(g / max) * 100}%"></i>${over ? `<s style="left:${(pre / max) * 100}%"></s><em style="left:${(pre / max) * 100}%"></em>` : ''}</div>
         <div class="fz-leg"><span><i class="a"></i>Personal <b class="num">${fmt.money(cp)}</b></span><span><i class="b"></i>Gastos directos <b class="num">${fmt.money(g)}</b></span>${over ? '<span><i class="m"></i>Límite presupuestado</span>' : ''}</div></div>
@@ -504,7 +508,8 @@
     { name: 'servicio', label: 'Tipo de servicio', type: 'select', options: A.SERVICIOS },
     { name: 'responsableId', label: 'Responsable', type: 'select', options: A.data.equipo.map((e) => [e.id, e.nombre]) }, '—',
     { name: 'inicio', label: 'Inicio', type: 'date' }, { name: 'entrega', label: 'Entrega', type: 'date' }, '—',
-    { name: 'presupuesto', label: 'Presupuesto aprobado', type: 'money' }, { name: 'presupuestoCosto', label: 'Costo presupuestado', type: 'money' }, '—',
+    { name: 'presupuesto', label: 'Presupuesto aprobado', type: 'money' }, { name: 'presupuestoCosto', label: 'Costo presupuestado', type: 'money' },
+    { name: 'iva', label: 'Factura', type: 'select', options: [['', 'Sin factura (sin IVA)'], ['16', 'Con factura: precio + IVA 16%']] }, '—',
     { name: 'prioridad', label: 'Prioridad', type: 'select', options: PRIOS }, { name: 'estado', label: 'Estado', type: 'select', options: A.ESTADOS_PROY },
   ];
   function validar(v) {
@@ -526,6 +531,12 @@
         A.commit(`Proyecto creado: ${p.nombre}`, { tipo: 'proyecto', proyectoId: p.id, clienteId: p.clienteId });
         A.toast(`${p.codigo} creado`); A.go('proyectos', p.id);
       } });
+  }
+  function hojaGasto(p) {
+    A.sheet({ title: 'Agregar gasto', ok: 'Agregar', html: A.form([{ name: 'concepto', label: 'Concepto', placeholder: 'Dominio, hosting, licencia…' }, { name: 'monto', label: 'Monto', type: 'money' }, { name: 'fecha', label: 'Fecha', type: 'date' }], { fecha: hoy() }) + '<p class="foot-note">Se resta del precio para darte el neto de este proyecto.</p>',
+      onOk(el) { const v = A.readForm(el); if (!v.concepto) { A.toast('Escribe el concepto'); return false; } if (!(v.monto > 0)) { A.toast('Escribe un monto mayor a cero'); return false; }
+        A.data.gastos.push({ id: A.id('x'), concepto: v.concepto, categoria: 'Hosting', monto: v.monto, fecha: v.fecha || hoy(), proyectoId: p.id }); A.ui.proyectos.sec = 'finanzas';
+        A.commit(`Gasto registrado: ${v.concepto} por ${fmt.money(v.monto)}`, { tipo: 'nota', proyectoId: p.id, clienteId: p.clienteId }); A.toast('Gasto restado del proyecto'); } });
   }
   function hojaEditar(p) {
     A.sheet({ title: 'Editar proyecto', ok: 'Guardar',
@@ -609,7 +620,7 @@
       const sg = e.target.closest('[data-seg] button'); if (sg) { u[sg.parentNode.dataset.seg] = sg.dataset.v; A.render(); return; }
       const act = e.target.closest('[data-act]'); if (!act) return;
       const k = act.dataset.act, c = act.dataset.id && A.data.cambios.find((x) => x.id === act.dataset.id);
-      if (k === 'edit') hojaEditar(p); else if (k === 'alcance') hojaAlcance(p); else if (k === 'cambio-new') hojaCambio(p); else if (k === 'ent-new') hojaEntregable(p);
+      if (k === 'edit') hojaEditar(p); else if (k === 'alcance') hojaAlcance(p); else if (k === 'cambio-new') hojaCambio(p); else if (k === 'ent-new') hojaEntregable(p); else if (k === 'gasto-new') hojaGasto(p);
       else if (k === 'cambio-ok' && c) aprobarCambio(p, c); else if (k === 'cambio-no' && c) rechazarCambio(p, c);
       else if (k === 'hito') { const h = p.alcance.hitos[+act.dataset.i]; if (!h) return; h.hecho = !h.hecho; A.commit(h.hecho ? `Hito cumplido: ${h.t}` : '', meta); }
     });
