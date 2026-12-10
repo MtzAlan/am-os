@@ -24,17 +24,27 @@
   };
 
   /* ---------- pantalla de acceso ---------- */
-  function gate(msg) {
+  function gate(msg, alta) {
     document.getElementById('app').style.display = 'none'; const tabs = document.getElementById('tabs'); if (tabs) tabs.style.display = 'none';
     let g = document.getElementById('gate'); if (!g) { g = document.createElement('div'); g.id = 'gate'; document.body.appendChild(g); }
-    g.innerHTML = `<form class="gate-c" autocomplete="on"><span class="gate-logo">${A.logo}</span><h1>AM OS</h1><p>Entra con tu cuenta para ver tus datos.</p>
-      <div class="group"><div class="frow"><label for="g-e">Correo</label><input id="g-e" name="email" type="email" autocomplete="username" required></div><div class="frow"><label for="g-p">Contraseña</label><input id="g-p" name="password" type="password" autocomplete="current-password" required></div></div>
-      <p class="gate-err" role="alert">${A.esc(msg || '')}</p><button class="btn gate-b" type="submit">Entrar</button></form>`;
+    const txt = alta ? 'Crear mi cuenta' : 'Entrar';
+    g.innerHTML = `<form class="gate-c" autocomplete="on"><span class="gate-logo">${A.logo}</span><h1>AM OS</h1><p>${alta ? 'Elige el correo y la contraseña con los que vas a entrar.' : 'Entra con tu cuenta para ver tus datos.'}</p>
+      <div class="group"><div class="frow"><label for="g-e">Correo</label><input id="g-e" name="email" type="email" autocomplete="username" required></div><div class="frow"><label for="g-p">Contraseña</label><input id="g-p" name="password" type="password" minlength="8" autocomplete="${alta ? 'new-password' : 'current-password'}" required></div></div>
+      <p class="gate-err" role="alert">${A.esc(msg || '')}</p><button class="btn gate-b" type="submit">${txt}</button>
+      <button class="gate-alt" type="button">${alta ? 'Ya tengo cuenta' : 'Es mi primera vez: crear mi cuenta'}</button></form>`;
+    g.querySelector('.gate-alt').addEventListener('click', () => gate('', !alta));
     g.querySelector('form').addEventListener('submit', async (e) => {
       e.preventDefault(); const f = e.target, b = f.querySelector('.gate-b'), err = f.querySelector('.gate-err');
-      b.disabled = true; b.textContent = 'Entrando…'; err.textContent = '';
-      const r = await sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value });
-      if (r.error) { b.disabled = false; b.textContent = 'Entrar'; err.textContent = 'Correo o contraseña incorrectos.'; return; }
+      const cred = { email: f.email.value.trim(), password: f.password.value };
+      b.disabled = true; b.textContent = alta ? 'Creando…' : 'Entrando…'; err.textContent = '';
+      const fail = (m) => { b.disabled = false; b.textContent = txt; err.textContent = m; };
+      if (alta) {
+        const s = await sb.auth.signUp(cred);
+        if (s.error) return fail(/registered|exists/i.test(s.error.message) ? 'Ese correo ya tiene cuenta. Toca "Ya tengo cuenta".' : 'No se pudo crear la cuenta. Usa una contraseña de 8 caracteres o más.');
+        if (s.data && s.data.session) return enter(s.data.session);
+      }
+      const r = await sb.auth.signInWithPassword(cred);
+      if (r.error) return fail(alta ? 'Esta app ya tiene dueño y no acepta cuentas nuevas.' : 'Correo o contraseña incorrectos.');
       enter(r.data.session);
     });
   }

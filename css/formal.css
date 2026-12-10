@@ -146,3 +146,4 @@ html.tabs-min #tabs a svg{width:22px;height:22px}
 .gate-err{min-height:20px;color:var(--red)!important;font-size:13.5px;margin:10px 0 8px!important}
 .gate-b{width:100%;height:50px;border-radius:14px;background:var(--f-blue);color:#fff;font-size:16px;font-weight:600;justify-content:center}
 .gate-b:disabled{opacity:.6}
+.gate-alt{margin-top:14px;border:0;background:none;color:var(--f-blue);font:inherit;font-size:15px;cursor:pointer;padding:8px}
