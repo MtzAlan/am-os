@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../logo.jpg">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta
+    name="description"
+    content="Explora accesorios y refacciones para celular y prepara tu pedido por WhatsApp."
+  >
+  <title>Protxel | Accesorios para celular</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    /* ──────────────────────────────────────────
+       Tema y estilos generales
+    ────────────────────────────────────────── */
+    :root {
+      color-scheme: dark;
+      --bg: #0A0A0A;
+      --surface: #141414;
+      --surface-alt: #1b1b1b;
+      --border: #262626;
+      --text: #FAFAFA;
+      --muted: #A1A1A1;
+      --accent: #3B82F6;
+      --accent-text: #FFFFFF;
+      --overlay: rgba(0, 0, 0, .68);
+      --glass: rgba(10, 10, 10, .86);
+      --available: #65c68b;
+      --header-height: 72px;
+      --radius: 16px;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F3F3;
+      --border: #E5E5E5;
+      --text: #0A0A0A;
+      --muted: #606060;
+      --accent: #2563EB;
+      --accent-text: #FFFFFF;
+      --overlay: rgba(0, 0, 0, .45);
+      --glass: rgba(250, 250, 250, .88);
+      --available: #167345;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 140px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.locked { overflow: hidden; }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button, a, input, select, textarea {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button { cursor: pointer; }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .45;
+    }
+
+    a { color: inherit; }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .container {
+      width: min(100% - 40px, 1200px);
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .icon-button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color .2s ease-out, background .2s ease-out;
+    }
+
+    .icon-button:hover { border-color: var(--muted); }
+
+    .primary-button,
+    .secondary-button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity .2s ease-out, transform .2s ease-out;
+    }
+
+    .primary-button {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .secondary-button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .primary-button:hover,
+    .secondary-button:hover {
+      opacity: .88;
+    }
+
+    .full-width { width: 100%; }
+
+    /* ──────────────────────────────────────────
+       Header y hero
+    ────────────────────────────────────────── */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: var(--header-height);
+      border-bottom: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .brand-mark svg { width: 17px; height: 17px; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+      border: 2px solid var(--bg);
+      border-radius: 999px;
+      color: #fff;
+      background: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .cart-count[hidden] { display: none; }
+    .cart-count.bounce { animation: bounce .3s ease-out; }
+
+    .hero {
+      padding: 70px 0 48px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1, h2, h3 {
+      letter-spacing: -.02em;
+      font-weight: 600;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0 auto 16px;
+      font-size: clamp(34px, 6vw, 64px);
+      line-height: 1.08;
+    }
+
+    .hero-copy {
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .search-wrap {
+      position: relative;
+      max-width: 590px;
+      margin: 30px auto 0;
+    }
+
+    .search-wrap > svg {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .search-input {
+      width: 100%;
+      height: 58px;
+      padding: 0 58px 0 50px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+    }
+
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { border-color: var(--accent); }
+
+    .search-shortcut {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* ──────────────────────────────────────────
+       Categorías y filtros
+    ────────────────────────────────────────── */
+    .category-bar {
+      position: sticky;
+      top: var(--header-height);
+      z-index: 20;
+      border-bottom: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .category-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0;
+      scrollbar-width: none;
+    }
+
+    .category-scroll::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: none;
+      min-height: 44px;
+      padding: 0 17px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color .2s ease-out, border-color .2s ease-out, background .2s ease-out;
+    }
+
+    .chip:hover { color: var(--text); }
+
+    .chip.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .catalog { padding: 42px 0 90px; }
+
+    .catalog-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .catalog-heading h2 {
+      margin: 0 0 7px;
+      font-size: 25px;
+    }
+
+    .catalog-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .filter-toggle {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .filter-toggle svg { width: 17px; height: 17px; }
+
+    .filter-panel {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .filter-panel[hidden] { display: none; }
+
+    .field label,
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select,
+    .field textarea,
+    .detail-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .field textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .filter-reset {
+      grid-column: 1 / -1;
+      justify-self: start;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ──────────────────────────────────────────
+       Tarjetas y estados
+    ────────────────────────────────────────── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: transform .25s ease-out, border-color .25s ease-out;
+      animation: fade-in .35s ease-out both;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--muted);
+    }
+
+    .product-open {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+    }
+
+    .product-image {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: var(--surface-alt);
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .product-info { padding: 16px 16px 0; }
+
+    .product-name {
+      min-height: 40px;
+      margin: 0 0 7px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .product-compatibility {
+      overflow: hidden;
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price {
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .old-price {
+      color: var(--muted);
+      font-size: 11px;
+      text-decoration: underline line-through;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 12px 12px 16px;
+    }
+
+    .stock {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .stock::before {
+      width: 6px;
+      height: 6px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--available);
+      content: "";
+    }
+
+    .stock.sold-out::before { background: var(--muted); }
+
+    .add-button {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .add-button:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 20px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    .empty-icon svg { width: 28px; height: 28px; }
+
+    .empty-state h3 { margin-bottom: 8px; font-size: 17px; }
+    .empty-state p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+    .skeleton {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .skeleton-image,
+    .skeleton-line {
+      background: var(--surface-alt);
+      animation: pulse 1.2s ease-in-out infinite alternate;
+    }
+
+    .skeleton-image { aspect-ratio: 1; }
+    .skeleton-body { padding: 16px; }
+    .skeleton-line { height: 12px; margin-bottom: 12px; border-radius: 5px; }
+    .skeleton-line.short { width: 55%; }
+
+    /* ──────────────────────────────────────────
+       Modales y carrito
+    ────────────────────────────────────────── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--overlay);
+    }
+
+    .overlay[hidden] { display: none; }
+
+    .dialog {
+      position: relative;
+      width: min(100%, 900px);
+      max-height: min(90vh, 850px);
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+    }
+
+    .dialog-close {
+      position: absolute;
+      z-index: 2;
+      top: 14px;
+      right: 14px;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .detail-media {
+      padding: 20px;
+      background: var(--surface-alt);
+    }
+
+    .detail-main-image {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .thumbnails {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .thumbnail {
+      width: 54px;
+      height: 54px;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .thumbnail.active { border: 2px solid var(--accent); }
+    .thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+
+    .detail-content { padding: 52px 28px 28px; }
+    .detail-content h2 { margin: 12px 0; font-size: 26px; line-height: 1.2; }
+    .detail-description { color: var(--muted); line-height: 1.7; }
+    .detail-content .price { display: block; margin: 20px 0; font-size: 21px; }
+    .detail-controls { display: grid; gap: 18px; margin: 24px 0; }
+
+    .quantity {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+    }
+
+    .quantity button {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .quantity span {
+      min-width: 24px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cart-overlay {
+      justify-content: flex-end;
+      padding: 0;
+    }
+
+    .cart-drawer {
+      width: min(100%, 440px);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-header h2 { margin: 0; font-size: 20px; }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 24px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      gap: 14px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item img {
+      width: 70px;
+      height: 70px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface-alt);
+    }
+
+    .cart-item h3 { margin: 0 0 6px; font-size: 13px; line-height: 1.4; }
+    .cart-item p { margin: 0 0 8px; color: var(--muted); font-size: 11px; }
+    .cart-item .price { font-size: 13px; }
+    .cart-item-actions { display: flex; flex-direction: column; align-items: end; gap: 4px; }
+    .cart-item-actions .quantity button { width: 36px; height: 36px; }
+    .remove-button { width: 44px; height: 44px; border: 0; background: none; color: var(--muted); }
+    .remove-button svg { width: 17px; height: 17px; margin: auto; }
+
+    .cart-footer {
+      display: grid;
+      gap: 14px;
+      padding: 20px 24px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .total-row.muted { color: var(--muted); font-size: 13px; }
+    .total-row.total { font-size: 16px; font-weight: 700; }
+    .cart-note { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; text-align: center; }
+
+    /* ──────────────────────────────────────────
+       Footer y notificaciones
+    ────────────────────────────────────────── */
+    .footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .footer h2 { margin: 0 0 12px; font-size: 14px; }
+    .footer p { margin: 4px 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .socials { display: flex; gap: 8px; }
+    .socials a { text-decoration: none; }
+
+    .whatsapp-float {
+      position: fixed;
+      z-index: 25;
+      right: 22px;
+      bottom: 22px;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,.12);
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 100;
+      left: 50%;
+      bottom: 26px;
+      transform: translate(-50%, 16px);
+      padding: 13px 18px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease-out, transform .2s ease-out;
+      white-space: nowrap;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      from { opacity: .5; }
+      to { opacity: 1; }
+    }
+
+    @keyframes bounce {
+      50% { transform: scale(1.3); }
+    }
+
+    @media (max-width: 900px) {
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .filter-panel { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .container { width: min(100% - 32px, 1200px); }
+      .hero { padding: 54px 0 38px; }
+      .hero-copy { font-size: 13px; }
+      .search-shortcut { display: none; }
+      .catalog { padding: 32px 0 70px; }
+      .catalog-heading h2 { font-size: 21px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .product-info { padding: 12px 12px 0; }
+      .product-name { font-size: 12px; }
+      .product-bottom { padding-left: 12px; }
+      .price { font-size: 14px; }
+      .filter-panel { gap: 12px; padding: 14px; }
+      .overlay { align-items: flex-end; padding: 0; }
+      .dialog { max-height: 92vh; border-radius: 20px 20px 0 0; }
+      .detail-layout { grid-template-columns: 1fr; }
+      .detail-media { padding: 14px; }
+      .detail-main-image { max-height: 38vh; object-fit: contain; }
+      .detail-content { padding: 24px 20px 28px; }
+      .detail-content h2 { font-size: 21px; }
+      .cart-overlay { align-items: flex-end; }
+      .cart-drawer { width: 100%; height: min(92vh, 850px); border-radius: 20px 20px 0 0; overflow: hidden; }
+      .cart-header, .cart-footer { padding-left: 18px; padding-right: 18px; }
+      .cart-body { padding: 0 18px; }
+      .footer-inner { flex-direction: column; }
+      .whatsapp-float { right: 16px; bottom: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Iconos SVG reutilizables -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 13h12l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.3-4.6a8.5 8.5 0 1 1 16.2-3.9Z"/><path d="M8.5 8.1c.4-.3.8-.3 1 .2l.8 1.5c.1.3 0 .5-.3.8l-.4.5c.5 1 1.4 1.9 2.5 2.4l.5-.5c.2-.2.5-.3.8-.1l1.5.7c.5.2.5.6.2 1-.4.6-1 .9-1.7.8-2.7-.5-5.9-3.6-6.3-6.2-.1-.5.1-.9.4-1.1Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3H14V8c0-.9.3-1.5 1.6-1.5h1.9V3.8c-.8-.1-1.5-.2-2.3-.2-2.5 0-4.2 1.5-4.2 4.3V10H8v3h3v8"/></symbol>
+  </svg>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Ir al inicio">
+        <img src="../logo.jpg" alt="" width="34" height="34" style="border-radius:50%;object-fit:cover">
+        <span data-store-name>Protxel</span>
+      </a>
+
+      <div class="header-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="Cambiar a modo claro">
+          <svg><use href="#i-sun"></use></svg>
+        </button>
+        <button class="icon-button" id="cartButton" type="button" aria-label="Abrir pedido" aria-haspopup="dialog">
+          <svg><use href="#i-bag"></use></svg>
+          <span class="cart-count" id="cartCount" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <p class="eyebrow">Muestra de diseño · productos y precios de ejemplo</p>
+      <h1>Todo para tu celular, en un solo lugar.</h1>
+      <p class="hero-copy">Encuentra lo que necesitas y arma tu pedido en unos cuantos pasos.</p>
+
+      <div class="search-wrap">
+        <svg aria-hidden="true"><use href="#i-search"></use></svg>
+        <label class="sr-only" for="search">Buscar productos</label>
+        <input
+          class="search-input"
+          id="search"
+          type="search"
+          placeholder="Busca por producto, marca o modelo..."
+          autocomplete="off"
+        >
+        <span class="search-shortcut" aria-hidden="true">/</span>
+      </div>
+    </section>
+
+    <nav class="category-bar" aria-label="Categorías de productos">
+      <div class="container">
+        <div class="category-scroll" id="categories"></div>
+      </div>
+    </nav>
+
+    <section class="catalog container" aria-labelledby="catalogTitle">
+      <div class="catalog-heading">
+        <div>
+          <h2 id="catalogTitle">Explora el catálogo</h2>
+          <p id="resultCount" aria-live="polite">Cargando productos...</p>
+        </div>
+
+        <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="filterPanel">
+          <svg aria-hidden="true"><use href="#i-filter"></use></svg>
+          Filtros
+        </button>
+      </div>
+
+      <div class="filter-panel" id="filterPanel" hidden>
+        <div class="field">
+          <label for="brandFilter">Marca compatible</label>
+          <select id="brandFilter">
+            <option value="">Todas las marcas</option>
+            <option>iPhone</option>
+            <option>Samsung</option>
+            <option>Xiaomi</option>
+            <option>Motorola</option>
+            <option>Huawei</option>
+            <option>Oppo</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="minPrice">Precio mínimo</label>
+          <input id="minPrice" type="number" min="0" inputmode="decimal" placeholder="$ 0">
+        </div>
+
+        <div class="field">
+          <label for="maxPrice">Precio máximo</label>
+          <input id="maxPrice" type="number" min="0" inputmode="decimal" placeholder="Sin límite">
+        </div>
+
+        <div class="field">
+          <label for="sort">Ordenar por</label>
+          <select id="sort">
+            <option value="featured">Destacados</option>
+            <option value="low">Menor precio</option>
+            <option value="high">Mayor precio</option>
+            <option value="new">Nuevos</option>
+          </select>
+        </div>
+
+        <button class="filter-reset" id="resetFilters" type="button">Limpiar filtros</button>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h2 data-store-name>Protxel</h2>
+        <p id="footerAddress"></p>
+        <p id="footerHours"></p>
+      </div>
+      <div class="socials" id="socialLinks"></div>
+    </div>
+  </footer>
+
+  <a
+    class="whatsapp-float"
+    id="whatsappFloat"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+  >
+    <svg><use href="#i-whatsapp"></use></svg>
+  </a>
+
+  <!-- Modal de detalle -->
+  <div class="overlay" id="productOverlay" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle" tabindex="-1">
+      <button class="icon-button dialog-close" type="button" data-close="productOverlay" aria-label="Cerrar detalle">
+        <svg><use href="#i-close"></use></svg>
+      </button>
+      <div id="productDetail"></div>
+    </section>
+  </div>
+
+  <!-- Carrito -->
+  <div class="overlay cart-overlay" id="cartOverlay" hidden>
+    <section class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" tabindex="-1">
+      <div class="cart-header">
+        <h2 id="cartTitle">Tu pedido</h2>
+        <button class="icon-button" type="button" data-close="cartOverlay" aria-label="Cerrar pedido">
+          <svg><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="cart-body" id="cartItems"></div>
+
+      <div class="cart-footer">
+        <div class="field">
+          <label for="customerName">Tu nombre <span>(opcional)</span></label>
+          <input id="customerName" type="text" maxlength="100" placeholder="¿Cómo te llamas?">
+        </div>
+        <div class="field">
+          <label for="customerNotes">Notas <span>(opcional)</span></label>
+          <textarea id="customerNotes" maxlength="500" placeholder="Cuéntanos si necesitas algo más"></textarea>
+        </div>
+        <div class="total-row muted"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="total-row total"><span>Total</span><span id="total">$0.00</span></div>
+        <button class="primary-button full-width" id="sendOrder" type="button">
+          <svg aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+          Enviar pedido por WhatsApp
+        </button>
+        <p class="cart-note">La disponibilidad y el precio se confirman con la tienda.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ──────────────────────────────────────────────────────────────
+       CONFIGURACIÓN DE LA TIENDA
+
+       Reemplaza el número por uno real, con código de país y sin
+       espacios ni símbolos. Ejemplo: 525512345678.
+       Reemplaza también dirección, horario y enlaces sociales.
+    ────────────────────────────────────────────────────────────── */
+    const STORE = {
+      name: "Protxel",
+      whatsapp: "523319750790",
+      address: "Guadalajara, Jalisco",
+      hours: "Pedidos por WhatsApp · horario por confirmar",
+      instagram: "", // Ejemplo: https://instagram.com/tu_tienda
+      facebook: ""   // Ejemplo: https://facebook.com/tu_tienda
+    };
+
+    /*
+      PRODUCTOS EDITABLES
+
+      Campos:
+      id: identificador único.
+      category: debe coincidir con una categoría de CATEGORIES.
+      compatible: marcas o modelos usados para búsqueda y filtro.
+      price / oldPrice: precios en pesos mexicanos.
+      badge: "Nuevo", "Más vendido", "Oferta" o "".
+      stock: true = disponible; false = agotado.
+      variants: opciones de color o modelo.
+      images: opcional; si no existe, se usa placehold.co.
+      isNew: define el orden al seleccionar "Nuevos".
+    */
+    const PRODUCTS = [
+      { id: 1, category: "Fundas", name: "Funda MagSafe Transparente iPhone 15 Pro", compatible: "iPhone 15 Pro", price: 299, oldPrice: 399, badge: "Más vendido", stock: true, variants: ["Transparente", "Negro"], isNew: false },
+      { id: 2, category: "Fundas", name: "Funda de Silicón Samsung Galaxy S24", compatible: "Samsung Galaxy S24", price: 249, badge: "", stock: true, variants: ["Negro", "Azul", "Rosa"], isNew: false },
+      { id: 3, category: "Fundas", name: "Funda Antigolpes Xiaomi Redmi Note 13", compatible: "Xiaomi Redmi Note 13", price: 199, badge: "Nuevo", stock: true, variants: ["Negro", "Transparente"], isNew: true },
+      { id: 4, category: "Micas y protectores", name: "Mica de Cristal Templado iPhone 15", compatible: "iPhone 15", price: 129, badge: "Más vendido", stock: true, variants: ["Transparente", "Privacidad"], isNew: false },
+      { id: 5, category: "Micas y protectores", name: "Protector de Pantalla Samsung Galaxy A54", compatible: "Samsung Galaxy A54", price: 119, badge: "", stock: true, variants: ["Transparente"], isNew: false },
+      { id: 6, category: "Micas y protectores", name: "Mica de Privacidad Motorola Edge 40", compatible: "Motorola Edge 40", price: 179, badge: "Nuevo", stock: true, variants: ["Privacidad"], isNew: true },
+      { id: 7, category: "Cargadores", name: "Cargador USB-C de 20 W", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 299, badge: "Más vendido", stock: true, variants: ["Blanco", "Negro"], isNew: false },
+      { id: 8, category: "Cargadores", name: "Cargador Rápido USB-C de 30 W", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 449, oldPrice: 499, badge: "Oferta", stock: true, variants: ["Blanco"], isNew: false },
+      { id: 9, category: "Cargadores", name: "Cargador para Auto USB-C y USB-A", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 279, badge: "", stock: true, variants: ["Negro"], isNew: false },
+      { id: 10, category: "Cables", name: "Cable USB-C a USB-C de 1 m", compatible: "Samsung, Xiaomi, Motorola, Huawei, Oppo, iPhone 15", price: 149, badge: "Más vendido", stock: true, variants: ["Blanco", "Negro"], isNew: false },
+      { id: 11, category: "Cables", name: "Cable USB-C a Lightning de 1 m", compatible: "iPhone con puerto Lightning", price: 199, badge: "", stock: true, variants: ["Blanco"], isNew: false },
+      { id: 12, category: "Cables", name: "Cable Trenzado USB-C de 2 m", compatible: "Samsung, Xiaomi, Motorola, Huawei, Oppo, iPhone 15", price: 229, badge: "Nuevo", stock: true, variants: ["Negro", "Gris"], isNew: true },
+      { id: 13, category: "Audífonos", name: "Audífonos Inalámbricos Bluetooth", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 599, oldPrice: 699, badge: "Oferta", stock: true, variants: ["Negro", "Blanco"], isNew: false },
+      { id: 14, category: "Audífonos", name: "Audífonos con Cable USB-C", compatible: "Samsung, Xiaomi, Motorola, Huawei, Oppo, iPhone 15", price: 249, badge: "", stock: true, variants: ["Blanco", "Negro"], isNew: false },
+      { id: 15, category: "Power banks", name: "Power Bank 10,000 mAh USB-C", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 549, badge: "Más vendido", stock: true, variants: ["Negro", "Blanco"], isNew: false },
+      { id: 16, category: "Power banks", name: "Power Bank Compacta 20,000 mAh", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 899, badge: "Nuevo", stock: true, variants: ["Negro"], isNew: true },
+      { id: 17, category: "Pantallas (refacciones)", name: "Pantalla de Repuesto iPhone 11", compatible: "iPhone 11", price: 899, badge: "", stock: true, variants: ["iPhone 11"], isNew: false },
+      { id: 18, category: "Pantallas (refacciones)", name: "Pantalla de Repuesto Samsung Galaxy A14", compatible: "Samsung Galaxy A14", price: 749, badge: "", stock: false, variants: ["Samsung Galaxy A14"], isNew: false },
+      { id: 19, category: "Pantallas (refacciones)", name: "Pantalla de Repuesto Xiaomi Redmi Note 12", compatible: "Xiaomi Redmi Note 12", price: 999, badge: "Nuevo", stock: true, variants: ["Xiaomi Redmi Note 12"], isNew: true },
+      { id: 20, category: "Baterías (refacciones)", name: "Batería de Repuesto iPhone 11", compatible: "iPhone 11", price: 449, badge: "", stock: true, variants: ["iPhone 11"], isNew: false },
+      { id: 21, category: "Baterías (refacciones)", name: "Batería de Repuesto Samsung Galaxy A32", compatible: "Samsung Galaxy A32", price: 399, badge: "", stock: true, variants: ["Samsung Galaxy A32"], isNew: false },
+      { id: 22, category: "Soportes", name: "Soporte Ajustable para Escritorio", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 199, badge: "Más vendido", stock: true, variants: ["Negro", "Blanco"], isNew: false },
+      { id: 23, category: "Soportes", name: "Soporte Magnético para Auto", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 279, badge: "", stock: true, variants: ["Negro"], isNew: false },
+      { id: 24, category: "Smartwatch y accesorios", name: "Correa de Silicón para Apple Watch", compatible: "Apple Watch 41 mm / 45 mm, iPhone", price: 249, badge: "Nuevo", stock: true, variants: ["41 mm · Negro", "41 mm · Rosa", "45 mm · Negro"], isNew: true },
+      { id: 25, category: "Smartwatch y accesorios", name: "Correa Deportiva para Galaxy Watch", compatible: "Samsung Galaxy Watch", price: 229, badge: "", stock: true, variants: ["Negro", "Gris"], isNew: false },
+      { id: 26, category: "Fundas", name: "Funda Transparente Oppo A78", compatible: "Oppo A78", price: 179, badge: "", stock: true, variants: ["Transparente"], isNew: false },
+      { id: 27, category: "Micas y protectores", name: "Mica de Cristal Huawei P30 Lite", compatible: "Huawei P30 Lite", price: 119, badge: "", stock: true, variants: ["Transparente"], isNew: false }
+    ];
+
+    const CATEGORIES = [
+      "Todos",
+      "Fundas",
+      "Micas y protectores",
+      "Cargadores",
+      "Cables",
+      "Audífonos",
+      "Power banks",
+      "Pantallas (refacciones)",
+      "Baterías (refacciones)",
+      "Soportes",
+      "Smartwatch y accesorios"
+    ];
+
+    /* ──────────────────────────────────────────────────────────────
+       Estado, utilidades y almacenamiento
+    ────────────────────────────────────────────────────────────── */
+    const $ = (selector, parent = document) => parent.querySelector(selector);
+    const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+    const money = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
+    const STORAGE = { cart: "catalogo-carrito-v1", theme: "catalogo-tema-v1" };
+
+    function readStorage(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+      } catch {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // El catálogo sigue funcionando durante esta sesión.
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[character]));
+    }
+
+    // Sin foto propia, se dibuja una ilustración según la categoría (sin depender de servicios externos).
+    const ART = {
+      "Fundas": '<rect x="34" y="14" width="52" height="92" rx="14"/><rect x="42" y="22" width="22" height="22" rx="8"/><circle cx="53" cy="33" r="4"/>',
+      "Micas y protectores": '<rect x="34" y="14" width="52" height="92" rx="10"/><path d="M45 34l16-9M45 52l30-17M45 70l30-17" opacity=".55"/>',
+      "Cargadores": '<rect x="34" y="42" width="52" height="48" rx="11"/><path d="M49 42V22M71 42V22M60 90v14"/><path d="M62 53l-10 15h16l-10 15"/>',
+      "Cables": '<rect x="22" y="14" width="20" height="15" rx="3"/><path d="M32 29v15a13 13 0 0 0 13 13h32a13 13 0 0 1 13 13v0a13 13 0 0 1-13 13H50a10 10 0 0 0-10 10v3"/>',
+      "Audífonos": '<path d="M26 68V56a34 34 0 0 1 68 0v12"/><rect x="18" y="64" width="19" height="32" rx="8"/><rect x="83" y="64" width="19" height="32" rx="8"/>',
+      "Power banks": '<rect x="34" y="14" width="52" height="92" rx="13"/><path d="M50 27h20"/><path d="M63 46 50 65h20L57 84"/>',
+      "Pantallas (refacciones)": '<rect x="34" y="14" width="52" height="92" rx="10"/><path d="M52 22h16M44 40l32 40M76 40 44 80" opacity=".55"/>',
+      "Baterías (refacciones)": '<rect x="22" y="40" width="68" height="42" rx="8"/><path d="M90 52h8v18h-8M58 48l-9 13h14l-9 13"/>',
+      "Soportes": '<rect x="40" y="14" width="40" height="60" rx="9"/><path d="M60 74v12M40 104h40M60 86c-11 0-17 7-20 18M60 86c11 0 17 7 20 18"/>',
+      "Smartwatch y accesorios": '<rect x="36" y="36" width="48" height="48" rx="14"/><path d="M45 36l3-20h24l3 20M45 84l3 20h24l3-20"/><path d="M60 49v12l8 6"/>'
+    };
+
+    function imageFor(product) {
+      if (product.images?.[0]) return product.images[0];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#1d3a6e"/><stop offset="1" stop-color="#10141c"/></radialGradient></defs><rect width="120" height="120" fill="url(#g)"/><g transform="translate(24 24) scale(.6)" fill="none" stroke="#8fc2ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${ART[product.category] || ART["Fundas"]}</g></svg>`;
+      return "data:image/svg+xml," + encodeURIComponent(svg);
+    }
+
+    function normalize(value) {
+      return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function icon(name) {
+      return `<svg aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+    }
+
+    let category = "Todos";
+    let cart = readStorage(STORAGE.cart, []);
+    if (!Array.isArray(cart)) cart = [];
+
+    // Se conservan únicamente productos y variantes que aún existen.
+    cart = cart.filter(item => {
+      const product = PRODUCTS.find(p => p.id === item.id);
+      return product && product.stock && product.variants.includes(item.variant) &&
+        Number.isInteger(item.quantity) && item.quantity > 0;
+    });
+
+    let currentProduct = null;
+    let detailQuantity = 1;
+    let lastFocused = null;
+    let toastTimer;
+
+    const initialTheme = readStorage(STORAGE.theme, "dark");
+    document.documentElement.dataset.theme = initialTheme === "light" ? "light" : "dark";
+
+    $$("[data-store-name]").forEach(element => element.textContent = STORE.name);
+    $("#footerAddress").textContent = STORE.address;
+    $("#footerHours").textContent = STORE.hours;
+    document.title = `${STORE.name} | Accesorios para celular`;
+
+    function validWhatsApp() {
+      return /^52\d{10}$/.test(STORE.whatsapp);
+    }
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("visible"), 2400);
+    }
+
+    function setupStoreLinks() {
+      const links = [
+        ["instagram", "Instagram", STORE.instagram],
+        ["facebook", "Facebook", STORE.facebook]
+      ];
+
+      $("#socialLinks").innerHTML = links
+        .filter(([, , url]) => /^https?:\/\//i.test(url))
+        .map(([symbol, label, url]) =>
+          `<a class="icon-button" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label}">${icon(symbol)}</a>`
+        ).join("");
+
+      const floatingLink = $("#whatsappFloat");
+      if (validWhatsApp()) {
+        floatingLink.href = `https://wa.me/${STORE.whatsapp}`;
+      } else {
+        floatingLink.href = "#";
+        floatingLink.addEventListener("click", event => {
+          event.preventDefault();
+          showToast("Configura el número de WhatsApp de la tienda");
+        });
+      }
+    }
+
+    function updateThemeButton() {
+      const dark = document.documentElement.dataset.theme === "dark";
+      $("#themeButton").innerHTML = icon(dark ? "sun" : "moon");
+      $("#themeButton").setAttribute("aria-label", dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+      $('meta[name="theme-color"]').content = dark ? "#0A0A0A" : "#FAFAFA";
+    }
+
+    $("#themeButton").addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      writeStorage(STORAGE.theme, next);
+      updateThemeButton();
+    });
+
+    /* ──────────────────────────────────────────────────────────────
+       Catálogo y filtros
+    ────────────────────────────────────────────────────────────── */
+    function renderCategories() {
+      $("#categories").innerHTML = CATEGORIES.map(item => `
+        <button
+          class="chip ${item === category ? "active" : ""}"
+          type="button"
+          data-category="${escapeHTML(item)}"
+          aria-pressed="${item === category}"
+        >${escapeHTML(item)}</button>
+      `).join("");
+    }
+
+    function filteredProducts() {
+      const search = normalize($("#search").value.trim());
+      const brand = normalize($("#brandFilter").value);
+      const min = $("#minPrice").value === "" ? 0 : Math.max(0, Number($("#minPrice").value));
+      const max = $("#maxPrice").value === "" ? Infinity : Math.max(0, Number($("#maxPrice").value));
+
+      const result = PRODUCTS.filter(product => {
+        const searchable = normalize(`${product.name} ${product.compatible} ${product.category}`);
+        return (category === "Todos" || product.category === category) &&
+          (!search || searchable.includes(search)) &&
+          (!brand || normalize(product.compatible).includes(brand)) &&
+          product.price >= min && product.price <= max;
+      });
+
+      switch ($("#sort").value) {
+        case "low": result.sort((a, b) => a.price - b.price); break;
+        case "high": result.sort((a, b) => b.price - a.price); break;
+        case "new": result.sort((a, b) => Number(b.isNew) - Number(a.isNew)); break;
+      }
+
+      return result;
+    }
+
+    function renderProducts() {
+      const products = filteredProducts();
+      $("#resultCount").textContent = `${products.length} ${products.length === 1 ? "producto" : "productos"}`;
+
+      if (!products.length) {
+        $("#productGrid").innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">${icon("search")}</div>
+            <h3>No encontramos eso</h3>
+            <p>Intenta con otro modelo o ajusta tus filtros.</p>
+          </div>`;
+        return;
+      }
+
+      $("#productGrid").innerHTML = products.map((product, index) => `
+        <article class="product-card" style="animation-delay:${Math.min(index * 25, 250)}ms">
+          <button class="product-open" type="button" data-product="${product.id}" aria-label="Ver detalles de ${escapeHTML(product.name)}">
+            <div class="product-image">
+              <img src="${escapeHTML(imageFor(product))}" alt="${escapeHTML(product.name)}" loading="lazy">
+              ${product.badge ? `<span class="badge">${escapeHTML(product.badge)}</span>` : ""}
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">${escapeHTML(product.name)}</h3>
+              <p class="product-compatibility">${escapeHTML(product.compatible)}</p>
+              <div class="price-row">
+                <span class="price">${money.format(product.price)}</span>
+                ${product.oldPrice ? `<span class="old-price"><span class="sr-only">Precio anterior </span>${money.format(product.oldPrice)}</span>` : ""}
+              </div>
+            </div>
+          </button>
+          <div class="product-bottom">
+            <span class="stock ${product.stock ? "" : "sold-out"}">${product.stock ? "Disponible" : "Agotado"}</span>
+            <button class="add-button" type="button" data-quick-add="${product.id}" aria-label="Agregar ${escapeHTML(product.name)} al pedido" ${product.stock ? "" : "disabled"}>
+              ${icon("plus")}
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderSkeletons() {
+      $("#productGrid").innerHTML = Array.from({ length: 8 }, () => `
+        <div class="skeleton" aria-hidden="true">
+          <div class="skeleton-image"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line short"></div>
+            <div class="skeleton-line short"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    $("#categories").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      category = button.dataset.category;
+      renderCategories();
+      renderProducts();
+      $(`[data-category="${CSS.escape(category)}"]`)?.focus();
+    });
+
+    $("#filterToggle").addEventListener("click", () => {
+      const panel = $("#filterPanel");
+      panel.hidden = !panel.hidden;
+      $("#filterToggle").setAttribute("aria-expanded", String(!panel.hidden));
+    });
+
+    ["search", "brandFilter", "minPrice", "maxPrice", "sort"].forEach(id => {
+      $(`#${id}`).addEventListener(id === "search" || id.includes("Price") ? "input" : "change", renderProducts);
+    });
+
+    $("#resetFilters").addEventListener("click", () => {
+      $("#brandFilter").value = "";
+      $("#minPrice").value = "";
+      $("#maxPrice").value = "";
+      $("#sort").value = "featured";
+      renderProducts();
+    });
+
+    document.addEventListener("keydown", event => {
+      const target = event.target;
+      const editing = target instanceof HTMLElement &&
+        (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+
+      if (event.key === "/" && !editing && $("#productOverlay").hidden && $("#cartOverlay").hidden) {
+        event.preventDefault();
+        $("#search").focus();
+      }
+    });
+
+    /* ──────────────────────────────────────────────────────────────
+       Diálogos accesibles y detalle de producto
+    ────────────────────────────────────────────────────────────── */
+    function openOverlay(id) {
+      lastFocused = document.activeElement;
+      const overlay = $(`#${id}`);
+      overlay.hidden = false;
+      document.body.classList.add("locked");
+      overlay.querySelector('[role="dialog"]').focus();
+    }
+
+    function closeOverlay(id) {
+      $(`#${id}`).hidden = true;
+      document.body.classList.remove("locked");
+      if (lastFocused instanceof HTMLElement) lastFocused.focus();
+    }
+
+    document.addEventListener("click", event => {
+      const close = event.target.closest("[data-close]");
+      if (close) closeOverlay(close.dataset.close);
+      if (event.target.classList.contains("overlay")) closeOverlay(event.target.id);
+    });
+
+    document.addEventListener("keydown", event => {
+      const overlay = $$(".overlay").find(element => !element.hidden);
+      if (!overlay) return;
+
+      if (event.key === "Escape") {
+        closeOverlay(overlay.id);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      const focusable = $$('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])', overlay)
+        .filter(element => element.offsetParent !== null);
+
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === overlay.querySelector('[role="dialog"]'))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    function openProduct(id) {
+      currentProduct = PRODUCTS.find(product => product.id === id);
+      if (!currentProduct) return;
+      detailQuantity = 1;
+
+      const images = currentProduct.images?.length ? currentProduct.images : [imageFor(currentProduct)];
+
+      $("#productDetail").innerHTML = `
+        <div class="detail-layout">
+          <div class="detail-media">
+            <img class="detail-main-image" id="detailImage" src="${escapeHTML(images[0])}" alt="${escapeHTML(currentProduct.name)}">
+            <div class="thumbnails">
+              ${images.map((src, index) => `
+                <button class="thumbnail ${index === 0 ? "active" : ""}" type="button" data-image="${escapeHTML(src)}" aria-label="Ver imagen ${index + 1}" aria-pressed="${index === 0}">
+                  <img src="${escapeHTML(src)}" alt="">
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="detail-content">
+            <span class="stock ${currentProduct.stock ? "" : "sold-out"}">${currentProduct.stock ? "Disponible" : "Agotado"}</span>
+            <h2 id="detailTitle">${escapeHTML(currentProduct.name)}</h2>
+            <p class="detail-description">
+              ${escapeHTML(currentProduct.description || `Accesorio para ${currentProduct.compatible}. Consulta con la tienda los detalles y la compatibilidad antes de confirmar tu pedido.`)}
+            </p>
+            <span class="price">${money.format(currentProduct.price)}</span>
+            <div class="detail-controls">
+              <div>
+                <label class="field-label" for="variant">Color / modelo</label>
+                <select class="detail-select" id="variant">
+                  ${currentProduct.variants.map(variant => `<option value="${escapeHTML(variant)}">${escapeHTML(variant)}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <span class="field-label">Cantidad</span>
+                <div class="quantity">
+                  <button type="button" data-detail-quantity="-1" aria-label="Reducir cantidad">${icon("minus")}</button>
+                  <span id="detailQuantity">1</span>
+                  <button type="button" data-detail-quantity="1" aria-label="Aumentar cantidad">${icon("plus")}</button>
+                </div>
+              </div>
+            </div>
+            <button class="primary-button full-width" id="addDetail" type="button" ${currentProduct.stock ? "" : "disabled"}>
+              ${currentProduct.stock ? "Agregar al pedido" : "Producto agotado"}
+            </button>
+          </div>
+        </div>`;
+
+      openOverlay("productOverlay");
+    }
+
+    $("#productGrid").addEventListener("click", event => {
+      const open = event.target.closest("[data-product]");
+      const quick = event.target.closest("[data-quick-add]");
+
+      if (open) openProduct(Number(open.dataset.product));
+      if (quick) {
+        const product = PRODUCTS.find(item => item.id === Number(quick.dataset.quickAdd));
+        if (!product) return;
+        // Si hay varias opciones, se pide elegir antes de agregar.
+        if (product.variants.length > 1) openProduct(product.id);
+        else addToCart(product.id, product.variants[0], 1);
+      }
+    });
+
+    $("#productDetail").addEventListener("click", event => {
+      const quantityButton = event.target.closest("[data-detail-quantity]");
+      const thumbnail = event.target.closest("[data-image]");
+
+      if (quantityButton) {
+        detailQuantity = Math.min(99, Math.max(1, detailQuantity + Number(quantityButton.dataset.detailQuantity)));
+        $("#detailQuantity").textContent = detailQuantity;
+      }
+
+      if (thumbnail) {
+        $("#detailImage").src = thumbnail.dataset.image;
+        $$(".thumbnail", $("#productDetail")).forEach(button => {
+          const selected = button === thumbnail;
+          button.classList.toggle("active", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+      }
+
+      if (event.target.closest("#addDetail") && currentProduct) {
+        addToCart(currentProduct.id, $("#variant").value, detailQuantity);
+        closeOverlay("productOverlay");
+      }
+    });
+
+    /* ──────────────────────────────────────────────────────────────
+       Carrito y mensaje de WhatsApp
+    ────────────────────────────────────────────────────────────── */
+    function saveCart() {
+      writeStorage(STORAGE.cart, cart);
+      updateCartCount();
+    }
+
+    function updateCartCount() {
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const badge = $("#cartCount");
+      badge.textContent = count > 99 ? "99+" : count;
+      badge.hidden = count === 0;
+      $("#cartButton").setAttribute("aria-label", `Abrir pedido, ${count} ${count === 1 ? "artículo" : "artículos"}`);
+      badge.classList.remove("bounce");
+      void badge.offsetWidth;
+      if (count) badge.classList.add("bounce");
+    }
+
+    function addToCart(id, variant, quantity) {
+      const product = PRODUCTS.find(item => item.id === id);
+      if (!product || !product.stock || !product.variants.includes(variant)) return;
+
+      const existing = cart.find(item => item.id === id && item.variant === variant);
+      if (existing) existing.quantity = Math.min(99, existing.quantity + quantity);
+      else cart.push({ id, variant, quantity: Math.min(99, quantity) });
+
+      saveCart();
+      showToast("Agregado al pedido ✓");
+    }
+
+    function renderCart() {
+      const container = $("#cartItems");
+
+      if (!cart.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">${icon("bag")}</div>
+            <h3>Tu pedido está vacío</h3>
+            <p>Explora el catálogo y agrega tus productos favoritos.</p>
+          </div>`;
+      } else {
+        container.innerHTML = cart.map((item, index) => {
+          const product = PRODUCTS.find(entry => entry.id === item.id);
+          return `
+            <article class="cart-item">
+              <img src="${escapeHTML(imageFor(product))}" alt="" loading="lazy">
+              <div>
+                <h3>${escapeHTML(product.name)}</h3>
+                <p>${escapeHTML(item.variant)}</p>
+                <span class="price">${money.format(product.price)}</span>
+              </div>
+              <div class="cart-item-actions">
+                <button class="remove-button" type="button" data-remove="${index}" aria-label="Eliminar ${escapeHTML(product.name)}">${icon("trash")}</button>
+                <div class="quantity">
+                  <button type="button" data-cart-index="${index}" data-delta="-1" aria-label="Reducir cantidad de ${escapeHTML(product.name)}">${icon("minus")}</button>
+                  <span>${item.quantity}</span>
+                  <button type="button" data-cart-index="${index}" data-delta="1" aria-label="Aumentar cantidad de ${escapeHTML(product.name)}">${icon("plus")}</button>
+                </div>
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      const total = cart.reduce((sum, item) => {
+        const product = PRODUCTS.find(entry => entry.id === item.id);
+        return sum + product.price * item.quantity;
+      }, 0);
+
+      $("#subtotal").textContent = money.format(total);
+      $("#total").textContent = money.format(total);
+      $("#sendOrder").disabled = cart.length === 0;
+    }
+
+    $("#cartButton").addEventListener("click", () => {
+      renderCart();
+      openOverlay("cartOverlay");
+    });
+
+    $("#cartItems").addEventListener("click", event => {
+      const remove = event.target.closest("[data-remove]");
+      const change = event.target.closest("[data-cart-index]");
+
+      if (remove) cart.splice(Number(remove.dataset.remove), 1);
+
+      if (change) {
+        const index = Number(change.dataset.cartIndex);
+        const next = cart[index].quantity + Number(change.dataset.delta);
+        if (next <= 0) cart.splice(index, 1);
+        else cart[index].quantity = Math.min(99, next);
+      }
+
+      if (remove || change) {
+        saveCart();
+        renderCart();
+      }
+    });
+
+    $("#sendOrder").addEventListener("click", () => {
+      if (!cart.length) return;
+
+      if (!validWhatsApp()) {
+        showToast("Configura el número de WhatsApp de la tienda");
+        return;
+      }
+
+      const name = $("#customerName").value.trim();
+      const notes = $("#customerNotes").value.trim();
+      let total = 0;
+
+      const lines = cart.map(item => {
+        const product = PRODUCTS.find(entry => entry.id === item.id);
+        const lineTotal = product.price * item.quantity;
+        total += lineTotal;
+        return `• ${product.name}\n  ${item.variant} · ${item.quantity} × ${money.format(product.price)} = ${money.format(lineTotal)}`;
+      });
+
+      const message = [
+        `Hola, quiero hacer un pedido en ${STORE.name}:`,
+        "",
+        ...lines,
+        "",
+        `Total: ${money.format(total)}`,
+        ...(name ? ["", `Nombre: ${name}`] : []),
+        ...(notes ? ["", `Notas: ${notes}`] : []),
+        "",
+        "¿Me pueden confirmar disponibilidad?"
+      ].join("\n");
+
+      window.open(`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    });
+
+    // Inicio. Los skeletons se muestran mientras se prepara el catálogo.
+    setupStoreLinks();
+    updateThemeButton();
+    updateCartCount();
+    renderCategories();
+    renderSkeletons();
+    requestAnimationFrame(() => requestAnimationFrame(renderProducts));
+  </script>
+</body>
+</html>
