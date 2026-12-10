@@ -165,7 +165,7 @@
       alcance: { vendido: p.paquete ? nom : '', incluye: [], noIncluye: [], modulos: 0, unidad: 'módulos', funcionalidades: [], revisiones: { incluidas: 2, usadas: 0 }, hitos: [] },
       entregables: [], riesgos: [], dependencias: [], historial: [{ fecha: t, t: 'Proyecto creado desde el prospecto ganado' }] };
     D.proyectos.push(pr);
-    [['Cobrar anticipo', 0, 2, 'Alta'], ['Pedir fotos, precios, logo y redes al cliente', 0, 3, 'Alta'], ['Armar la página con su contenido', 3, 9, 'Media'], ['Revisión con el cliente y ajustes', 9, 12, 'Media'], ['Publicar y entregar', 12, 14, 'Media']].forEach((x) => D.tareas.push({ id: A.id('t'), proyectoId: pr.id, nombre: x[0], descripcion: '', responsableId: e, estado: 'Pendiente', prioridad: x[3], inicio: A.addDays(t, x[1]), limite: A.addDays(t, x[2]), est: 0, real: 0, dependeDe: [], subtareas: [], comentarios: [], archivos: [], recurrente: '', recordatorio: '' }));
+    A.crearPasos(pr);
     A.commit('Prospecto ganado: ' + c.nombre + ' pasó a clientes y proyectos', { tipo: 'proyecto', proyectoId: pr.id, clienteId: c.id });
     save(p.id, { proyectoId: pr.id, clienteId: c.id }, 'Se creó el proyecto ' + pr.codigo);
     A.toast(pr.codigo + ' creado con su cliente y 5 tareas');

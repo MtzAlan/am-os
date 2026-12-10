@@ -229,6 +229,16 @@
   A.ESTADOS_PROY = ['Planeación', 'Por iniciar', 'En desarrollo', 'En revisión', 'Esperando al cliente', 'En pausa', 'Finalizado', 'Cancelado'];
   A.ESTADOS_CLIENTE = ['Prospecto', 'Contactado', 'En negociación', 'Cliente activo', 'Cliente recurrente', 'Inactivo', 'Perdido'];
   A.ESTADOS_TAREA = ['Pendiente', 'En curso', 'Bloqueada', 'Hecha'];
+  // Pasos sugeridos de un proyecto: [nombre, día de inicio, día límite, prioridad, por qué]
+  A.PASOS = [
+    ['Cobrar anticipo', 0, 2, 'Alta', 'Cobra antes de empezar: el cliente queda comprometido y cubres tus gastos, como el dominio.'],
+    ['Pedir fotos, precios, logo y redes al cliente', 0, 3, 'Alta', 'Sin su contenido la página no avanza. Pídelo desde el primer día para no atrasarte.'],
+    ['Armar la página con su contenido', 3, 9, 'Media', 'Es el trabajo en sí. Usa lo que te mandó el cliente y pega el enlace arriba cuando tengas algo que enseñar.'],
+    ['Revisión con el cliente y ajustes', 9, 12, 'Media', 'Enséñasela antes de publicar. Así los cambios son pocos y no se alarga la entrega.'],
+    ['Publicar y entregar', 12, 14, 'Media', 'Publica, manda el enlace final y cobra lo que falte. Después marca el proyecto como Finalizado.'],
+  ];
+  A.porquePaso = (t) => t.porque || (A.PASOS.find((x) => x[0] === t.nombre) || [])[4] || t.descripcion || '';
+  A.crearPasos = (pr) => { const t = A.today(), e = pr.responsableId || (A.data.equipo[0] || {}).id || ''; A.PASOS.forEach((x) => A.data.tareas.push({ id: A.id('t'), proyectoId: pr.id, nombre: x[0], porque: x[4], descripcion: '', responsableId: e, estado: 'Pendiente', prioridad: x[3], inicio: A.addDays(t, x[1]), limite: A.addDays(t, x[2]), est: 0, real: 0, dependeDe: [], subtareas: [], comentarios: [], archivos: [], recurrente: '', recordatorio: '' })); };
   A.SERVICIOS = ['Página web', 'CRM', 'App / software', 'Automatización', 'Solución a medida', 'Mantenimiento y soporte'];
   A.calc = {
     // --- proyectos ---

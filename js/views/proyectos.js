@@ -6,6 +6,9 @@
   const { esc, fmt, calc, icon } = A;
   const VISTAS = [['ejecutiva', 'Ejecutiva'], ['lista', 'Lista'], ['kanban', 'Kanban'], ['calendario', 'Calendario'], ['cronograma', 'Cronograma'], ['gantt', 'Gantt']];
   const SECS = [['resumen', 'Resumen'], ['alcance', 'Alcance'], ['cambios', 'Cambios'], ['entregables', 'Entregables'], ['tareas', 'Tareas'], ['equipo', 'Equipo'], ['finanzas', 'Finanzas'], ['historial', 'Historial']];
+  // Modo sencillo: cuando trabajas solo se muestra lo esencial y en palabras simples.
+  const solo = () => (A.data.equipo || []).length <= 1;
+  const SECS_SOLO = [['resumen', 'Seguimiento'], ['tareas', 'Tareas'], ['entregables', 'Entregas'], ['finanzas', 'Dinero'], ['alcance', 'Qué incluye'], ['cambios', 'Cambios'], ['historial', 'Historial']];
   const SALUD = { bien: ['green', 'Bien'], 'atención': ['orange', 'Atención'], riesgo: ['red', 'En riesgo'] };
   const EST_ENT = ['Pendiente', 'En curso', 'Entregado', 'Aprobado', 'Bloqueado'];
   const TONO_ENT = { Pendiente: '', 'En curso': 'blue', Entregado: 'purple', Aprobado: 'green', Bloqueado: 'red' };
@@ -323,7 +326,8 @@
     const cam = calc.proyCambios(p), nCam = cambiosDe(p).filter((x) => x.estado === 'Aprobado').length, contr = calc.proyContratado(p), costo = calc.proyCosto(p), fact = calc.proyFacturado(p), cob = calc.proyCobrado(p), uti = calc.proyUtilidad(p);
     const pend = cambiosDe(p).filter(pendiente).length;
     const fig = (ic, col, l, v, d, cls, dcls) => `<div class="fin-c"><span class="l"><span class="ico" style="--lc:var(--f-${col})">${icon(ic)}</span>${l}</span><span class="v num ${cls || ''}">${v}</span><span class="d ${dcls || ''}">${d || '&nbsp;'}</span></div>`;
-    const secs = SECS.map(([k, l]) => [k, k === 'cambios' && pend ? `${l} · ${pend}` : l]);
+    const gdir = calc.proyGastos(p); if (solo() && u.sec === 'equipo') u.sec = 'resumen';
+    const secs = (solo() ? SECS_SOLO : SECS).map(([k, l]) => [k, k === 'cambios' && pend ? `${l} · ${pend}` : l]);
     const body = ({ resumen: sResumen, alcance: sAlcance, cambios: sCambios, entregables: sEntregables, tareas: sTareas, equipo: sEquipo, finanzas: sFinanzas, historial: sHistorial }[u.sec] || sResumen)(p);
     const row = (ic, col, l, v, cls) => `<div class="row has-lead">${lead(ic, col)}<span class="t">${l}</span><span class="v ${cls || ''}">${v}</span></div>`;
     root.innerHTML = `<div class="v-proyectos pd" style="--sc:${sc(p)}">
@@ -340,21 +344,25 @@
       <div class="pd-grid">
         <aside class="pd-aside"><div class="group">
           <div class="row has-lead">${lead('person', 'blue')}<span class="t">Responsable</span><span class="v pd-who">${A.avatar(A.name.persona(p.responsableId), 'sm')}${esc(nombre1(p.responsableId))}</span></div>
-          ${row('people', 'indigo', 'Equipo', equipoAv(p, 6))}
+          ${solo() ? '' : row('people', 'indigo', 'Equipo', equipoAv(p, 6))}
           ${row('calendar', 'green', 'Inicio', fmt.date(p.inicio, true))}
           ${row('flag', 'pink', 'Entrega', fmt.date(p.entrega, true), pz.tone === 'down' ? 'down' : '')}
           ${row('clock', 'orange', 'Duración', pl(A.days(p.inicio, p.entrega), 'día'))}
-          ${row('gauge', 'purple', 'Costo consumido', fmt.pct(con), over ? 'down' : '')}
+          ${solo() ? '' : row('gauge', 'purple', 'Costo consumido', fmt.pct(con), over ? 'down' : '')}
         </div></aside>
         <section class="fin" aria-label="Cifras del proyecto">
-          ${fig('doc', 'blue', 'Presupuesto aprobado', fmt.money(p.presupuesto), p.iva ? 'con IVA: ' + fmt.money(contr * 1.16) : 'precio vendido')}
+          ${solo() ? fig('doc', 'blue', 'Precio', fmt.money(contr), p.iva ? 'con IVA: ' + fmt.money(contr * 1.16) : cam ? 'incluye cambios' : 'lo que cobras')
+            + fig('card', 'pink', 'Gastos', fmt.money(costo), gdir ? 'dominio, hosting y otros' : 'sin gastos todavía')
+            + fig('chart', 'mint', 'Neto para ti', fmt.money(uti), 'precio − gastos', uti < 0 ? 'down' : '')
+            + fig('dollar', 'green', 'Cobrado', fmt.money(cob), fact - cob > 0 ? fmt.money(fact - cob) + ' por cobrar' : fact ? 'al corriente' : 'aún sin cobros')
+          : `          ${fig('doc', 'blue', 'Presupuesto aprobado', fmt.money(p.presupuesto), p.iva ? 'con IVA: ' + fmt.money(contr * 1.16) : 'precio vendido')}
           ${fig('repeat', 'orange', 'Cambios aprobados', (cam ? '+' : '') + fmt.money(cam), nCam ? pl(nCam, 'cambio') : 'sin cambios')}
           ${fig('check', 'indigo', 'Contratado total', fmt.money(contr), 'presupuesto + cambios')}
           ${fig('card', 'pink', 'Costos reales', fmt.money(costo), over ? 'Sobrecosto de ' + fmt.money(costo - p.presupuestoCosto) : fmt.pct(con) + ' del presupuestado', over ? 'down' : '', over ? 'down b' : '')}
           ${fig('mail', 'teal', 'Facturado', fmt.money(fact), fmt.pct(contr ? fact / contr : 0) + ' del contratado')}
           ${fig('dollar', 'green', 'Cobrado', fmt.money(cob), fact - cob > 0 ? fmt.money(fact - cob) + ' por cobrar' : fact ? 'al corriente' : 'sin facturas emitidas')}
           ${fig('chart', 'mint', 'Neto para ti', fmt.money(uti), 'precio sin IVA − gastos', uti < 0 ? 'down' : '')}
-          ${fig('gauge', 'purple', 'Margen de utilidad', fmt.pct(calc.proyMargen(p)), 'sobre lo contratado', uti < 0 ? 'down' : '')}
+          ${fig('gauge', 'purple', 'Margen de utilidad', fmt.pct(calc.proyMargen(p)), 'sobre lo contratado', uti < 0 ? 'down' : '')}`}
         </section>
         <div class="pd-main"><div class="pd-seg">${A.seg('sec', secs, u.sec)}</div><div class="pd-sec s-${u.sec}">${body}</div></div>
       </div></div>`;
@@ -362,17 +370,26 @@
   }
 
   /* ---------- Resumen ---------- */
+  function sSeguimiento(p) {
+    const ts = tareasDe(p).slice().sort((a, b) => ((a.limite || '9') < (b.limite || '9') ? -1 : 1)), hechas = ts.filter((x) => x.estado === 'Hecha').length, sig = ts.find((x) => x.estado !== 'Hecha');
+    if (!ts.length) return `<div class="sg-now"><div class="k">Seguimiento</div><div class="n">Este proyecto aún no tiene pasos</div><p>Con los pasos sugeridos la app te dice qué sigue y por qué: anticipo, contenido, armado, revisión y entrega.</p><button class="btn pri" data-act="pasos">${icon('plus')}Usar pasos sugeridos</button></div>`;
+    const late = sig && calc.tareaAtrasada(sig), why = sig ? A.porquePaso(sig) : '';
+    const now = sig ? `<div class="sg-now ${late ? 'late' : ''}"><div class="k">Ahora toca · paso ${ts.indexOf(sig) + 1} de ${ts.length}</div><div class="n">${esc(sig.nombre)}</div>${why ? `<p><b>Por qué:</b> ${esc(why)}</p>` : ''}<div class="f"><span class="${late ? 'down' : 'muted'}">${late ? 'Venció ' : 'Fecha límite: '}${fmt.rel(sig.limite)}</span><button class="btn pri" data-act="paso" data-id="${sig.id}">${icon('check')}Ya lo hice</button></div></div>`
+      : `<div class="sg-now done"><div class="k">Seguimiento</div><div class="n">Todos los pasos están hechos</div><p>${p.estado === 'Finalizado' ? 'El proyecto está entregado y cerrado.' : 'Revisa en Dinero que ya esté cobrado y cambia el estado a Finalizado.'}</p></div>`;
+    return `${now}<div class="cap">Todos los pasos · ${hechas} de ${ts.length}</div><div class="group sg-list">${ts.map((x, i) => { const ok = x.estado === 'Hecha'; return `<div class="row ${ok ? 'ok' : ''}"><button class="hit" data-act="paso" data-id="${x.id}" aria-label="${ok ? 'Marcar como pendiente' : 'Marcar como hecho'}" aria-pressed="${ok}"><span class="check ${ok ? 'on' : ''}"></span></button><a class="grow" data-go="tareas-${x.id}" href="#tareas-${x.id}"><div class="t">${i + 1}. ${esc(x.nombre)}</div><div class="s ${!ok && calc.tareaAtrasada(x) ? 'down' : ''}">${ok ? 'Hecho' : (calc.tareaAtrasada(x) ? 'Venció ' : 'Límite ') + fmt.rel(x.limite)}</div></a></div>`; }).join('')}</div>`;
+  }
   function sResumen(p) {
+    if (solo()) return sSeguimiento(p) + (p.riesgos.length ? `<div class="cap">Riesgos</div><div class="group">${p.riesgos.map((r) => `<div class="row has-lead">${lead('alert', 'orange')}<div class="grow t rs-t">${esc(r.t)}</div></div>`).join('')}</div>` : '');
     const s = salud(p), mot = motivos(p), t = hoy();
-    const frase = s.k === 'cerrado' ? (p.estado === 'Finalizado' ? 'El proyecto se entregó y está cerrado.' : 'El proyecto se canceló.') : mot.length ? cap(mot.join('; ')) + '.' : 'Va en tiempo y dentro del costo presupuestado.';
+    const frase = s.k === 'cerrado' ? (p.estado === 'Finalizado' ? 'El proyecto se entregó y está cerrado.' : 'El proyecto se canceló.') : mot.length ? cap(mot.join('; ')) + '.' : (solo() ? 'Va en tiempo.' : 'Va en tiempo y dentro del costo presupuestado.');
     const hitos = p.alcance.hitos.filter((h) => !h.hecho).sort((a, b) => (a.fecha < b.fecha ? -1 : 1)).slice(0, 4);
     const abiertas = tareasDe(p).filter((x) => x.estado !== 'Hecha').sort((a, b) => (a.limite < b.limite ? -1 : 1)).slice(0, 5);
     return `<div class="rs-health ${s.tone}"><span class="lead ${s.tone}">${icon(s.k === 'bien' || s.k === 'cerrado' ? 'check' : 'alert')}</span><div><div class="h">${s.k === 'cerrado' ? esc(s.txt) : 'Salud: ' + esc(s.txt.toLowerCase())}</div><p>${esc(frase)}</p></div></div>
       <div class="cols c2 rs-cols">
-        <div><div class="cap">Próximos hitos</div>${hitos.length ? `<div class="group">${hitos.map((h) => { const v = h.fecha < t; return `<div class="row has-lead">${lead('flag', v ? 'red' : 'purple')}<div class="grow"><div class="t">${esc(h.t)}</div><div class="s ${v ? 'down' : ''}">${fmt.date(h.fecha)} · ${v ? 'vencido ' : ''}${fmt.rel(h.fecha)}</div></div></div>`; }).join('')}</div>` : '<p class="rs-none">Todos los hitos están cumplidos o no hay fechas comprometidas.</p>'}</div>
-        <div><div class="cap">Tareas abiertas más urgentes</div>${abiertas.length ? `<div class="group">${abiertas.map((x) => { const late = calc.tareaAtrasada(x); return `<a class="row" data-go="tareas-${x.id}" href="#tareas-${x.id}">${A.avatar(A.name.persona(x.responsableId), 'sm')}<div class="grow"><div class="t clip">${esc(x.nombre)}</div><div class="s ${late ? 'down' : ''}">${esc(x.estado)} · ${late ? 'venció ' : 'límite '}${fmt.rel(x.limite)}</div></div>${icon('chev', 'chev')}</a>`; }).join('')}</div>` : '<p class="rs-none">No hay tareas abiertas.</p>'}</div>
-        <div><div class="cap">Riesgos</div>${p.riesgos.length ? `<div class="group">${p.riesgos.slice().sort((a, b) => PRIOS.indexOf(a.nivel) - PRIOS.indexOf(b.nivel)).map((r) => `<div class="row has-lead">${lead('alert', r.nivel === 'Alta' ? 'red' : r.nivel === 'Media' ? 'orange' : 'gray')}<div class="grow t rs-t">${esc(r.t)}</div>${A.pill(r.nivel)}</div>`).join('')}</div>` : '<p class="rs-none">Sin riesgos registrados.</p>'}</div>
-        <div><div class="cap">Dependencias</div>${p.dependencias.length ? `<div class="group">${p.dependencias.map((d) => `<div class="row has-lead">${lead('link', 'teal')}<div class="grow t rs-t">${esc(d)}</div></div>`).join('')}</div>` : '<p class="rs-none">No depende de nada externo.</p>'}</div>
+        <div><div class="cap">${solo() ? 'Fechas importantes' : 'Próximos hitos'}</div>${hitos.length ? `<div class="group">${hitos.map((h) => { const v = h.fecha < t; return `<div class="row has-lead">${lead('flag', v ? 'red' : 'purple')}<div class="grow"><div class="t">${esc(h.t)}</div><div class="s ${v ? 'down' : ''}">${fmt.date(h.fecha)} · ${v ? 'vencido ' : ''}${fmt.rel(h.fecha)}</div></div></div>`; }).join('')}</div>` : (solo() ? '<p class="rs-none">Sin fechas comprometidas.</p>' : '<p class="rs-none">Todos los hitos están cumplidos o no hay fechas comprometidas.</p>')}</div>
+        <div><div class="cap">${solo() ? 'Lo que sigue' : 'Tareas abiertas más urgentes'}</div>${abiertas.length ? `<div class="group">${abiertas.map((x) => { const late = calc.tareaAtrasada(x); return `<a class="row" data-go="tareas-${x.id}" href="#tareas-${x.id}">${A.avatar(A.name.persona(x.responsableId), 'sm')}<div class="grow"><div class="t clip">${esc(x.nombre)}</div><div class="s ${late ? 'down' : ''}">${esc(x.estado)} · ${late ? 'venció ' : 'límite '}${fmt.rel(x.limite)}</div></div>${icon('chev', 'chev')}</a>`; }).join('')}</div>` : '<p class="rs-none">No hay tareas abiertas.</p>'}</div>
+        ${solo() && !p.riesgos.length && !p.dependencias.length ? '' : `<div><div class="cap">Riesgos</div>${p.riesgos.length ? `<div class="group">${p.riesgos.slice().sort((a, b) => PRIOS.indexOf(a.nivel) - PRIOS.indexOf(b.nivel)).map((r) => `<div class="row has-lead">${lead('alert', r.nivel === 'Alta' ? 'red' : r.nivel === 'Media' ? 'orange' : 'gray')}<div class="grow t rs-t">${esc(r.t)}</div>${A.pill(r.nivel)}</div>`).join('')}</div>` : '<p class="rs-none">Sin riesgos registrados.</p>'}</div>
+        <div><div class="cap">Dependencias</div>${p.dependencias.length ? `<div class="group">${p.dependencias.map((d) => `<div class="row has-lead">${lead('link', 'teal')}<div class="grow t rs-t">${esc(d)}</div></div>`).join('')}</div>` : '<p class="rs-none">No depende de nada externo.</p>'}</div>`}
       </div>`;
   }
 
@@ -475,10 +492,10 @@
     return `<div class="sec cb-sec">Neto del proyecto<button class="btn more" data-act="gasto-new">${icon('plus')}Agregar gasto</button></div>
       <div class="group">${ln('Precio del proyecto', fmt.money(contr))}${p.iva ? ln('IVA 16%', '+' + fmt.money(iva), 'muted') + ln('<b>Total a cobrar con IVA</b>', '<b>' + fmt.money(contr + iva) + '</b>') : ''}${gastos.length ? gastos.map((x) => ln('Gasto: ' + esc(x.concepto), '−' + fmt.money(x.monto), 'down')).join('') : ln('Gastos (dominio, hosting…)', fmt.money(0), 'muted')}${cp ? ln('Costo de personal', '−' + fmt.money(cp), 'down') : ''}${ln('<b>Neto para ti</b>', '<b>' + fmt.money(contr - costo) + '</b>', contr - costo < 0 ? 'down' : 'up')}</div>
       <p class="foot-note">${p.iva ? 'El IVA lo cobras y lo entregas al SAT, por eso no cuenta como ganancia tuya.' : 'Si vas a facturar este proyecto, toca Editar y elige "Con factura" para ver el total con IVA.'}</p>
-      <div class="cap">Costo presupuestado contra real</div>
+      ${solo() && !pre ? '<!--' : ''}<div class="cap">Costo presupuestado contra real</div>
       <div class="panel flat fz-cost"><div class="fz-h"><div><span class="fz-v num ${over ? 'down' : ''}">${fmt.money(costo)}</span><span class="muted"> de ${fmt.money(pre)} presupuestados</span></div>${over ? A.pill('Sobrecosto de ' + fmt.money(costo - pre), 'red') : `<span class="muted num">${fmt.money(pre - costo)} disponibles</span>`}</div>
         <div class="fz-bar"><i class="a" style="width:${(cp / max) * 100}%"></i><i class="b" style="width:${(g / max) * 100}%"></i>${over ? `<s style="left:${(pre / max) * 100}%"></s><em style="left:${(pre / max) * 100}%"></em>` : ''}</div>
-        <div class="fz-leg"><span><i class="a"></i>Personal <b class="num">${fmt.money(cp)}</b></span><span><i class="b"></i>Gastos directos <b class="num">${fmt.money(g)}</b></span>${over ? '<span><i class="m"></i>Límite presupuestado</span>' : ''}</div></div>
+        <div class="fz-leg"><span><i class="a"></i>Personal <b class="num">${fmt.money(cp)}</b></span><span><i class="b"></i>Gastos directos <b class="num">${fmt.money(g)}</b></span>${over ? '<span><i class="m"></i>Límite presupuestado</span>' : ''}</div></div>${solo() && !pre ? '-->' : ''}
       <div class="cap">Facturas</div>
       ${fs.length ? `<div class="table-wrap"><table class="t stack"><thead><tr><th>Folio</th><th>Concepto</th><th>Emitida</th><th>Vence</th><th class="n">Importe</th><th class="n">Saldo</th><th>Estado</th></tr></thead><tbody>
         ${fs.map((f) => { const st = calc.factEstado(f), saldo = calc.factSaldo(f);
@@ -488,8 +505,8 @@
         <div><div class="cap">Pagos recibidos</div>${pagos.length ? `<div class="group">${pagos.map((x) => `<div class="row has-lead">${lead('dollar', 'green')}<div class="grow"><div class="t">${esc(A.get.factura(x.facturaId).folio)} · ${esc(x.metodo)}</div><div class="s">${fmt.date(x.fecha, true)}</div></div><span class="v up">${fmt.money(x.monto)}</span></div>`).join('')}</div>` : '<p class="rs-none">Sin pagos registrados.</p>'}</div>
         <div><div class="cap">Gastos directos</div>${gastos.length ? `<div class="group">${gastos.map((x) => `<div class="row has-lead">${lead('card', 'orange')}<div class="grow"><div class="t rs-t">${esc(x.concepto)}</div><div class="s">${esc(x.categoria)} · ${fmt.date(x.fecha, true)}</div></div><span class="v">${fmt.money(x.monto)}</span></div>`).join('')}</div>` : '<p class="rs-none">Sin gastos directos.</p>'}</div>
       </div>
-      <div class="cap">Costo de personal</div>
-      ${per.length ? `<div class="group">${per.map((x) => `<div class="row">${A.avatar(x.e.nombre)}<div class="grow"><div class="t">${esc(x.e.nombre)}</div><div class="s num">${fmt.hours(x.h)} × ${fmt.money(x.e.costoHora)} por hora</div></div><span class="v">${fmt.money(x.costo)}</span></div>`).join('')}<div class="row"><span class="t grow">Total de personal</span><span class="v fz-tot">${fmt.money(cp)}</span></div></div>` : '<p class="rs-none">Sin horas registradas.</p>'}`;
+      ${solo() && !per.length ? '' : '<div class="cap">Costo de personal</div>'}
+      ${solo() && !per.length ? '' : per.length ? `<div class="group">${per.map((x) => `<div class="row">${A.avatar(x.e.nombre)}<div class="grow"><div class="t">${esc(x.e.nombre)}</div><div class="s num">${fmt.hours(x.h)} × ${fmt.money(x.e.costoHora)} por hora</div></div><span class="v">${fmt.money(x.costo)}</span></div>`).join('')}<div class="row"><span class="t grow">Total de personal</span><span class="v fz-tot">${fmt.money(cp)}</span></div></div>` : '<p class="rs-none">Sin horas registradas.</p>'}`;
   }
 
   /* ---------- Historial ---------- */
@@ -510,7 +527,7 @@
     { name: 'responsableId', label: 'Responsable', type: 'select', options: A.data.equipo.map((e) => [e.id, e.nombre]) },
     { name: 'enlace', label: 'Enlace del trabajo', placeholder: 'https://… la página o app que hiciste' }, '—',
     { name: 'inicio', label: 'Inicio', type: 'date' }, { name: 'entrega', label: 'Entrega', type: 'date' }, '—',
-    { name: 'presupuesto', label: 'Presupuesto aprobado', type: 'money' }, { name: 'presupuestoCosto', label: 'Costo presupuestado', type: 'money' },
+    { name: 'presupuesto', label: solo() ? 'Precio que cobras' : 'Presupuesto aprobado', type: 'money' }, { name: 'presupuestoCosto', label: solo() ? 'Gastos que esperas (opcional)' : 'Costo presupuestado', type: 'money' },
     { name: 'iva', label: 'Factura', type: 'select', options: [['', 'Sin factura (sin IVA)'], ['16', 'Con factura: precio + IVA 16%']] }, '—',
     { name: 'prioridad', label: 'Prioridad', type: 'select', options: PRIOS }, { name: 'estado', label: 'Estado', type: 'select', options: A.ESTADOS_PROY },
   ];
@@ -622,7 +639,9 @@
       const sg = e.target.closest('[data-seg] button'); if (sg) { u[sg.parentNode.dataset.seg] = sg.dataset.v; A.render(); return; }
       const act = e.target.closest('[data-act]'); if (!act) return;
       const k = act.dataset.act, c = act.dataset.id && A.data.cambios.find((x) => x.id === act.dataset.id);
-      if (k === 'edit') hojaEditar(p); else if (k === 'alcance') hojaAlcance(p); else if (k === 'cambio-new') hojaCambio(p); else if (k === 'ent-new') hojaEntregable(p); else if (k === 'gasto-new') hojaGasto(p); else if (k === 'copy-link') navigator.clipboard.writeText(/^https?:\/\//i.test(p.enlace) ? p.enlace : 'https://' + p.enlace).then(() => A.toast('Enlace copiado'), () => A.toast('No se pudo copiar'));
+      if (k === 'edit') hojaEditar(p); else if (k === 'alcance') hojaAlcance(p); else if (k === 'cambio-new') hojaCambio(p); else if (k === 'ent-new') hojaEntregable(p); else if (k === 'gasto-new') hojaGasto(p);
+      else if (k === 'pasos') { A.crearPasos(p); A.commit('Se agregaron los pasos sugeridos', meta); }
+      else if (k === 'paso') { const t = A.data.tareas.find((x) => x.id === act.dataset.id); if (!t) return; const ok = t.estado !== 'Hecha'; t.estado = ok ? 'Hecha' : 'Pendiente'; const ts = A.data.tareas.filter((x) => x.proyectoId === p.id); p.avance = ts.length ? ts.filter((x) => x.estado === 'Hecha').length / ts.length : 0; if (ok && p.estado === 'Planeación') p.estado = 'En desarrollo'; A.commit(ok ? `Paso hecho: ${t.nombre}` : '', meta); if (ok) A.toast('Hecho. Avance: ' + fmt.pct(p.avance)); } else if (k === 'copy-link') navigator.clipboard.writeText(/^https?:\/\//i.test(p.enlace) ? p.enlace : 'https://' + p.enlace).then(() => A.toast('Enlace copiado'), () => A.toast('No se pudo copiar'));
       else if (k === 'cambio-ok' && c) aprobarCambio(p, c); else if (k === 'cambio-no' && c) rechazarCambio(p, c);
       else if (k === 'hito') { const h = p.alcance.hitos[+act.dataset.i]; if (!h) return; h.hecho = !h.hecho; A.commit(h.hecho ? `Hito cumplido: ${h.t}` : '', meta); }
     });

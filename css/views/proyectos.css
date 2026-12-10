@@ -588,3 +588,14 @@
 .v-proyectos .pd-link a,.v-proyectos .pd-link button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.22);color:#fff;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
 .v-proyectos .pd-link a{background:#fff;color:var(--sc,#0a84ff)}
 .v-proyectos .pd-link svg{width:16px;height:16px}
+
+.v-proyectos .sg-now{padding:18px 20px;border-radius:var(--r-lg);background:color-mix(in srgb,var(--f-blue) 10%,var(--surface));box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--f-blue) 28%,transparent);margin-bottom:6px}
+.v-proyectos .sg-now.late{background:color-mix(in srgb,var(--f-red) 9%,var(--surface));box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--f-red) 28%,transparent)}
+.v-proyectos .sg-now.done{background:color-mix(in srgb,var(--f-green) 11%,var(--surface));box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--f-green) 28%,transparent)}
+.v-proyectos .sg-now .k{font-size:12.5px;font-weight:650;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.v-proyectos .sg-now .n{font-size:22px;font-weight:650;letter-spacing:-.02em;line-height:1.2;margin:4px 0 6px;text-wrap:balance}
+.v-proyectos .sg-now p{font-size:15px;line-height:1.45;color:var(--ink2);max-width:40em;margin-bottom:12px}
+.v-proyectos .sg-now .f{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;font-size:14px}
+.v-proyectos .sg-now .btn{min-height:44px;padding:0 18px}
+.v-proyectos .sg-list .row{gap:10px}.v-proyectos .sg-list a{color:inherit;text-decoration:none;min-width:0}
+.v-proyectos .sg-list .row.ok .t{color:var(--ink3);text-decoration:line-through}
