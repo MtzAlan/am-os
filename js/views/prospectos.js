@@ -150,11 +150,34 @@
     q.addEventListener('input', () => { u.q = q.value; clearTimeout(qt); qt = setTimeout(() => { A.render(); const n = document.querySelector('.v-prospectos [data-q]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 220); });
   }
 
+  /* ---------- prospecto ganado: crea cliente, proyecto y tareas ---------- */
+  const monto = (p) => +String(p.precio || '').replace(/[^\d.]/g, '') || paqOf(p.paquete)[2] || 0;
+  const proyDe = (p) => p.proyectoId && (A.data.proyectos || []).find((x) => x.id === p.proyectoId);
+  function convertir(p) {
+    if (proyDe(p)) return proyDe(p);
+    const D = A.data, t = A.today(), e = (D.equipo[0] || {}).id || '', t10 = digits(p.telefono);
+    let c = D.clientes.find((x) => (t10 && digits(x.telefono) === t10) || x.nombre.toLowerCase() === String(p.negocio || '').toLowerCase());
+    if (!c) { c = { id: A.id('c'), nombre: p.negocio || 'Cliente', razon: '', contacto: '', correo: '', telefono: tel(p.telefono), industria: p.giro || '', direccion: p.direccion || '', web: '', registro: t, ejecutivoId: e, estado: 'Cliente activo', notas: p.notas || '' }; D.clientes.push(c); }
+    else c.estado = 'Cliente activo';
+    const n = Math.max(2600, ...D.proyectos.map((x) => +(/^AM-(\d+)$/.exec(x.codigo) || [])[1] || 0)) + 1;
+    const nom = (paqOf(p.paquete)[1] || '').replace(/\s*\$.*$/, ''), m = monto(p);
+    const pr = { id: A.id('p'), codigo: 'AM-' + n, nombre: (p.paquete ? nom : 'Página web') + ' · ' + c.nombre, clienteId: c.id, servicio: (A.SERVICIOS || []).includes('Página web') ? 'Página web' : (A.SERVICIOS || [''])[0], responsableId: e, equipo: e ? [e] : [], inicio: t, entrega: A.addDays(t, 14), presupuesto: m, presupuestoCosto: 0, avance: 0, prioridad: 'Media', estado: 'Planeación',
+      alcance: { vendido: p.paquete ? nom : '', incluye: [], noIncluye: [], modulos: 0, unidad: 'módulos', funcionalidades: [], revisiones: { incluidas: 2, usadas: 0 }, hitos: [] },
+      entregables: [], riesgos: [], dependencias: [], historial: [{ fecha: t, t: 'Proyecto creado desde el prospecto ganado' }] };
+    D.proyectos.push(pr);
+    [['Cobrar anticipo', 0, 2, 'Alta'], ['Pedir fotos, precios, logo y redes al cliente', 0, 3, 'Alta'], ['Armar la página con su contenido', 3, 9, 'Media'], ['Revisión con el cliente y ajustes', 9, 12, 'Media'], ['Publicar y entregar', 12, 14, 'Media']].forEach((x) => D.tareas.push({ id: A.id('t'), proyectoId: pr.id, nombre: x[0], descripcion: '', responsableId: e, estado: 'Pendiente', prioridad: x[3], inicio: A.addDays(t, x[1]), limite: A.addDays(t, x[2]), est: 0, real: 0, dependeDe: [], subtareas: [], comentarios: [], archivos: [], recurrente: '', recordatorio: '' }));
+    A.commit('Prospecto ganado: ' + c.nombre + ' pasó a clientes y proyectos', { tipo: 'proyecto', proyectoId: pr.id, clienteId: c.id });
+    save(p.id, { proyectoId: pr.id, clienteId: c.id }, 'Se creó el proyecto ' + pr.codigo);
+    A.toast(pr.codigo + ' creado con su cliente y 5 tareas');
+    return pr;
+  }
+
   /* ---------- ficha y alta ---------- */
   const campos = (p) => [
     { name: 'negocio', label: 'Negocio', placeholder: 'Nombre del negocio' }, { name: 'giro', label: 'Giro', placeholder: 'Restaurante, taller, estética…' },
     { name: 'telefono', label: 'WhatsApp', placeholder: '10 dígitos' }, { name: 'direccion', label: 'Dirección', placeholder: 'Calle, colonia, municipio' }, '—',
     { name: 'etapa', label: 'Etapa', type: 'select', options: ETAPAS }, { name: 'paquete', label: 'Paquete', type: 'select', options: PAQ.map((x) => [x[0], x[1]]) },
+    { name: 'precio', label: 'Precio cotizado', placeholder: 'Lo que le propusiste, ej. $4,200' },
     { name: 'seguimiento', label: 'Seguimiento', type: 'date' }, '—',
     { name: 'notas', label: 'Notas', type: 'textarea', placeholder: 'Lo que te dijo, horarios, con quién hablar…' },
     { name: 'mensaje', label: 'Mensaje', type: 'textarea', placeholder: p ? mensajeBase(p) : 'Si lo dejas vacío se arma uno según el giro.' },
@@ -162,13 +185,15 @@
   function ficha(p) {
     const hist = (p.historial || []).slice().reverse().slice(0, 8);
     A.sheet({ title: p.negocio || 'Prospecto', ok: 'Guardar', wide: true,
-      html: `<div class="v-prospectos-f"><div class="pr-fa">${wa(p) ? `<a class="btn" href="${esc(wa(p))}" target="_blank" rel="noopener">${A.icon('send')}Abrir WhatsApp</a>` : ''}${waM(p) ? `<a class="btn plain" href="${esc(waM(p))}" target="_blank" rel="noopener">${A.icon('globe')}Enviar muestra</a>` : ''}<a class="btn plain" href="${esc(muestra(p))}" target="_blank" rel="noopener">Ver muestra</a><button class="btn plain" data-copym>Copiar enlace</button><button class="btn plain" data-copy>${A.icon('doc')}Copiar mensaje</button><span class="grow"></span>${pillE(p)}</div>
+      html: `<div class="v-prospectos-f"><div class="pr-fa">${wa(p) ? `<a class="btn" href="${esc(wa(p))}" target="_blank" rel="noopener">${A.icon('send')}Abrir WhatsApp</a>` : ''}${waM(p) ? `<a class="btn plain" href="${esc(waM(p))}" target="_blank" rel="noopener">${A.icon('globe')}Enviar muestra</a>` : ''}<a class="btn plain" href="${esc(muestra(p))}" target="_blank" rel="noopener">Ver muestra</a><button class="btn plain" data-copym>Copiar enlace</button><button class="btn plain" data-copy>${A.icon('doc')}Copiar mensaje</button>${proyDe(p) ? `<button class="btn plain" data-proy>${A.icon('folder')}Ver proyecto</button>` : ['propuesta', 'ganado'].includes(p.etapa) ? `<button class="btn plain" data-conv>${A.icon('folder')}Pasar a proyecto</button>` : ''}<span class="grow"></span>${pillE(p)}</div>
         ${A.form(campos(p), Object.assign({}, p, { telefono: tel(p.telefono), etapa: p.etapa || 'nuevo' }))}
         ${hist.length ? `<div class="cap">Historial</div><div class="group">${hist.map((h) => `<div class="row"><span class="grow">${esc(h.t)}</span><span class="small muted">${esc(A.fmt.date(h.f))}</span></div>`).join('')}</div>` : ''}
         <p style="margin-top:18px"><button class="btn plain danger" data-del>${A.icon('trash')}Eliminar prospecto</button></p></div>`,
       onOpen(el, close) {
         el.querySelector('[data-copym]').onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Muestra para ' + (p.negocio || ''), url: muestra(p) }); else { await navigator.clipboard.writeText(muestra(p)); A.toast('Enlace de la muestra copiado.'); } } catch (e) { try { await navigator.clipboard.writeText(muestra(p)); A.toast('Enlace de la muestra copiado.'); } catch (x) {} } };
         el.querySelector('[data-copy]').onclick = async () => { try { await navigator.clipboard.writeText(el.querySelector('[name=mensaje]').value.trim() || mensajeBase(p)); A.toast('Mensaje copiado.'); } catch (e) { A.toast('No se pudo copiar.'); } };
+        const bp = el.querySelector('[data-proy]'); if (bp) bp.onclick = () => { close(); A.go('proyectos', p.proyectoId); };
+        const bc = el.querySelector('[data-conv]'); if (bc) bc.onclick = async () => { const v = A.readForm(el); v.telefono = digits(v.telefono); v.etapa = 'ganado'; await save(p.id, Object.assign(v, { enviado: true, respondio: 'si' }), p.etapa !== 'ganado' ? 'Etapa: Ganado' : ''); close(); const pr = convertir(S.items.find((x) => x.id === p.id) || p); A.go('proyectos', pr.id); };
         let armed = false; const d = el.querySelector('[data-del]');
         d.onclick = () => { if (!armed) { armed = true; d.lastChild.textContent = 'Toca otra vez para eliminar'; return; } close(); remove(p.id); A.toast('Se eliminó ' + (p.negocio || 'el prospecto') + '.'); };
       },
@@ -177,7 +202,7 @@
         v.telefono = digits(v.telefono);
         const patch = Object.assign({}, v);
         if (v.etapa !== (p.etapa || 'nuevo')) { patch.enviado = v.etapa !== 'nuevo' && v.etapa !== 'descartado' ? true : v.etapa === 'nuevo' ? false : enviado(p); if (v.etapa === 'nuevo' || v.etapa === 'contactado') patch.respondio = ''; if (['respondio', 'propuesta', 'ganado'].includes(v.etapa)) patch.respondio = 'si'; }
-        save(p.id, patch, v.etapa !== (p.etapa || 'nuevo') ? 'Etapa: ' + (ETAPAS.find((e) => e[0] === v.etapa) || [])[1] : '').then(repaint);
+        save(p.id, patch, v.etapa !== (p.etapa || 'nuevo') ? 'Etapa: ' + (ETAPAS.find((e) => e[0] === v.etapa) || [])[1] : '').then(() => { if (v.etapa === 'ganado' && p.etapa !== 'ganado') convertir(S.items.find((x) => x.id === p.id) || p); repaint(); });
       },
       onClose: repaint });
   }
