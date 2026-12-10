@@ -129,6 +129,27 @@ footer{text-align:center;color:var(--ink2);font-size:12.5px;padding:34px 0 6px}
 .sheet .note{margin:0 22px 16px;font-size:12.5px;color:var(--ink2);text-align:center}
 .toast{position:fixed;left:50%;top:calc(74px + env(safe-area-inset-top));z-index:60;transform:translate(-50%,-90px);opacity:0;padding:10px 18px;border-radius:99px;background:rgba(245,247,251,.95);color:#07090f;font-size:14px;font-weight:600;transition:.45s var(--spring);pointer-events:none;white-space:nowrap}
 .toast.on{transform:translate(-50%,0);opacity:1}
+
+    /* Visítanos: dirección, horario, mapa y redes */
+    .visit{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:40px auto;border:1px solid var(--vline);border-radius:22px;overflow:hidden;background:var(--vbg)}
+    .visit-info{padding:28px}
+    .visit-eyebrow{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--vmuted)}
+    .visit h2{margin:0 0 10px;font-size:24px;letter-spacing:-.02em;line-height:1.2}
+    .visit-addr{margin:0 0 14px;color:var(--vmuted);line-height:1.55;font-size:14px}
+    .visit-state{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-weight:600;font-size:14px}
+    .visit-state::before{content:"";width:8px;height:8px;border-radius:50%;background:#8a8a8a}
+    .visit-state[data-open="true"]::before{background:#34c77b;box-shadow:0 0 8px #34c77b}
+    .visit-hours{display:grid;gap:2px;margin-bottom:18px;font-size:13.5px;color:var(--vmuted);font-variant-numeric:tabular-nums}
+    .visit-hours div{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;border-radius:8px}
+    .visit-hours .today{background:var(--vhi);color:var(--vtext);font-weight:600}
+    .visit-actions,.visit-social{display:flex;flex-wrap:wrap;gap:8px}
+    .vbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--vline);color:var(--vtext);text-decoration:none;font-weight:600;font-size:13.5px}
+    .vbtn.solid{background:var(--vtext);color:var(--vinv);border-color:transparent}
+    .vbtn.pending{display:none}
+    .visit-map{min-height:340px;background:var(--vhi)}
+    .visit-map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+    @media (max-width:760px){.visit{grid-template-columns:1fr}.visit-info{padding:22px 18px}.visit-map,.visit-map iframe{min-height:280px}}
+.visit{--vbg:var(--s1);--vline:var(--line);--vmuted:var(--ink2);--vtext:var(--ink);--vinv:#07090f;--vhi:rgba(255,255,255,.06);margin:34px 0 0}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 @media(min-width:820px){
   .hero{grid-template-columns:1fr 1fr;text-align:left;padding:56px 0 20px}
@@ -194,9 +215,32 @@ footer{text-align:center;color:var(--ink2);font-size:12.5px;padding:34px 0 6px}
     <button id="addcombo">Agregar combo</button>
   </section>
   <section class="perks">
-    <div><b>Entrega el mismo día</b><span>En Guadalajara y zona metropolitana, o pasa a recogerlo.</span></div>
+    <div><b>Entrega el mismo día</b><span>Pasa a recogerlo a Calzada Independencia Norte 3295 o pregunta por envío.</span></div>
     <div><b>Garantía de 30 días</b><span>Si algo falla, te lo cambiamos sin vueltas.</span></div>
     <div><b>Pedido por WhatsApp</b><span>Sin registros ni contraseñas. Confirmas y listo.</span></div>
+  </section>
+
+  <section class="visit " id="visitanos" aria-labelledby="visitTitle">
+    <div class="visit-info">
+      <p class="visit-eyebrow">Visítanos</p>
+      <h2 id="visitTitle">Estamos en Calzada Independencia</h2>
+      <p class="visit-addr">Calzada Independencia Norte 3295, local 6 y 7, Zona E, Col. Ricardo Flores Magón, 44300 Guadalajara, Jal.</p>
+      <p class="visit-state" id="openState"></p>
+      <div class="visit-hours" id="hoursTable"></div>
+      <div class="visit-actions">
+        <a class="vbtn solid" href="https://www.google.com/maps/dir/?api=1&destination=PROTXEL+Accesorios+Para+Celular,+Calzada+Independencia+Norte+3295,+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="vbtn" href="tel:+523319750790">Llamar 33 1975 0790</a>
+      </div>
+      <p class="visit-eyebrow" style="margin-top:22px">Síguenos y escríbenos</p>
+      <div class="visit-social">
+        <a class="vbtn" href="https://wa.me/523319750790" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="vbtn" href="https://wa.me/c/5213319750790" target="_blank" rel="noopener">Catálogo en WhatsApp</a>
+        <a class="vbtn pending" href="#visitanos" data-social="facebook">Facebook</a>
+        <a class="vbtn pending" href="#visitanos" data-social="instagram">Instagram</a>
+        <a class="vbtn pending" href="#visitanos" data-social="tiktok">TikTok</a>
+      </div>
+    </div>
+    <div class="visit-map"><iframe title="Mapa de Protxel en Google Maps" src="https://www.google.com/maps?q=PROTXEL+Accesorios+Para+Celular,+Calzada+Independencia+Norte+3295,+Guadalajara&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </section>
   <footer>Catálogo digital de Protxel · Muestra preparada por Alan Martínez</footer>
 </div>
@@ -332,6 +376,26 @@ $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); draw(); })
 $('#bc').onclick = () => totals().n ? sheet(true) : toast('Tu pedido está vacío');
 $('#open').onclick = () => sheet(true); $('#close').onclick = $('#scrim').onclick = () => sheet(false);
 feature(0); draw(); sync();
+
+    /* Horario real del local: [abre, cierra] en horas, de domingo (0) a sábado (6) */
+    (function () {
+      const H = [[14, 20], [11, 20], [11, 20], [11, 20], [11, 20], [11, 20], [11, 19]];
+      const D = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+      const f = (h) => (h > 12 ? h - 12 : h) + ":00 " + (h >= 12 ? "p. m." : "a. m.");
+      const now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Mexico_City" }));
+      const d = now.getDay(), t = now.getHours() + now.getMinutes() / 60, open = t >= H[d][0] && t < H[d][1];
+      const st = document.getElementById("openState");
+      if (st) { st.textContent = open ? "Abierto ahora · cierra " + f(H[d][1]) : (t < H[d][0] ? "Cerrado · abre hoy " + f(H[d][0]) : "Cerrado · abre mañana " + f(H[(d + 1) % 7][0])); st.dataset.open = open; }
+      const tb = document.getElementById("hoursTable");
+      if (tb) tb.innerHTML = [1, 2, 3, 4, 5, 6, 0].map((k) => `<div class="${k === d ? "today" : ""}"><span>${D[k]}</span><span>${f(H[k][0])} a ${f(H[k][1])}</span></div>`).join("");
+    })();
+
+    /* Redes: pon aquí los enlaces reales y los botones aparecen solos */
+    (function () {
+      const SOCIAL = { facebook: "", instagram: "", tiktok: "" };
+      document.querySelectorAll("[data-social]").forEach((a) => { const u = SOCIAL[a.dataset.social]; if (/^https?:\/\//.test(u)) { a.href = u; a.target = "_blank"; a.rel = "noopener"; a.classList.remove("pending"); } });
+    })();
+
 </script>
 </body>
 </html>
