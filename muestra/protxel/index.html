@@ -1143,7 +1143,7 @@
         <p id="footerAddress"></p>
         <p id="footerHours"></p>
       </div>
-      <div class="socials" id="socialLinks"></div>
+      <div><div class="socials" id="socialLinks"></div><p>Fotos de muestra: Unsplash</p></div>
     </div>
   </footer>
 
@@ -1234,48 +1234,32 @@
       isNew: define el orden al seleccionar "Nuevos".
     */
     const PRODUCTS = [
-      { id: 1, category: "Fundas", name: "Funda MagSafe Transparente iPhone 15 Pro", compatible: "iPhone 15 Pro", price: 299, oldPrice: 399, badge: "Más vendido", stock: true, variants: ["Transparente", "Negro"], isNew: false },
-      { id: 2, category: "Fundas", name: "Funda de Silicón Samsung Galaxy S24", compatible: "Samsung Galaxy S24", price: 249, badge: "", stock: true, variants: ["Negro", "Azul", "Rosa"], isNew: false },
-      { id: 3, category: "Fundas", name: "Funda Antigolpes Xiaomi Redmi Note 13", compatible: "Xiaomi Redmi Note 13", price: 199, badge: "Nuevo", stock: true, variants: ["Negro", "Transparente"], isNew: true },
-      { id: 4, category: "Micas y protectores", name: "Mica de Cristal Templado iPhone 15", compatible: "iPhone 15", price: 129, badge: "Más vendido", stock: true, variants: ["Transparente", "Privacidad"], isNew: false },
-      { id: 5, category: "Micas y protectores", name: "Protector de Pantalla Samsung Galaxy A54", compatible: "Samsung Galaxy A54", price: 119, badge: "", stock: true, variants: ["Transparente"], isNew: false },
-      { id: 6, category: "Micas y protectores", name: "Mica de Privacidad Motorola Edge 40", compatible: "Motorola Edge 40", price: 179, badge: "Nuevo", stock: true, variants: ["Privacidad"], isNew: true },
-      { id: 7, category: "Cargadores", name: "Cargador USB-C de 20 W", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 299, badge: "Más vendido", stock: true, variants: ["Blanco", "Negro"], isNew: false },
-      { id: 8, category: "Cargadores", name: "Cargador Rápido USB-C de 30 W", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 449, oldPrice: 499, badge: "Oferta", stock: true, variants: ["Blanco"], isNew: false },
-      { id: 9, category: "Cargadores", name: "Cargador para Auto USB-C y USB-A", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 279, badge: "", stock: true, variants: ["Negro"], isNew: false },
-      { id: 10, category: "Cables", name: "Cable USB-C a USB-C de 1 m", compatible: "Samsung, Xiaomi, Motorola, Huawei, Oppo, iPhone 15", price: 149, badge: "Más vendido", stock: true, variants: ["Blanco", "Negro"], isNew: false },
-      { id: 11, category: "Cables", name: "Cable USB-C a Lightning de 1 m", compatible: "iPhone con puerto Lightning", price: 199, badge: "", stock: true, variants: ["Blanco"], isNew: false },
-      { id: 12, category: "Cables", name: "Cable Trenzado USB-C de 2 m", compatible: "Samsung, Xiaomi, Motorola, Huawei, Oppo, iPhone 15", price: 229, badge: "Nuevo", stock: true, variants: ["Negro", "Gris"], isNew: true },
-      { id: 13, category: "Audífonos", name: "Audífonos Inalámbricos Bluetooth", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 599, oldPrice: 699, badge: "Oferta", stock: true, variants: ["Negro", "Blanco"], isNew: false },
-      { id: 14, category: "Audífonos", name: "Audífonos con Cable USB-C", compatible: "Samsung, Xiaomi, Motorola, Huawei, Oppo, iPhone 15", price: 249, badge: "", stock: true, variants: ["Blanco", "Negro"], isNew: false },
-      { id: 15, category: "Power banks", name: "Power Bank 10,000 mAh USB-C", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 549, badge: "Más vendido", stock: true, variants: ["Negro", "Blanco"], isNew: false },
-      { id: 16, category: "Power banks", name: "Power Bank Compacta 20,000 mAh", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 899, badge: "Nuevo", stock: true, variants: ["Negro"], isNew: true },
-      { id: 17, category: "Pantallas (refacciones)", name: "Pantalla de Repuesto iPhone 11", compatible: "iPhone 11", price: 899, badge: "", stock: true, variants: ["iPhone 11"], isNew: false },
-      { id: 18, category: "Pantallas (refacciones)", name: "Pantalla de Repuesto Samsung Galaxy A14", compatible: "Samsung Galaxy A14", price: 749, badge: "", stock: false, variants: ["Samsung Galaxy A14"], isNew: false },
-      { id: 19, category: "Pantallas (refacciones)", name: "Pantalla de Repuesto Xiaomi Redmi Note 12", compatible: "Xiaomi Redmi Note 12", price: 999, badge: "Nuevo", stock: true, variants: ["Xiaomi Redmi Note 12"], isNew: true },
-      { id: 20, category: "Baterías (refacciones)", name: "Batería de Repuesto iPhone 11", compatible: "iPhone 11", price: 449, badge: "", stock: true, variants: ["iPhone 11"], isNew: false },
-      { id: 21, category: "Baterías (refacciones)", name: "Batería de Repuesto Samsung Galaxy A32", compatible: "Samsung Galaxy A32", price: 399, badge: "", stock: true, variants: ["Samsung Galaxy A32"], isNew: false },
-      { id: 22, category: "Soportes", name: "Soporte Ajustable para Escritorio", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 199, badge: "Más vendido", stock: true, variants: ["Negro", "Blanco"], isNew: false },
-      { id: 23, category: "Soportes", name: "Soporte Magnético para Auto", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 279, badge: "", stock: true, variants: ["Negro"], isNew: false },
-      { id: 24, category: "Smartwatch y accesorios", name: "Correa de Silicón para Apple Watch", compatible: "Apple Watch 41 mm / 45 mm, iPhone", price: 249, badge: "Nuevo", stock: true, variants: ["41 mm · Negro", "41 mm · Rosa", "45 mm · Negro"], isNew: true },
-      { id: 25, category: "Smartwatch y accesorios", name: "Correa Deportiva para Galaxy Watch", compatible: "Samsung Galaxy Watch", price: 229, badge: "", stock: true, variants: ["Negro", "Gris"], isNew: false },
-      { id: 26, category: "Fundas", name: "Funda Transparente Oppo A78", compatible: "Oppo A78", price: 179, badge: "", stock: true, variants: ["Transparente"], isNew: false },
-      { id: 27, category: "Micas y protectores", name: "Mica de Cristal Huawei P30 Lite", compatible: "Huawei P30 Lite", price: 119, badge: "", stock: true, variants: ["Transparente"], isNew: false }
+      { id: 1, category: "Fundas", name: "Funda Transparente Antigolpes", compatible: "iPhone 11 / 12 / 13", price: 199, oldPrice: 249, badge: "Más vendido", stock: true, variants: ["iPhone 11", "iPhone 12", "iPhone 13"], images: ["img/case2.webp"], isNew: false },
+      { id: 2, category: "Fundas", name: "Funda con Diseño Azul", compatible: "iPhone 12 / 13 / 14", price: 249, badge: "Nuevo", stock: true, variants: ["iPhone 12", "iPhone 13", "iPhone 14"], images: ["img/case3.webp"], isNew: true },
+      { id: 3, category: "Fundas", name: "Funda Cristal Tornasol", compatible: "Xiaomi Redmi Note, Samsung Galaxy A", price: 229, badge: "", stock: true, variants: ["Xiaomi Redmi Note", "Samsung Galaxy A"], images: ["img/case1.webp"], isNew: false },
+      { id: 4, category: "Micas", name: "Mica de Cristal Templado 9H", compatible: "iPhone, Samsung, Xiaomi, Motorola (instalación incluida)", price: 129, badge: "Más vendido", stock: true, variants: ["Transparente", "Privacidad"], images: ["img/phone.webp"], isNew: false },
+      { id: 5, category: "Cargadores", name: "Cargador Rápido 66 W con Cable", compatible: "Huawei, Xiaomi, Samsung, Motorola, Oppo", price: 449, oldPrice: 499, badge: "Oferta", stock: true, variants: ["Blanco"], images: ["img/chg4.webp"], isNew: false },
+      { id: 6, category: "Cargadores", name: "Cargador de Pared Compacto 20 W", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 249, badge: "", stock: true, variants: ["Blanco"], images: ["img/chg3.webp"], isNew: false },
+      { id: 7, category: "Cargadores", name: "Cargador con Cable Integrado", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 299, badge: "", stock: true, variants: ["Blanco"], images: ["img/chg1.webp"], isNew: false },
+      { id: 8, category: "Cargadores", name: "Cargador Inalámbrico de Bambú", compatible: "iPhone, Samsung (carga inalámbrica)", price: 379, badge: "Nuevo", stock: true, variants: ["Natural"], images: ["img/wchg1.webp"], isNew: true },
+      { id: 9, category: "Cargadores", name: "Base de Carga Magnética", compatible: "iPhone 12 en adelante", price: 429, badge: "", stock: true, variants: ["Blanco"], images: ["img/wchg2.webp"], isNew: false },
+      { id: 10, category: "Cables", name: "Cable Trenzado USB-C de 2 m", compatible: "Samsung, Xiaomi, Motorola, Huawei, Oppo, iPhone 15", price: 229, badge: "Más vendido", stock: true, variants: ["Negro"], images: ["img/cable5.webp"], isNew: false },
+      { id: 11, category: "Cables", name: "Cable USB Blanco de 1 m", compatible: "iPhone con puerto Lightning", price: 179, badge: "", stock: true, variants: ["Blanco"], images: ["img/cable1.webp"], isNew: false },
+      { id: 12, category: "Audífonos", name: "Audífonos Inalámbricos Bluetooth", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 599, oldPrice: 699, badge: "Oferta", stock: true, variants: ["Negro"], images: ["img/earb4.webp"], isNew: false },
+      { id: 13, category: "Audífonos", name: "Audífonos de Cable con Micrófono", compatible: "Entrada 3.5 mm", price: 149, badge: "", stock: true, variants: ["Negro"], images: ["img/earb1.webp"], isNew: false },
+      { id: 14, category: "Audífonos", name: "Diadema Inalámbrica Plata", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 1299, badge: "Nuevo", stock: true, variants: ["Plata"], images: ["img/hp2.webp"], isNew: true },
+      { id: 15, category: "Audífonos", name: "Diadema Inalámbrica Negra", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 1299, badge: "", stock: true, variants: ["Negro"], images: ["img/hp3.webp"], isNew: false },
+      { id: 16, category: "Audífonos", name: "Diadema Inalámbrica Azul", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 1299, badge: "", stock: true, variants: ["Azul"], images: ["img/hp4.webp"], isNew: false },
+      { id: 17, category: "Audífonos", name: "Diadema de Cable Plegable", compatible: "Entrada 3.5 mm", price: 349, badge: "", stock: true, variants: ["Negro"], images: ["img/hp1.webp"], isNew: false },
+      { id: 18, category: "Power banks", name: "Power Bank Metálica 10,000 mAh", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 549, badge: "Más vendido", stock: true, variants: ["Plata"], images: ["img/pb1.webp"], isNew: false },
+      { id: 19, category: "Power banks", name: "Power Bank 20,000 mAh con Cable 3 en 1", compatible: "iPhone, Samsung, Xiaomi, Motorola, Huawei, Oppo", price: 799, oldPrice: 899, badge: "Oferta", stock: true, variants: ["Blanco"], images: ["img/pb2.webp"], isNew: false },
+      { id: 20, category: "Reparaciones", name: "Cambio de Pantalla", compatible: "iPhone, Samsung, Xiaomi, Motorola (precio desde)", price: 899, badge: "", stock: true, variants: ["Cotizar mi modelo"], images: ["img/broken3.webp"], isNew: false },
+      { id: 22, category: "Reparaciones", name: "Cambio de Batería", compatible: "iPhone, Samsung, Xiaomi, Motorola (precio desde)", price: 449, badge: "Más vendido", stock: true, variants: ["Cotizar mi modelo"], images: ["img/batt.webp"], isNew: false },
+      { id: 24, category: "Smartwatch", name: "Correa de Silicón Blanca", compatible: "Smartwatch 20 mm / 22 mm", price: 199, badge: "Nuevo", stock: true, variants: ["20 mm", "22 mm"], images: ["img/sw.webp"], isNew: true },
+      { id: 25, category: "Smartwatch", name: "Smartwatch Deportivo Negro", compatible: "iPhone y Android", price: 249, badge: "", stock: true, variants: ["41 mm", "45 mm"], images: ["img/watch1.webp"], isNew: false }
     ];
 
-    const CATEGORIES = [
-      "Todos",
-      "Fundas",
-      "Micas y protectores",
-      "Cargadores",
-      "Cables",
-      "Audífonos",
-      "Power banks",
-      "Pantallas (refacciones)",
-      "Baterías (refacciones)",
-      "Soportes",
-      "Smartwatch y accesorios"
-    ];
+    const CATEGORIES = ["Todos", "Fundas", "Micas", "Cargadores", "Cables", "Audífonos", "Power banks", "Reparaciones", "Smartwatch"];
 
     /* ──────────────────────────────────────────────────────────────
        Estado, utilidades y almacenamiento
@@ -1283,7 +1267,7 @@
     const $ = (selector, parent = document) => parent.querySelector(selector);
     const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
     const money = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
-    const STORAGE = { cart: "catalogo-carrito-v1", theme: "catalogo-tema-v1" };
+    const STORAGE = { cart: "catalogo-carrito-v2", theme: "catalogo-tema-v1" };
 
     function readStorage(key, fallback) {
       try {
