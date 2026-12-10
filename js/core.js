@@ -315,9 +315,10 @@
   A.render = function () {
     const r = A.route(), v = A.views[r.name], bar = document.getElementById('bar');
     // nodo nuevo en cada pintado: así no se acumulan los listeners que las vistas enlazan sobre root
-    const prev = document.getElementById('view'), root = prev.cloneNode(false); prev.replaceWith(root);
+    // La posición se lee ANTES de vaciar la vista: si no, la página se encoge y el navegador la regresa arriba.
     const key = r.name + '-' + r.param, changed = key !== lastRoute; lastRoute = key;
     const keepY = changed ? 0 : window.scrollY;
+    const prev = document.getElementById('view'), root = prev.cloneNode(false); root.style.minHeight = changed ? '' : prev.offsetHeight + 'px'; prev.replaceWith(root);
     document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === r.name || (a.dataset.nav === 'mas' && !TABS.includes(r.name))));
     bar.querySelector('.back').classList.toggle('show', !!r.param);
     bar.querySelector('.back span').textContent = v.title;
@@ -327,7 +328,7 @@
     try { v.render(root, r.param); } catch (e) { console.error(e); root.innerHTML = A.empty('alert', 'No se pudo mostrar esta vista', e.message); }
     const h1 = root.querySelector('.lt'); bar.querySelector('.ttl').textContent = h1 ? h1.textContent : v.title;
     document.title = (h1 ? h1.textContent : v.title) + ' · AM OS';
-    window.scrollTo(0, keepY); onScroll(); updateCounts();
+    window.scrollTo(0, keepY); root.style.minHeight = ''; onScroll(); updateCounts();
     if (changed) A.countUp(root);
   };
   // Cifras grandes que cuentan desde cero al abrir una pantalla (solo nodos de texto simple; respeta "reducir movimiento").

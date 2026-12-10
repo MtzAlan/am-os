@@ -207,6 +207,15 @@
       onClose: repaint });
   }
 
+  if (A.ctx) A.ctx.add('.v-prospectos .pr-row', (el) => {
+    const p = S.items.find((x) => x.id === el.dataset.id); if (!p) return null; const e = enviado(p);
+    return [wa(p) && { t: 'Abrir WhatsApp', ic: 'send', href: wa(p) },
+      { t: e ? 'Marcar como no enviado' : 'Marcar como enviado', ic: 'check', run: () => marcarEnviado(p, !e).then(repaint) },
+      waM(p) && { t: 'Enviar muestra', ic: 'globe', href: waM(p) },
+      { t: 'Ver ficha', ic: 'doc', sep: true, run: () => ficha(p) },
+      p.etapa !== 'descartado' && { t: 'Descartar', ic: 'trash', danger: true, sep: true, run: () => save(p.id, { etapa: 'descartado' }, 'Etapa: Descartado').then(() => { repaint(); A.toast('Se descartó ' + (p.negocio || 'el prospecto') + '.'); }) }];
+  });
+
   A.view('prospectos', { title: 'Prospectos', icon: 'target',
     render(root) { init(); index(root); },
     add() {
