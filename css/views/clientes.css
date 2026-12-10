@@ -1,0 +1,150 @@
+/* estilos propios de la vista clientes: todos los selectores empiezan con .v-clientes */
+
+/* ---------- cifras tipográficas sobre el fondo ---------- */
+
+/* ---------- índice ---------- */
+.v-clientes .tools{margin-bottom:12px}
+.v-clientes .search{position:relative;display:flex;align-items:center;flex:1;max-width:380px}
+.v-clientes .search svg{position:absolute;left:10px;width:16px;height:16px;color:var(--ink3);pointer-events:none}
+.v-clientes .search .field{width:100%;padding-left:32px;height:36px;border-radius:10px;outline:0}
+.v-clientes .search .field:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent)}
+.v-clientes .chips{margin-bottom:16px}
+.v-clientes .chip{transition:background .15s,color .15s}
+.v-clientes .chip i{font-style:normal;margin-left:3px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.v-clientes .who{display:flex;align-items:center;gap:11px}
+.v-clientes .who.sm{display:inline-flex;gap:7px;vertical-align:middle}
+.v-clientes table.t td{padding-block:10px}
+.v-clientes table.t th .ar{margin-left:4px;color:var(--accent)}
+.v-clientes table.t th[data-sort]:hover{color:var(--ink2)}
+.v-clientes .link{color:var(--accent);font-size:inherit;font-weight:500}
+.v-clientes .group .pill{flex:none}
+
+/* ---------- expediente: cabecera ---------- */
+.v-clientes .crumb{display:inline-flex;align-items:center;gap:2px;margin:0 0 14px -5px;font-size:14px;color:var(--accent)}
+.v-clientes .crumb svg{width:16px;height:16px;stroke-width:2.2}
+.v-clientes .hd{display:flex;align-items:center;gap:20px;margin-bottom:26px}
+.v-clientes .hd .avatar.lg{width:84px;height:84px;font-size:30px;box-shadow:0 6px 18px rgb(0 0 0/.12)}
+.v-clientes .hd-id{flex:1}
+.v-clientes .hd .lt{margin:0}
+.v-clientes .rz{color:var(--ink2);font-size:15px;margin-top:3px}
+.v-clientes .hd-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.v-clientes .ct{font-size:14px;color:var(--ink2);user-select:all}
+.v-clientes .st{position:relative;height:26px;padding:0 8px 0 11px;font-size:13px;cursor:pointer;transition:filter .15s}
+.v-clientes .st svg{width:12px;height:12px;stroke-width:2.6;opacity:.7}
+.v-clientes .st select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;appearance:none;-webkit-appearance:none;font-size:16px}
+.v-clientes .st:has(select:focus-visible){outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+
+/* ---------- expediente: secciones ---------- */
+.v-clientes .secnav{margin-bottom:20px}
+.v-clientes .cap{display:flex;align-items:center;gap:8px}
+.v-clientes .cap.first{margin-top:0}
+.v-clientes .cap .link{margin-left:auto;font-size:13px}
+.v-clientes .cap .pill{margin-left:auto;font-weight:550}
+.v-clientes .cap .pill svg{width:13px;height:13px}
+.v-clientes .body .tools{margin-bottom:4px}
+.v-clientes .body .tools .chips{margin:0}
+.v-clientes .res{gap:22px;align-items:start}
+.v-clientes .kv{gap:11px 16px;margin:0}
+.v-clientes .panel-foot{margin-top:18px;padding-top:14px;border-top:.5px solid var(--sep)}
+.v-clientes .panel.flat{border-radius:var(--r);padding:18px 20px}
+.v-clientes .group .empty{padding:22px 20px;font-size:14px}
+.v-clientes .group .empty svg{width:26px;height:26px;margin-bottom:4px}
+.v-clientes .group .empty b{font-size:15px}
+.v-clientes .row .c{flex:none;width:136px;text-align:right;font-size:14px;color:var(--ink2);white-space:nowrap}
+.v-clientes .row .c.w-pill{width:auto;min-width:150px}
+.v-clientes .row .c.down{color:var(--red)}
+.v-clientes .row .v{min-width:104px}
+.v-clientes .row .v.strong{color:var(--ink);font-weight:550}
+.v-clientes .row .v.up{color:var(--green)}
+.v-clientes .row .v .per{color:var(--ink3);font-weight:400;font-size:13px}
+.v-clientes .row .av{flex:none;width:132px;display:flex;align-items:center;gap:10px;margin-left:8px}
+.v-clientes .row .av b{width:38px;text-align:right;font-weight:550;font-size:14px}
+.v-clientes .row .av .progress{flex:1}
+.v-clientes .notes{padding:4px}
+.v-clientes .notes textarea{display:block;width:100%;min-height:160px;border:0;background:none;resize:none;outline:0;padding:14px 16px;font-size:16px;line-height:1.5;border-radius:11px}
+.v-clientes .notes textarea:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent)}
+
+
+/* ---------- ronda 2: color ---------- */
+.v-clientes .down{color:var(--red)}
+.v-clientes .wgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 26px}
+.v-clientes .widget .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-clientes .pill.est{color:var(--pt);background:color-mix(in srgb,var(--pd) 15%,transparent)}
+.v-clientes .pill.est::before,.v-clientes .pill.dotc::before{background:var(--pd);opacity:1}
+.v-clientes .chip.est{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--pd) 11%,var(--surface))}
+.v-clientes .chip.est .dot{background:var(--pd)}
+.v-clientes .chip.est.on{background:color-mix(in srgb,var(--pd) 24%,var(--surface));color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--pd);font-weight:600}
+.v-clientes .chip.all{background:var(--surface)}
+.v-clientes .chip.all.on{background:color-mix(in srgb,var(--mc) 22%,var(--surface));color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--mc);font-weight:600}
+.v-clientes .chip.on i{color:inherit;opacity:.7}
+.v-clientes .hd .avatar.lg{box-shadow:0 0 0 4px var(--surface),0 8px 22px rgb(0 0 0/.16)}
+.v-clientes .st:hover{filter:brightness(.95)}
+/* acciones rápidas: círculos de color como en Contactos de iOS */
+.v-clientes .qas{display:flex;gap:6px;flex:none}
+.v-clientes .qa{display:flex;flex-direction:column;align-items:center;gap:6px;width:70px;font-size:12px;font-weight:550;color:var(--ink2)}
+.v-clientes .qa i{--lc:inherit;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 80%,#fff),var(--lc));box-shadow:inset 0 .5px 0 rgb(255 255 255/.4),0 6px 14px -4px color-mix(in srgb,var(--lc) 60%,transparent);transition:transform .18s var(--ease),filter .15s}
+.v-clientes .qa i svg{width:22px;height:22px;stroke-width:2}
+.v-clientes a.qa:hover i{transform:translateY(-2px);filter:brightness(1.05)}
+.v-clientes a.qa:active i{transform:scale(.94)}
+.v-clientes .qa.off i{background:var(--fill);color:var(--ink3);box-shadow:none}
+.v-clientes .qa.off{color:var(--ink3)}
+/* historial con icono de color por tipo */
+.v-clientes .timeline{padding-left:0}
+.v-clientes .timeline::before{left:14px;top:14px;bottom:14px}
+.v-clientes .timeline .tl{display:flex;align-items:flex-start;gap:12px;padding-bottom:14px}
+.v-clientes .timeline .tl::before{display:none}
+.v-clientes .timeline .tl:last-child{padding-bottom:0}
+.v-clientes .timeline .tl .lead{position:relative;width:29px;height:29px;border-radius:50%;box-shadow:0 0 0 3px var(--surface)}
+.v-clientes .timeline .tl .lead svg{width:15px;height:15px}
+.v-clientes .timeline .tl .grow{padding-top:3px}
+.v-clientes .timeline .tl time{flex:none;white-space:nowrap;padding-top:5px}
+.v-clientes .timeline .tl .s{margin-top:1px}
+.v-clientes .empty svg{color:var(--mc)}
+.v-clientes .notes{background:color-mix(in srgb,var(--f-yellow) 13%,var(--surface))}
+.v-clientes .cap .pill{color:var(--orange);background:color-mix(in srgb,var(--f-yellow) 22%,transparent)}
+.v-clientes .panel-foot .btn,.v-clientes .link,.v-clientes .crumb{color:var(--accent)}
+
+/* ---------- iPhone ---------- */
+@media(max-width:899px){
+.v-clientes .search{max-width:none}
+.v-clientes .search .field{height:38px;font-size:16px}
+.v-clientes .chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+.v-clientes .chips.scroll::-webkit-scrollbar{display:none}
+.v-clientes .chip{flex:none;height:34px;padding:0 14px}
+.v-clientes .group>.row{min-height:60px}
+.v-clientes .group>.row .avatar{width:40px;height:40px;font-size:15px}
+.v-clientes .group>.row.has-lead+.row.has-lead::before{left:68px}
+.v-clientes .group>.row .lead+.grow{margin-left:0}
+.v-clientes .res .group>.row.has-lead+.row.has-lead::before,.v-clientes .body .group>.row.has-lead+.row.has-lead::before{left:58px}
+/* cabecera centrada, como una ficha de Contactos */
+.v-clientes .hd{flex-direction:column;text-align:center;gap:10px;margin:6px 0 22px}
+.v-clientes .hd .avatar.lg{width:96px;height:96px;font-size:36px}
+.v-clientes .hd .lt{font-size:26px;letter-spacing:-.02em}
+.v-clientes .hd-id{width:100%}
+.v-clientes .hd-meta{flex-direction:column;gap:6px;margin-top:12px}
+.v-clientes .st{height:30px;font-size:13.5px;padding:0 10px 0 13px}
+.v-clientes .secnav{margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);overflow-x:auto;scrollbar-width:none}
+.v-clientes .secnav::-webkit-scrollbar{display:none}
+.v-clientes .secnav .seg{max-width:none}
+.v-clientes .secnav .seg button{height:32px;padding:0 14px;font-size:14px}
+.v-clientes .panel.flat{padding:16px}
+.v-clientes .kv{grid-template-columns:minmax(96px,38%) 1fr}
+.v-clientes .panel-foot .btn{width:100%;height:44px}
+.v-clientes .body .tools .btn{width:100%;height:44px;order:-1;margin-bottom:6px}
+.v-clientes .body .tools .grow{display:none}
+.v-clientes .row .c.w-pill{min-width:0}
+.v-clientes .row .v{min-width:0}
+.v-clientes .row .av{width:74px;flex-direction:column;align-items:flex-end;gap:5px}
+.v-clientes .row .av b{width:auto}
+.v-clientes .row .av .progress{flex:none;width:100%;min-width:0}
+.v-clientes .wgs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.v-clientes .widget{padding:14px 15px;border-radius:18px}
+.v-clientes .widget .v{font-size:23px}
+.v-clientes .widget .l{font-size:12.5px;white-space:nowrap}
+.v-clientes .qas{justify-content:space-evenly;width:100%;margin-top:10px}
+.v-clientes .qa{width:auto;flex:1}
+.v-clientes .qa i{width:54px;height:54px}
+.v-clientes .timeline .tl{flex-wrap:wrap}
+.v-clientes .timeline .tl .grow{flex-basis:calc(100% - 45px)}
+.v-clientes .timeline .tl time{padding:0 0 0 41px;margin-top:-10px}
+}

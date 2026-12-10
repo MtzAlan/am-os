@@ -1,0 +1,181 @@
+/* estilos propios de la vista pipeline: todos los selectores empiezan con .v-pipeline */
+.v-pipeline .down{color:var(--red)}
+.v-pipeline .warn{color:var(--orange)}
+.v-pipeline .up{color:var(--green)}
+
+/* ---------- cabecera: hallazgo + embudo ---------- */
+.v-pipeline .tools{margin-bottom:14px}
+.v-pipeline .hint{font-size:12.5px;color:var(--ink3)}
+
+/* ---------- tablero ---------- */
+.v-pipeline .board{grid-auto-columns:272px}
+.v-pipeline .lane{transition:background .2s,outline-color .2s;padding-bottom:4px}
+.v-pipeline .lane-h span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-pipeline .card{color:var(--ink);padding:12px 12px 10px;-webkit-user-drag:element;user-select:none}
+.v-pipeline .board.dragging .card{transition:none}
+.v-pipeline .board.dragging .card:hover{transform:none}
+.v-pipeline .card .s{margin-top:1px}
+.v-pipeline .card .m{display:flex;align-items:center;gap:8px;margin-top:10px}
+.v-pipeline .card .m b{font-size:17px;font-weight:650;letter-spacing:-.02em}
+.v-pipeline .card .p{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.v-pipeline .card .nx{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:9px;border-top:.5px solid var(--sep);font-size:12.5px;color:var(--ink2)}
+.v-pipeline .card .nx svg{width:14px;height:14px}
+.v-pipeline .card .nx .when{margin-left:auto;flex:none;font-weight:550;white-space:nowrap}
+.v-pipeline .card .nx.down,.v-pipeline .card .f .down{color:var(--red)}
+.v-pipeline .card .nx.warn{color:var(--orange)}
+.v-pipeline .card .nx.faint{color:var(--ink3)}
+.v-pipeline .card .f{margin-top:8px;gap:6px;font-size:12px;color:var(--ink3);white-space:nowrap}
+.v-pipeline .lane.end .card{opacity:.62;box-shadow:none}
+.v-pipeline .lane.end .card:hover{opacity:1}
+.v-pipeline .lane.end .card .f{margin-top:10px}
+.v-pipeline .hole{display:grid;place-items:center;height:64px;margin-bottom:6px;border-radius:11px;border:1px dashed var(--sep);font-size:12.5px;color:transparent;transition:color .2s}
+.v-pipeline .board.dragging .hole,.v-pipeline .lane.over .hole{color:var(--ink3)}
+
+/* ---------- lista ---------- */
+.v-pipeline .chips{margin-bottom:14px}
+.v-pipeline .chip i{font-style:normal;margin-left:3px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.v-pipeline table.t th .ar{margin-left:4px;color:var(--accent)}
+.v-pipeline table.t th,.v-pipeline table.t td{padding-inline:12px}
+.v-pipeline table.t td:first-child,.v-pipeline table.t th:first-child{padding-left:16px}
+.v-pipeline table.t .pr{display:inline-flex;align-items:center;gap:6px}
+.v-pipeline .who{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;white-space:nowrap}
+.v-pipeline table.t th,.v-pipeline table.t td{padding-inline:10px}
+.v-pipeline table.t td.px{max-width:0;width:22%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-pipeline table.t td.ti{white-space:nowrap}
+.v-pipeline table.t td.cl{width:14%;min-width:150px}
+.v-pipeline table.t td .small{margin-top:1px}
+.v-pipeline table.t td.px span{display:block}
+.v-pipeline table.t .avatar{vertical-align:middle;display:inline-grid}
+.v-pipeline table.t tfoot td{border-top:.5px solid var(--sep);border-bottom:0;background:var(--fill2);padding-block:12px}
+
+/* ---------- detalle ---------- */
+.v-pipeline .crumb{display:inline-flex;align-items:center;gap:2px;margin:0 0 14px -5px;font-size:14px;color:var(--accent)}
+.v-pipeline .crumb svg{width:16px;height:16px;stroke-width:2.2}
+.v-pipeline .hd{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px}
+.v-pipeline .hd .lt-sub{margin:4px 0 0}
+.v-pipeline .acts{display:flex;gap:8px;flex:none}
+.v-pipeline .mv{position:relative;cursor:pointer}
+.v-pipeline .mv select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;appearance:none;-webkit-appearance:none;font-size:16px}
+.v-pipeline .mv:has(select:focus-visible){outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+.v-pipeline .path{display:flex;gap:4px;margin-bottom:30px}
+.v-pipeline .path button{flex:1;display:flex;flex-direction:column;gap:8px;padding:6px 0 2px;text-align:left;font-size:12px;font-weight:500;color:var(--ink3);transition:color .2s}
+.v-pipeline .path button i{display:block;height:5px;border-radius:99px;background:var(--fill);transition:background .25s}
+.v-pipeline .path button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:6px}
+.v-pipeline .closed-note{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:550;margin:-14px 0 24px}
+.v-pipeline .closed-note svg{width:16px;height:16px;stroke-width:2.4}
+.v-pipeline .main{gap:28px;align-items:start}
+.v-pipeline .cap.first{margin-top:0}
+.v-pipeline .gone,.v-pipeline .slider[hidden]{display:none}
+.v-pipeline .panel.flat{border-radius:var(--r);padding:18px 20px}
+.v-pipeline .kv{gap:11px 16px;margin:0}
+.v-pipeline .note{font-size:15px;line-height:1.5;white-space:pre-wrap}
+.v-pipeline .group .empty{padding:22px 20px;font-size:14px}
+.v-pipeline .group .empty svg{width:26px;height:26px;margin-bottom:4px}
+.v-pipeline .group .empty b{font-size:15px}
+.v-pipeline .row .btn{flex:none}
+.v-pipeline .row .s.down{color:var(--red)}
+.v-pipeline .row .s.warn{color:var(--orange)}
+.v-pipeline .qv{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.v-pipeline .qv b{font-weight:600}
+.v-pipeline button.row .t{font-weight:550}
+
+/* ---------- ronda 2: color ---------- */
+.v-pipeline .top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:stretch;margin:6px 0 26px}
+.v-pipeline .hero{display:flex;flex-direction:column;gap:14px}
+.v-pipeline .widget.big{flex:1;justify-content:center;padding:22px 26px}
+.v-pipeline .widget.big .v{font-size:clamp(40px,4.6vw,56px);letter-spacing:-.035em;margin:2px 0}
+.v-pipeline .widget.big .d{font-size:14px}
+.v-pipeline .minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.v-pipeline .minis .widget{padding:14px 16px;border-radius:18px}
+.v-pipeline .minis .widget .v{font-size:24px}
+.v-pipeline .widget .l,.v-pipeline .widget .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-pipeline .widget .l svg{flex:none}
+.v-pipeline .funnel-p{display:flex;flex-direction:column}
+.v-pipeline .funnel{flex:1;display:grid;grid-template-columns:minmax(0,auto) minmax(50px,1fr) auto auto;gap:6px 12px;align-items:center;align-content:space-between;font-size:13.5px}
+.v-pipeline .funnel .nm{display:flex;align-items:center;gap:8px}
+.v-pipeline .funnel .bar{height:10px;border-radius:99px;background:var(--fill2);overflow:hidden}
+.v-pipeline .funnel .bar i{display:block;height:100%;border-radius:99px;transition:width .6s var(--ease)}
+.v-pipeline .funnel .c{color:var(--ink3);min-width:14px;text-align:right}
+.v-pipeline .funnel .v{font-weight:600;min-width:56px;text-align:right}
+/* carriles con el color de su etapa */
+.v-pipeline .lane{background:color-mix(in srgb,var(--ec) 9%,var(--fill2));box-shadow:inset 0 3px 0 var(--ec)}
+.v-pipeline .lane-h{align-items:center;padding-top:6px}
+.v-pipeline .lane-h .dot{width:9px;height:9px}
+.v-pipeline .lane.over{outline-color:var(--ec);background:color-mix(in srgb,var(--ec) 20%,var(--fill2))}
+.v-pipeline .sv{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.v-pipeline .card .sv{margin-bottom:6px}
+.v-pipeline .sv .dot{width:7px;height:7px}
+.v-pipeline .pill.dotc::before{background:var(--pd);opacity:1}
+.v-pipeline .chip.all{background:var(--surface)}
+.v-pipeline .chip.all.on{background:color-mix(in srgb,var(--mc) 22%,var(--surface));color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--mc);font-weight:600}
+.v-pipeline .chip.on i{color:inherit;opacity:.75}
+.v-pipeline .empty svg{color:var(--mc)}
+.v-pipeline .mv svg{width:12px;height:12px;stroke-width:2.6;opacity:.7}
+.v-pipeline .mv .dot{width:9px;height:9px}
+/* ruta de etapas en color */
+.v-pipeline .path .done i{background:color-mix(in srgb,var(--ec) 45%,transparent)}
+.v-pipeline .path .done{color:var(--ink2)}
+.v-pipeline .path .on i{background:var(--ec);box-shadow:0 2px 8px -1px color-mix(in srgb,var(--ec) 70%,transparent)}
+.v-pipeline .path .on{color:var(--ink);font-weight:650}
+.v-pipeline .path button:hover{color:var(--ink)}
+.v-pipeline .path button:not(.on):hover i{background:color-mix(in srgb,var(--ec) 60%,transparent)}
+.v-pipeline .path.won .done i{background:color-mix(in srgb,var(--f-green) 50%,transparent)}
+/* detalle: valor, ponderado y probabilidad */
+.v-pipeline .money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.v-pipeline .prob{grid-column:1/-1;display:flex;align-items:center;gap:18px;border-radius:var(--r-lg);padding:16px 20px}
+.v-pipeline .prob .ring span{font-size:14px!important}
+.v-pipeline .prob .pl{font-weight:600}
+.v-pipeline .prob .pd{font-size:13px;color:var(--ink2)}
+.v-pipeline .slider{display:block;margin-top:6px}
+.v-pipeline .slider[hidden]{display:none}
+.v-pipeline .slider input{display:block;width:100%;height:28px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer;--p:50%;--pc:var(--mc)}
+.v-pipeline .slider input::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(to right,var(--pc) var(--p),var(--fill) var(--p))}
+.v-pipeline .slider input::-moz-range-track{height:6px;border-radius:99px;background:var(--fill)}
+.v-pipeline .slider input::-moz-range-progress{height:6px;border-radius:99px;background:var(--pc)}
+.v-pipeline .slider input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgb(0 0 0/.2),0 3px 8px rgb(0 0 0/.14);border:.5px solid rgb(0 0 0/.06)}
+.v-pipeline .slider input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgb(0 0 0/.2),0 3px 8px rgb(0 0 0/.14);border:.5px solid rgb(0 0 0/.06)}
+.v-pipeline button.row .t.acc{color:var(--accent)}
+
+/* ---------- iPhone ---------- */
+@media(max-width:899px){
+.v-pipeline .tools .seg{width:100%;display:flex}
+.v-pipeline .tools .seg button{flex:1;height:32px}
+.v-pipeline .tools .grow{display:none}
+.v-pipeline .board{grid-auto-columns:82%}
+.v-pipeline .chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+.v-pipeline .chip{flex:none;height:34px;padding:0 14px}
+.v-pipeline table.t.stack tr{align-items:center;min-height:58px}
+.v-pipeline table.t.stack td,.v-pipeline table.t.stack td:first-child{padding:0;max-width:none;width:auto}
+.v-pipeline table.t.stack td.ti{grid-column:1;grid-row:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-pipeline table.t.stack td.sub{grid-column:1;grid-row:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-pipeline table.t.stack td.val{grid-column:2;grid-row:1/3;font-weight:550}
+.v-pipeline table.t.stack tfoot tr{background:var(--fill2)}
+.v-pipeline table.t tfoot td{background:none;border:0}
+.v-pipeline .hd{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:18px}
+.v-pipeline .hd .lt{font-size:28px}
+.v-pipeline .acts .btn{flex:1;height:44px}
+.v-pipeline .path{pointer-events:none;margin-bottom:24px;gap:3px}
+.v-pipeline .path button{padding:0}
+.v-pipeline .path button span{display:none}
+.v-pipeline .closed-note{margin-top:-8px}
+.v-pipeline .panel.flat{padding:16px}
+.v-pipeline .kv{grid-template-columns:minmax(96px,36%) 1fr}
+.v-pipeline .group>.row{min-height:56px}
+.v-pipeline .row .btn{height:40px}
+.v-pipeline .top{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:22px}
+.v-pipeline .hero{gap:10px}
+.v-pipeline .widget.big{padding:18px 20px}
+.v-pipeline .widget.big .v{font-size:42px}
+.v-pipeline .widget.big .d{font-size:13px}
+.v-pipeline .minis{gap:8px}
+.v-pipeline .minis .widget{padding:12px 12px;border-radius:16px}
+.v-pipeline .minis .widget .v{font-size:19px}
+.v-pipeline .minis .widget .l{font-size:11.5px;gap:4px}
+.v-pipeline .minis .widget .l svg{display:none}
+.v-pipeline .minis .widget .d{font-size:11.5px}
+.v-pipeline .money{gap:10px}
+.v-pipeline .money .widget{padding:14px 15px;border-radius:18px}
+.v-pipeline .money .widget .v{font-size:23px}
+.v-pipeline .prob{padding:14px 16px;gap:14px;border-radius:18px}
+.v-pipeline .slider input{height:40px}
+}

@@ -1,0 +1,165 @@
+/* estilos propios de la vista portal: todos los selectores empiezan con .v-portal */
+
+/* ---------- franja de administrador ---------- */
+.v-portal .admin{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;font-size:14px;color:var(--ink2)}
+.v-portal .admin>svg{width:18px;height:18px;color:var(--ink3)}
+.v-portal .admin select{font-weight:550;color:var(--ink);max-width:100%}
+
+/* ---------- marco: el portal es otra "ventana" ---------- */
+.v-portal .frame{background:var(--surface2);border-radius:26px;border:.5px solid var(--sep);box-shadow:0 1px 2px rgb(0 0 0/.05),0 18px 50px rgb(0 0 0/.1);overflow:hidden}
+.v-portal .chrome{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-bottom:.5px solid var(--sep);background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.v-portal .chrome i{width:11px;height:11px;border-radius:50%;background:var(--fill);box-shadow:inset 0 0 0 .5px var(--sep);flex:none}
+.v-portal .chrome span{flex:1;text-align:center;font-size:12.5px;font-weight:550;color:var(--ink3);padding-right:47px}
+.v-portal .pp{max-width:840px;margin:0 auto;padding:36px 28px 34px}
+.v-portal .hi{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.v-portal .hi h2{font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.v-portal .hi p{color:var(--ink2);margin-top:4px;font-size:15px}
+.v-portal .hi p b{color:var(--ink);font-weight:600}
+.v-portal .nav{margin-bottom:8px}
+.v-portal .seg{display:flex;width:100%}
+.v-portal .seg button{flex:1 0 auto;height:32px;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.v-portal .bdg{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--orange);color:var(--surface);font-size:11.5px;font-weight:700;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
+.v-portal .sc{animation:v-portal-in .3s var(--ease)}
+@keyframes v-portal-in{from{opacity:0;transform:translateY(4px)}}
+.v-portal .group,.v-portal .table-wrap{box-shadow:none}
+.v-portal .group.pad{padding:18px 18px 4px}
+.v-portal .ft{text-align:center;margin-top:28px}
+.v-portal .row{min-height:56px;padding-block:11px}
+.v-portal .row .t{font-size:15.5px}
+.v-portal .pl{margin-top:7px}
+
+/* proyectos */
+.v-portal .row.pr{gap:16px;padding-block:16px;align-items:center}
+.v-portal .row.pr .t{font-size:17px;font-weight:600;letter-spacing:-.012em;margin-bottom:2px}
+.v-portal .bk{display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-size:15px;height:44px;margin:6px 0 2px -6px}
+.v-portal .bk svg{width:18px;height:18px;stroke-width:2.2}
+.v-portal .ph{display:flex;align-items:center;gap:22px;margin:6px 0 16px}
+.v-portal .ph h3{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:4px}
+.v-portal .lead-t{font-size:16px;line-height:1.45;color:var(--ink2);max-width:62ch;margin-bottom:4px}
+.v-portal .cols{gap:0 22px}
+.v-portal .timeline{padding-left:26px}
+.v-portal .timeline::before{left:6px;width:2px;background:var(--fill)}
+.v-portal .tl{padding-bottom:18px}
+.v-portal .tl::before{left:-26px;top:3px;width:14px;height:14px;box-sizing:border-box;border:2px solid var(--ink3);background:var(--surface)}
+.v-portal .tl.ok::before{background:var(--green);border-color:var(--green)}
+.v-portal .tl.ok::after{content:"";position:absolute;left:-22.5px;top:7px;width:6px;height:3px;border:1.6px solid var(--surface);border-top:0;border-right:0;transform:rotate(-45deg)}
+.v-portal .tl.late::before{border-color:var(--red)}
+.v-portal .tl.next::before{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.v-portal .tl .t{font-weight:550;font-size:15.5px}
+.v-portal .tl.ok .t{color:var(--ink2)}
+.v-portal .inc{list-style:none;margin:0;padding:0 0 12px;display:grid;gap:9px;font-size:15px}
+.v-portal .inc li{display:flex;gap:10px;align-items:flex-start}
+.v-portal .inc svg{width:17px;height:17px;color:var(--green);stroke-width:2.2;margin-top:2px}
+
+/* solicitudes */
+.v-portal .form .frow label{width:auto;flex:none}
+.v-portal .form .frow.block label{font-size:13px}
+.v-portal .form select{cursor:pointer}
+.v-portal .form textarea{min-height:92px}
+.v-portal .send{display:flex;justify-content:flex-end;margin-top:12px}
+.v-portal .send .btn,.v-portal .chg .btn{height:40px;padding:0 20px;font-size:15px}
+.v-portal .row.sol{align-items:flex-start}
+.v-portal .row.sol .t{font-weight:450;line-height:1.38;margin-bottom:3px}
+.v-portal .row.sol .pill{margin-top:2px}
+
+/* cambios */
+.v-portal .chg{background:var(--surface);border-radius:var(--r-lg);padding:20px;margin-bottom:14px}
+.v-portal .chg .top{display:flex;gap:12px;align-items:flex-start}
+.v-portal .chg h4{font-size:18px;font-weight:650;letter-spacing:-.015em;line-height:1.25;margin:0 0 3px}
+.v-portal .chg .s{font-size:13.5px;color:var(--ink2)}
+.v-portal .imp,.v-portal .tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--sep);border-radius:var(--r);overflow:hidden;margin:16px 0}
+.v-portal .imp>div{background:var(--surface2);padding:12px 14px;display:flex;flex-direction:column;gap:1px}
+.v-portal .imp .l,.v-portal .tot .l{font-size:13px;color:var(--ink2);font-weight:500}
+.v-portal .imp b{font-size:22px;font-weight:650;letter-spacing:-.02em}
+.v-portal .imp .x,.v-portal .tot .x{font-size:12.5px;color:var(--ink3)}
+.v-portal .act,.v-portal .cf{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.v-portal .cf span{font-size:14.5px;font-weight:500;min-width:200px}
+
+/* facturas */
+.v-portal .tot{margin:18px 0 0}
+.v-portal .tot>div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:1px}
+.v-portal .tot b{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.v-portal table.t td:first-child span{display:block}
+@media(min-width:900px){.v-portal table.t td{padding-block:12px}}
+
+@media(max-width:899px){
+.v-portal .admin{gap:6px 8px;font-size:13px}
+.v-portal .admin select{flex:1 1 100%;height:40px;font-size:15px}
+.v-portal .frame{border-radius:22px;margin:0 -6px}
+.v-portal .chrome{height:34px}
+.v-portal .chrome i{width:9px;height:9px}
+.v-portal .chrome span{padding-right:41px}
+.v-portal .pp{padding:22px 14px 24px}
+.v-portal .hi{gap:14px;margin-bottom:20px}
+.v-portal .hi .avatar{width:52px;height:52px;font-size:19px}
+.v-portal .hi h2{font-size:28px}
+.v-portal .hi p{font-size:13.5px;line-height:1.35}
+.v-portal .hi p b{display:block;font-size:15px}
+.v-portal .hi p .faint{display:none}
+.v-portal .nav{margin:0 -14px 4px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.v-portal .seg button{height:36px;font-size:14px;padding:0 14px}
+.v-portal .ph{gap:16px}
+.v-portal .ph h3{font-size:21px}
+.v-portal .lead-t{font-size:15px}
+.v-portal .chg{padding:16px;border-radius:18px}
+.v-portal .chg h4{font-size:17px}
+.v-portal .imp b{font-size:19px}
+.v-portal .act .btn{flex:1;height:46px}
+.v-portal .cf .btn{flex:1;height:46px}
+.v-portal .cf span{flex-basis:100%}
+.v-portal .send .btn{width:100%;height:46px}
+.v-portal .tot b{font-size:23px}
+.v-portal .tot>div{padding:14px}
+.v-portal table.t.stack tr{grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:13px 14px;align-items:center}
+.v-portal table.t.stack td:first-child{grid-row:1;grid-column:1}
+.v-portal table.t.stack td.sal{grid-row:1;grid-column:2;font-weight:600;align-self:start}
+.v-portal table.t.stack td.sub{grid-row:2;grid-column:1}
+.v-portal table.t.stack td.est{grid-row:2;grid-column:2;justify-self:end}
+}
+
+/* ---------- ronda 2: color ---------- */
+.v-portal .admin .lead{width:28px;height:28px;border-radius:50%}
+.v-portal .frame{--mc:var(--f-blue)}
+.v-portal .chrome i:nth-child(1){background:var(--f-red)}
+.v-portal .chrome i:nth-child(2){background:var(--f-yellow)}
+.v-portal .chrome i:nth-child(3){background:var(--f-green)}
+.v-portal .hero{padding:26px 26px 22px;border-radius:26px;margin-bottom:22px;gap:20px}
+.v-portal .hero .hi{margin:0;position:relative;z-index:1}
+.v-portal .hero .avatar{background:rgb(255 255 255/.22)!important;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.5);backdrop-filter:blur(6px)}
+.v-portal .hero h2{color:#fff}
+.v-portal .hero p,.v-portal .hero p b{color:#fff}
+.v-portal .hero p{opacity:.92}
+.v-portal .hs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;z-index:1}
+.v-portal .hs button{display:flex;flex-direction:column;gap:1px;text-align:left;padding:11px 14px;border-radius:16px;background:rgb(255 255 255/.17);color:#fff;transition:background .2s}
+.v-portal .hs button:hover{background:rgb(255 255 255/.26)}
+.v-portal .hs b{font-size:24px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.v-portal .hs span{font-size:12.5px;font-weight:550;opacity:.92}
+.v-portal .seg button.on{background:var(--accent);color:#fff;box-shadow:0 2px 8px -2px color-mix(in srgb,var(--accent) 60%,transparent)}
+.v-portal .seg button.on .bdg{background:#fff;color:var(--accent)}
+.v-portal .bdg{background:var(--f-red);color:#fff}
+.v-portal .cap .dot{margin-right:7px}
+.v-portal .lead{border-radius:50%}
+.v-portal .tl.ok::before{background:var(--f-green);border-color:var(--f-green)}
+.v-portal .tl.late::before{border-color:var(--f-red);box-shadow:0 0 0 4px color-mix(in srgb,var(--f-red) 16%,transparent)}
+.v-portal .tl.next::before{border-color:var(--f-blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--f-blue) 18%,transparent)}
+.v-portal .timeline::before{background:linear-gradient(var(--f-green),color-mix(in srgb,var(--f-blue) 50%,transparent))}
+.v-portal .inc svg{color:#fff;background:var(--f-green);border-radius:50%;padding:3px;width:18px;height:18px;stroke-width:3}
+.v-portal .imp .l{display:flex;align-items:center;gap:7px}
+.v-portal .imp .lead{width:22px;height:22px}
+.v-portal .imp .lead svg{width:13px;height:13px}
+.v-portal .imp>div:first-child{background:color-mix(in srgb,var(--f-orange) 9%,var(--surface2))}
+.v-portal .imp>div:last-child{background:color-mix(in srgb,var(--f-green) 9%,var(--surface2))}
+.v-portal .tot{background:none;gap:12px;overflow:visible;border-radius:0}
+.v-portal .tot>.widget{padding:16px 18px;background:linear-gradient(140deg,var(--wa),var(--wb))}
+.v-portal .row.sol.has-lead .lead{margin-top:1px}
+@media(max-width:899px){
+.v-portal .hero{padding:20px 16px 16px;border-radius:22px;gap:16px;margin-bottom:16px}
+.v-portal .hs{gap:8px}
+.v-portal .hs button{padding:10px 10px 9px;border-radius:14px}
+.v-portal .hs b{font-size:19px}
+.v-portal .hs span{font-size:11.5px;line-height:1.2}
+.v-portal .tot{gap:10px}
+.v-portal .tot .widget .v{font-size:23px}
+}
+.v-portal .frame .nav .seg button.on{background:var(--accent);color:#fff}
+@media(max-width:899px){.v-portal .hi p .sp{display:none}}

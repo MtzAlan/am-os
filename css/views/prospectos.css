@@ -1,0 +1,68 @@
+/* Prospectos — tablero de seguimiento diario */
+.v-prospectos .smart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+.v-prospectos .smc{display:grid;grid-template-columns:auto 1fr;gap:12px 8px;align-items:center;text-align:left;padding:14px 16px 13px;border-radius:22px;color:#fff;opacity:.94;
+  background:radial-gradient(120% 140% at 18% 20%,color-mix(in srgb,var(--lc) 62%,#fff) 0%,color-mix(in srgb,var(--lc) 80%,#fff) 46%,color-mix(in srgb,var(--lc) 92%,#000) 100%);transition:transform .35s var(--spring),opacity .2s,box-shadow .2s}
+.v-prospectos .smc:active{transform:scale(.96)}
+.v-prospectos .smc .ic{width:30px;height:30px;display:grid;place-items:center}.v-prospectos .smc .ic svg{width:27px;height:27px;stroke-width:2}
+.v-prospectos .smc .v{justify-self:end;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.v-prospectos .smc .l{grid-column:1/-1;font-size:15.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-prospectos .smc.on{opacity:1;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--lc)}
+.v-prospectos .smc[style*="gray"]{background:radial-gradient(120% 140% at 18% 20%,#6a6a6c 0%,#4a4a4c 46%,#38383a 100%)}
+.v-prospectos .pr-tools{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.v-prospectos .pr-q{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:12px;background:var(--fill);color:var(--ink3)}
+.v-prospectos .pr-q svg{width:17px;height:17px;flex:none}
+.v-prospectos .pr-q input{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--ink);outline:0}
+.v-prospectos .foot-note{font-size:12.5px;color:var(--ink3);margin:10px 4px}
+.v-prospectos .pr-g{margin-top:18px}
+.v-prospectos .pr-gh{display:flex;align-items:center;gap:10px;width:100%;padding:6px 6px 10px;text-align:left;font-size:17px}
+.v-prospectos .pr-gh b{font-weight:700;color:color-mix(in srgb,var(--gc) 78%,var(--ink))}
+.v-prospectos .pr-gh .c{font-size:13px;color:var(--ink3);font-weight:500}
+.v-prospectos .pr-gh .car{display:grid;place-items:center;width:18px;height:18px;color:var(--gc);transition:transform .3s var(--spring)}
+.v-prospectos .pr-gh .car svg{width:16px;height:16px;stroke-width:2.4}
+.v-prospectos .pr-gh .car.open{transform:rotate(90deg)}
+.v-prospectos .pr-pg{width:110px;height:6px;border-radius:99px;background:var(--fill);overflow:hidden;flex:none}
+.v-prospectos .pr-pg i{display:block;height:100%;border-radius:99px;background:var(--f-green);transition:width .5s var(--ease)}
+.v-prospectos .pr-g .group{position:relative;overflow:hidden}
+.v-prospectos .pr-g .group::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gc);opacity:.85}
+.v-prospectos .pr-head,.v-prospectos .pr-row{display:grid;grid-template-columns:52px minmax(0,1.5fr) 132px 112px 176px minmax(0,150px) 36px;align-items:center;gap:0 10px;padding:0 10px 0 14px}
+.v-prospectos .pr-head{height:36px;font-size:12px;font-weight:600;color:var(--ink3);border-bottom:.5px solid var(--sep)}
+.v-prospectos .pr-row{min-height:58px;border-bottom:.5px solid var(--sep);transition:background .15s}
+.v-prospectos .pr-row:last-child{border-bottom:0}
+.v-prospectos .pr-row:hover{background:var(--fill2)}
+.v-prospectos .pr-row.off .pr-main b{color:var(--ink3);text-decoration:line-through}
+.v-prospectos .pr-chk{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.v-prospectos .pr-chk .check{width:26px;height:26px;border-width:2px}
+.v-prospectos .pr-chk .check.on{background:var(--f-green);border-color:var(--f-green)}
+.v-prospectos .pr-chk .check.on::after{width:12px;height:6px}
+.v-prospectos .pr-main{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;padding:8px 0}
+.v-prospectos .pr-main b{font-size:15px;font-weight:600;max-width:100%}
+.v-prospectos .pr-main span{font-size:12.5px;color:var(--ink2);max-width:100%}
+.v-prospectos .clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-prospectos .pr-wab{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;background:color-mix(in srgb,var(--f-green) 15%,transparent);color:color-mix(in srgb,var(--f-green) 75%,var(--ink));font-size:13px;font-weight:600;transition:transform .3s var(--spring),background .2s}
+.v-prospectos .pr-wab:active{transform:scale(.94)}.v-prospectos .pr-wab svg{width:15px;height:15px}
+.v-prospectos .pr-resp{display:inline-flex;padding:2px;border-radius:99px;background:var(--fill)}
+.v-prospectos .pr-resp button{min-width:44px;height:30px;border-radius:99px;font-size:13px;font-weight:600;color:var(--ink2);transition:background .2s,color .2s,transform .3s var(--spring)}
+.v-prospectos .pr-resp button:active{transform:scale(.92)}
+.v-prospectos .pr-resp button.on.si{background:var(--f-green);color:#fff}
+.v-prospectos .pr-resp button.on.no{background:var(--f-orange);color:#fff}
+.pr-st{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap;background:color-mix(in srgb,var(--lc) 15%,transparent);color:color-mix(in srgb,var(--lc) 70%,var(--ink))}
+.pr-st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lc)}
+.v-prospectos .pr-s .down{color:var(--red);font-weight:600}
+.v-prospectos .pr-more{width:32px;height:32px;display:grid;place-items:center;color:var(--ink3);border-radius:50%}
+.v-prospectos .pr-more svg{width:16px;height:16px}
+.v-prospectos-f .pr-fa{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.v-prospectos-f .btn.danger{color:var(--red)}
+.v-prospectos-f textarea[name=mensaje]{min-height:120px}
+@media(max-width:1180px){.v-prospectos .smart{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:899px){
+.v-prospectos .smart{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v-prospectos .pr-q{max-width:none}
+.v-prospectos .pr-gh{flex-wrap:wrap;font-size:16px}.v-prospectos .pr-pg{width:70px}
+.v-prospectos .pr-head{display:none}
+.v-prospectos .pr-row{grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:"chk main wa" "chk meta meta";padding:8px 12px 10px 10px;gap:6px 8px}
+.v-prospectos .pr-chk{grid-area:chk;align-self:start}.v-prospectos .pr-main{grid-area:main;padding:2px 0 0}.v-prospectos .pr-wa{grid-area:wa}
+.v-prospectos .pr-wab span{display:none}.v-prospectos .pr-wab{width:38px;height:38px;padding:0;justify-content:center}.v-prospectos .pr-wab svg{width:18px;height:18px}
+.v-prospectos .pr-r{grid-area:meta;justify-self:start}
+.v-prospectos .pr-e{grid-area:meta;justify-self:end;align-self:center}
+.v-prospectos .pr-s,.v-prospectos .pr-more{display:none}
+}

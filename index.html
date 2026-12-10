@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AM OS</title>
+<meta name="claude:search" content="AM OS es un sistema operativo de negocio para una agencia de software: centro de control, clientes, pipeline comercial, proyectos con Gantt y control de alcance, tareas, recursos, finanzas, documentos y portal de cliente. Se navega con una barra lateral en escritorio y una barra inferior en el teléfono, con un diseño limpio de estilo nativo. Parecido a un CRM con gestión de proyectos y un tablero ejecutivo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AM OS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/views/inicio.css">
+<link rel="stylesheet" href="css/views/intelligence.css">
+<link rel="stylesheet" href="css/views/clientes.css">
+<link rel="stylesheet" href="css/views/pipeline.css">
+<link rel="stylesheet" href="css/views/proyectos.css">
+<link rel="stylesheet" href="css/views/tareas.css">
+<link rel="stylesheet" href="css/views/recursos.css">
+<link rel="stylesheet" href="css/views/finanzas.css">
+<link rel="stylesheet" href="css/views/documentos.css">
+<link rel="stylesheet" href="css/views/portal.css">
+<link rel="stylesheet" href="css/views/prospectos.css">
+<link rel="stylesheet" href="css/formal.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side" aria-label="Módulos"></aside>
+  <div id="main">
+    <header id="bar"></header>
+    <main id="view"></main>
+  </div>
+</div>
+<nav id="tabs" aria-label="Navegación principal"></nav>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/views/inicio.js"></script>
+<script src="js/views/intelligence.js"></script>
+<script src="js/views/clientes.js"></script>
+<script src="js/views/pipeline.js"></script>
+<script src="js/views/proyectos.js"></script>
+<script src="js/views/tareas.js"></script>
+<script src="js/views/recursos.js"></script>
+<script src="js/views/finanzas.js"></script>
+<script src="js/views/documentos.js"></script>
+<script src="js/views/portal.js"></script>
+<script src="js/views/prospectos.js"></script>
+<script src="js/config.js"></script>
+<script src="js/cloud.js"></script>
+<script>A.boot ? A.boot() : A.start();</script>
+</body>
+</html>

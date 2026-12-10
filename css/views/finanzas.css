@@ -1,0 +1,171 @@
+/* Finanzas: todos los selectores bajo .v-finanzas */
+.v-finanzas .tabs{margin-bottom:22px}
+.v-finanzas .l{font-size:13px;font-weight:500;color:var(--ink2)}
+.v-finanzas .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 56px;align-items:end;margin:4px 4px 24px}
+.v-finanzas .top .hero-v{margin:2px 0 6px}
+.v-finanzas .figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0}
+.v-finanzas .figs.four{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 4px 22px}
+.v-finanzas .figs.three{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 4px 22px}
+.v-finanzas .figs>div{display:flex;flex-direction:column;gap:1px;padding:2px 12px 2px 18px;border-left:.5px solid var(--sep)}
+.v-finanzas .figs.four>div:first-child,.v-finanzas .figs.three>div:first-child{border-left:0;padding-left:0}
+.v-finanzas .figs .v{font-size:24px;font-weight:650;letter-spacing:-.025em;line-height:1.2}
+.v-finanzas .figs.four .v,.v-finanzas .figs.three .v{font-size:28px}
+.v-finanzas .figs .d{font-size:12.5px;color:var(--ink3)}
+.v-finanzas .hero-s{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.v-finanzas .panel-h{align-items:center}
+.v-finanzas .panel .foot-note{margin:12px 0 0}
+
+/* gráfica principal con el mes en curso marcado */
+.v-finanzas .cur{position:relative}
+.v-finanzas .cur .band{position:absolute;top:0;right:0;height:220px;width:calc(100%/11);border-left:1px dashed var(--ink3);background:linear-gradient(90deg,var(--fill2),transparent);pointer-events:none}
+.v-finanzas .cur .band em{position:absolute;top:2px;right:2px;font-style:normal;font-size:11px;color:var(--ink3);white-space:nowrap}
+.v-finanzas .cur .xl span{width:0;display:flex;justify-content:center;white-space:nowrap}
+.v-finanzas .cur .xl span:first-child{justify-content:flex-start}.v-finanzas .cur .xl span:last-child{justify-content:flex-end}
+.v-finanzas .ut{display:flex;flex-direction:column;margin:-4px 0 18px}
+.v-finanzas .low .sec{font-size:17px;margin-top:28px}
+
+/* antigüedad */
+.v-finanzas .aging{padding:16px}
+.v-finanzas .stackbar{display:flex;gap:2px;height:10px;border-radius:99px;overflow:hidden;margin-bottom:8px}
+.v-finanzas .stackbar i{display:block;min-width:4px}
+.v-finanzas .ar{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:14px}
+.v-finanzas .ar+.ar{border-top:.5px solid var(--sep)}
+.v-finanzas .ar:last-child{padding-bottom:0}
+.v-finanzas .ar>i{width:9px;height:9px;border-radius:50%;flex:none}
+
+/* listas */
+.v-finanzas .row .grow{min-width:0;display:flex;flex-direction:column}
+.v-finanzas .row .v{max-width:60%}
+.v-finanzas .row .v b{color:var(--ink);font-weight:600}
+.v-finanzas .row.tot .t{color:var(--ink2);font-weight:400}
+.v-finanzas .row.tot .v{color:var(--ink);font-weight:600}
+.v-finanzas .cap.first{margin-top:4px}
+
+/* facturas */
+.v-finanzas .chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.v-finanzas .chip{flex:none}
+.v-finanzas .chip .c{opacity:.55;margin-left:2px;font-variant-numeric:tabular-nums}
+.v-finanzas table.fact td.act{padding-block:4px;width:1%}
+.v-finanzas table.fact td:nth-child(3){max-width:230px}
+.v-finanzas table.t .btn.plain{height:30px;font-size:13.5px}
+.v-finanzas table.t th.n{text-align:right}
+
+/* movimientos */
+.v-finanzas .mk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fill);color:var(--ink2);margin-right:10px;vertical-align:middle}
+.v-finanzas .mk svg{width:13px;height:13px;stroke-width:2.2}
+.v-finanzas .mk.in{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+.v-finanzas table.mov td.n{font-weight:550}
+.v-finanzas select.field{height:32px;font-size:13.5px;font-weight:500}
+
+/* rentabilidad */
+.v-finanzas table.rent th.w-bud{width:19%}
+.v-finanzas .bud .small{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+.v-finanzas .mg{font-weight:600}
+.v-finanzas .mg.warn,.v-finanzas .mg.down{display:inline-block;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,currentColor 13%,transparent)}
+.v-finanzas .rbr{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:7px 12px;align-items:baseline;padding:11px 0;font-size:14px}
+.v-finanzas .rbr+.rbr{border-top:.5px solid var(--sep)}
+.v-finanzas .rbr:first-child{padding-top:0}.v-finanzas .rbr:last-child{padding-bottom:0}
+.v-finanzas .rbr .m{text-align:right;color:var(--ink2)}
+.v-finanzas .rbr .m.warn{color:var(--orange)}.v-finanzas .rbr .m.down{color:var(--red)}
+.v-finanzas .rbr .progress{grid-column:1/-1;height:5px}
+.v-finanzas .rbr b{font-weight:600}
+
+/* recurrentes */
+.v-finanzas .sec .btn.more{font-size:13.5px;height:30px;font-weight:550;letter-spacing:0;align-self:center;margin-block:-6px}
+.v-finanzas .rec.off .grow,.v-finanzas .rec.off .v{opacity:.45}
+.v-finanzas .sw{flex:none;width:46px;height:28px;border-radius:99px;background:var(--fill);padding:2px;transition:background .25s var(--ease);position:relative}
+.v-finanzas .sw::before{content:"";position:absolute;inset:-8px 0}
+.v-finanzas .sw i{display:block;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:transform .25s var(--ease)}
+.v-finanzas .sw.on{background:var(--green)}
+.v-finanzas .sw.on i{transform:translateX(18px)}
+.v-finanzas .be{margin:6px 0 18px;text-wrap:pretty}
+.v-finanzas .hbar{row-gap:12px;grid-template-columns:minmax(120px,40%) 1fr auto}
+.v-finanzas .btn.wide{width:100%;height:44px;margin-top:14px}
+
+/* detalle de factura */
+.v-finanzas .crumb{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--ink3);margin-bottom:14px}
+.v-finanzas .crumb svg{width:12px;height:12px;stroke-width:2.2}
+.v-finanzas.det .head{align-items:center}
+.v-finanzas.det .head .lt-sub{margin-top:2px}
+.v-finanzas.det .panel .hero-v{margin:2px 0 6px}
+.v-finanzas .paid{margin-top:18px}
+.v-finanzas .paid .small{display:flex;justify-content:space-between;margin-top:7px}
+.v-finanzas .paid .progress{height:8px}
+.v-finanzas .acts{margin-top:20px;display:flex;gap:10px}
+.v-finanzas .acts .btn{height:40px;padding:0 20px;font-size:15px}
+
+@media(max-width:1180px) and (min-width:900px){
+.v-finanzas .top{grid-template-columns:minmax(0,1fr)}
+.v-finanzas .top .figs>div:first-child{border-left:0;padding-left:0}
+.v-finanzas table.fact td:nth-child(4),.v-finanzas table.fact th:nth-child(3){display:none}
+}
+@media(max-width:899px){
+.v-finanzas .tabs{margin:0 calc(var(--pad)*-1) 18px;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none}
+.v-finanzas .tabs .seg{max-width:none}
+.v-finanzas .seg button{height:32px}
+.v-finanzas .top{grid-template-columns:minmax(0,1fr);gap:18px;margin:0 2px 20px}
+.v-finanzas .figs,.v-finanzas .figs.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}
+.v-finanzas .figs.four,.v-finanzas .figs.three{margin:0 2px 18px}
+.v-finanzas .figs>div{padding:0 8px 0 14px}
+.v-finanzas .figs>div:nth-child(odd){border-left:0;padding-left:0}
+.v-finanzas .figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v-finanzas .figs.three>div:nth-child(odd){border-left:.5px solid var(--sep);padding-left:12px}
+.v-finanzas .figs.three>div:first-child{border-left:0;padding-left:0}
+.v-finanzas .figs .v,.v-finanzas .figs.four .v{font-size:22px}
+.v-finanzas .figs.three .v{font-size:19px}
+.v-finanzas .figs.three .l{font-size:12px}.v-finanzas .figs.three .d{font-size:11.5px}
+.v-finanzas .panel-h{flex-wrap:wrap}
+.v-finanzas .cur .band{height:180px}
+.v-finanzas .cur .chart>div:first-child{height:180px!important}
+.v-finanzas .cur .xl{font-size:10px}
+.v-finanzas .low{gap:0}
+.v-finanzas .tools{flex-wrap:nowrap}
+.v-finanzas .chips.scroll{margin:0 calc(var(--pad)*-1);padding:0 var(--pad);max-width:none}
+.v-finanzas .chip{height:34px}
+.v-finanzas table.t.stack tr{min-height:48px;align-items:center}
+.v-finanzas table.t.stack td.n{grid-column:2;grid-row:1}
+.v-finanzas table.t.stack td.sub{grid-column:1;grid-row:2}
+.v-finanzas table.t.stack td.st{grid-column:2;grid-row:2;justify-self:end}
+.v-finanzas table.fact td.n{font-weight:600}
+.v-finanzas table.mov td:nth-child(2){display:flex;align-items:center}
+.v-finanzas table.mov td.sub{padding-left:34px}
+.v-finanzas table.rent td.sub{grid-column:1/-1}
+.v-finanzas .hbar{grid-template-columns:minmax(110px,42%) 1fr auto}
+.v-finanzas.det .lt{font-size:28px}
+.v-finanzas .acts .btn{flex:1;height:46px}
+}
+
+/* ronda de color */
+.v-finanzas .ws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.v-finanzas .ws .widget{min-height:118px}
+.v-finanzas .widget .l{color:#fff}
+.v-finanzas .ws .widget .l{margin-bottom:auto;padding-bottom:12px}
+.v-finanzas .figs .ico{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 82%,#fff),var(--lc));margin-bottom:6px}
+.v-finanzas .figs .ico svg{width:15px;height:15px;stroke-width:2.1}
+.v-finanzas .chip.on{background:color-mix(in srgb,var(--mc) 20%,transparent);color:var(--green)}
+.v-finanzas .colchart .b{background:linear-gradient(180deg,color-mix(in srgb,var(--f-green) 75%,#fff),var(--f-green))}
+.v-finanzas .colchart .c.on .b{background:linear-gradient(180deg,color-mix(in srgb,var(--f-red) 75%,#fff),var(--f-red))}
+.v-finanzas .dot{margin-right:8px}
+.v-finanzas table.mov .lead{display:inline-grid;width:26px;height:26px;border-radius:7px;margin-right:10px;vertical-align:middle}
+.v-finanzas table.mov .lead svg{width:15px;height:15px;stroke-width:2}
+.v-finanzas .dn{display:flex;align-items:center;gap:22px;margin-bottom:18px;padding-bottom:18px;border-bottom:.5px solid var(--sep)}
+.v-finanzas .dn .ring b{font-size:21px;font-weight:650;letter-spacing:-.02em}
+.v-finanzas .dn p{text-wrap:pretty}
+.v-finanzas .dn+.rb .rbr:first-child{padding-top:0}
+.v-finanzas .widget.big{padding:22px 24px}
+.v-finanzas .widget.big .l{color:#fff}
+.v-finanzas .widget.big .hero-v{margin:2px 0 6px}
+.v-finanzas .widget.big .progress{background:rgb(255 255 255/.28)}
+.v-finanzas .widget.big .progress>i{background:#fff}
+.v-finanzas .widget.big .paid .small{opacity:.9}
+.v-finanzas .widget.big .btn{background:#fff;color:#1d1d1f;position:relative;z-index:1}
+@media(max-width:1180px) and (min-width:900px){.v-finanzas .ws{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){
+.v-finanzas .ws{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.v-finanzas .ws .widget{min-height:104px;padding:14px 14px}
+.v-finanzas .ws .widget .l{font-size:12.5px;line-height:1.2}
+.v-finanzas .ws .widget .v{font-size:23px}
+.v-finanzas .ws .widget .d{font-size:11.5px;line-height:1.25}
+.v-finanzas .dn{flex-direction:column;gap:12px;text-align:center}
+.v-finanzas table.mov td.sub{padding-left:36px}
+}

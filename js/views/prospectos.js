@@ -1,0 +1,192 @@
+/* AM OS — Prospectos: seguimiento diario tipo tablero (enviado, respondió, estado), con datos reales.
+   Los prospectos viven en la base de la página (colección `prospectos`, id = "p" + teléfono de 10 dígitos):
+   el lote diario se carga ahí y los checks de Alan se guardan ahí. Sin base (vista previa local) se usa localStorage. */
+(function () {
+  const esc = A.esc, hoy = () => A.today();
+  const PAQ = [['', 'Por definir', 0], ['menu', 'Menú Digital $4,200', 4200], ['arranque', 'Arranque $3,900', 3900], ['negocio', 'Negocio $8,200', 8200], ['citas', 'Web + Citas $13,000 + $650/mes', 13000], ['mensual', 'Mensual $749 × 12', 8988]];
+  const ETAPAS = [['nuevo', 'Por enviar'], ['contactado', 'Enviado'], ['respondio', 'Respondió'], ['propuesta', 'Propuesta'], ['ganado', 'Ganado'], ['descartado', 'Descartado']];
+  // estado visible: [clave, texto, color]
+  const EST = { porenviar: ['Por enviar', 'gray'], esperando: ['Esperando respuesta', 'blue'], respondio: ['Respondió', 'green'], sinresp: ['Sin respuesta', 'orange'], propuesta: ['Propuesta', 'purple'], ganado: ['Ganado', 'mint'], descartado: ['Descartado', 'red'] };
+  const SMART = [['porenviar', 'Por enviar', 'send', 'blue'], ['esperando', 'Esperando', 'clock', 'orange'], ['respondio', 'Respondieron', 'tick', 'green'], ['sinresp', 'Sin respuesta', 'alert', 'red'], ['seguir', 'Seguimiento hoy', 'bell', 'purple'], ['todos', 'Todos', 'list', 'gray']];
+  const digits = (s) => String(s || '').replace(/\D/g, '').slice(-10);
+  const paqOf = (k) => PAQ.find((p) => p[0] === k) || PAQ[0];
+  const enviado = (p) => p.enviado === true || (p.enviado == null && ['contactado', 'respondio', 'propuesta', 'ganado'].includes(p.etapa));
+  const resp = (p) => p.respondio || (p.etapa === 'respondio' || p.etapa === 'propuesta' || p.etapa === 'ganado' ? 'si' : '');
+  const estado = (p) => (p.etapa === 'descartado' ? 'descartado' : p.etapa === 'ganado' ? 'ganado' : p.etapa === 'propuesta' ? 'propuesta' : resp(p) === 'si' ? 'respondio' : resp(p) === 'no' ? 'sinresp' : enviado(p) ? 'esperando' : 'porenviar');
+  const activo = (p) => !['descartado', 'ganado'].includes(p.etapa);
+  const toca = (p) => activo(p) && p.seguimiento && p.seguimiento <= hoy();
+
+  function mensajeBase(p) {
+    const n = p.negocio || 'su negocio', g = (p.giro || '').toLowerCase();
+    if (/restaur|marisc|comida|fonda|taquer|cafe/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y no encontré su página ni un menú en línea. Le puedo armar gratis una muestra con su menú digital y un código QR para las mesas, usando sus propias fotos. Si le gusta, la publicamos por $4,200, y si no, no pasa nada. ¿Se la mando?`;
+    if (/taller|mec[aá]n|auto/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y noté que no tiene página web. Hoy mucha gente busca "taller cerca de mí" y elige al que tiene servicios y precios a la vista. Le preparo gratis una muestra con sus servicios, reseñas y un botón para cotizar por WhatsApp. Si le convence, desde $749 al mes. ¿Le interesa verla?`;
+    if (/consult|dent|m[eé]dic|doctor|cl[ií]nica/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web y sistemas de citas para consultorios. Vi ${n} y no encontré una página donde los pacientes puedan agendar. Le puedo mostrar gratis una muestra con agenda en línea y recordatorios por WhatsApp, que ayudan a que no le fallen citas. ¿Le mando la muestra?`;
+    return `¡Hola! Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y no encontré una página con sus servicios y precios. Le preparo gratis una muestra con su catálogo, galería de trabajos y botón para agendar por WhatsApp. Si le gusta, la publicamos desde $3,900. ¿Se la comparto?`;
+  }
+  const msg = (p) => p.mensaje || mensajeBase(p);
+  const wa = (p) => { const t = digits(p.telefono); return t.length === 10 ? `https://wa.me/52${t}?text=${encodeURIComponent(msg(p))}` : ''; };
+  const tel = (t) => { const d = digits(t); return d.length === 10 ? `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}` : t || ''; };
+
+  /* ---------- almacén ---------- */
+  const S = { items: [], ready: false, mode: '', err: '', started: false };
+  const LS = 'am-os-prospectos';
+  const repaint = () => { if (A.route().name === 'prospectos' && !document.querySelector('.scrim')) A.render(); };
+  async function init() {
+    if (S.started) return; S.started = true;
+    if (A.cloud) { // versión instalable: datos en la nube propia
+      S.mode = 'cloud';
+      const load = async () => { try { S.items = await A.cloud.list('prospectos'); S.err = ''; } catch (e) { S.err = 'No pude leer tus prospectos. Revisa tu conexión.'; } S.ready = true; repaint(); };
+      S.reload = load; await load(); A.cloud.watch('prospectos', load); return;
+    }
+    let db = null; try { db = window.claude ? await window.claude.use('db') : null; } catch (e) { db = null; }
+    if (!db) {
+      S.mode = 'local';
+      try { S.items = JSON.parse(localStorage.getItem(LS) || 'null') || (window.AM_PROSPECTOS_DEMO || []); } catch (e) { S.items = window.AM_PROSPECTOS_DEMO || []; }
+      S.ready = true; return repaint();
+    }
+    S.mode = 'db'; S.db = db;
+    const slow = setTimeout(() => { if (!S.ready) { S.ready = true; S.err = 'No puedo alcanzar la base todavía. Lo que ves puede estar desactualizado.'; repaint(); } }, 9000);
+    db.collection('prospectos').onSnapshot((s) => {
+      S.items = s.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+      if (!(s.metadata && s.metadata.fromCache)) { clearTimeout(slow); S.err = ''; }
+      S.ready = true; repaint();
+    }, () => { clearTimeout(slow); S.ready = true; S.err = 'Se perdió la conexión con la base. Recarga la página para volver a intentar.'; repaint(); });
+  }
+  async function save(id, patch, nota) {
+    const i = S.items.findIndex((p) => p.id === id), prev = i >= 0 ? S.items[i] : null;
+    const next = Object.assign({}, prev || {}, patch, { actualizado: new Date().toISOString() });
+    if (nota) next.historial = (next.historial || []).concat([{ f: hoy(), t: nota }]).slice(-30);
+    next.id = id; if (i >= 0) S.items[i] = next; else S.items.push(next);
+    if (S.mode === 'cloud') {
+      const data = Object.assign({}, next); delete data.id;
+      try { await A.cloud.set('prospectos', id, data); } catch (e) { if (prev) S.items[i] = prev; else S.items = S.items.filter((p) => p.id !== id); A.toast('No se pudo guardar. Revisa tu conexión.'); repaint(); return false; }
+    } else if (S.mode === 'db') {
+      const data = Object.assign({}, next); delete data.id;
+      try { await S.db.collection('prospectos').doc(id).set(data); } catch (e) { if (prev) S.items[i] = prev; else S.items = S.items.filter((p) => p.id !== id); A.toast('No se pudo guardar. Revisa tu conexión.'); repaint(); return false; }
+    } else { try { localStorage.setItem(LS, JSON.stringify(S.items)); } catch (e) {} }
+    return true;
+  }
+  async function remove(id) {
+    const prev = S.items.slice(); S.items = S.items.filter((p) => p.id !== id);
+    if (S.mode === 'cloud') { try { await A.cloud.del('prospectos', id); } catch (e) { S.items = prev; A.toast('No se pudo eliminar.'); } }
+    else if (S.mode === 'db') { try { await S.db.collection('prospectos').doc(id).delete(); } catch (e) { S.items = prev; A.toast('No se pudo eliminar.'); } }
+    else { try { localStorage.setItem(LS, JSON.stringify(S.items)); } catch (e) {} }
+    repaint();
+  }
+
+  /* ---------- acciones de seguimiento ---------- */
+  function marcarEnviado(p, on) {
+    return on
+      ? save(p.id, { enviado: true, etapa: p.etapa === 'nuevo' || !p.etapa ? 'contactado' : p.etapa, ultimoContacto: hoy(), seguimiento: A.addDays(hoy(), 3) }, 'Mensaje enviado')
+      : save(p.id, { enviado: false, respondio: '', etapa: 'nuevo', ultimoContacto: '', seguimiento: '' }, 'Se desmarcó el envío');
+  }
+  function marcarResp(p, v) {
+    const cur = resp(p), nv = cur === v ? '' : v;
+    if (nv === 'si') return save(p.id, { enviado: true, respondio: 'si', etapa: ['propuesta', 'ganado'].includes(p.etapa) ? p.etapa : 'respondio', ultimoContacto: p.ultimoContacto || hoy(), seguimiento: hoy() }, 'Respondió');
+    if (nv === 'no') return save(p.id, { enviado: true, respondio: 'no', etapa: 'contactado', ultimoContacto: p.ultimoContacto || hoy(), seguimiento: A.addDays(hoy(), 4) }, 'Sin respuesta');
+    return save(p.id, { respondio: '', etapa: enviado(p) ? 'contactado' : 'nuevo' }, 'Se limpió la respuesta');
+  }
+
+  /* ---------- piezas ---------- */
+  const pillE = (p) => { const [t, c] = EST[estado(p)]; return `<span class="pr-st" style="--lc:var(--f-${c})">${esc(t)}</span>`; };
+  const segResp = (p) => { const r = resp(p); return `<span class="pr-resp" role="group" aria-label="¿Respondió?"><button data-resp="si" class="${r === 'si' ? 'on si' : ''}" aria-pressed="${r === 'si'}">Sí</button><button data-resp="no" class="${r === 'no' ? 'on no' : ''}" aria-pressed="${r === 'no'}">No</button></span>`; };
+  function fila(p) {
+    const e = enviado(p), w = wa(p), seg = p.seguimiento ? `<span class="${toca(p) ? 'down' : ''}">${toca(p) ? 'Seguimiento: ' : 'Seguir '}${esc(A.fmt.rel ? A.fmt.rel(p.seguimiento) : A.fmt.date(p.seguimiento))}</span>` : '';
+    return `<div class="pr-row ${p.etapa === 'descartado' ? 'off' : ''}" data-id="${esc(p.id)}">
+      <button class="pr-chk" data-env aria-pressed="${e}" aria-label="${e ? 'Marcar como no enviado' : 'Marcar mensaje enviado'}" title="Mensaje enviado"><span class="check ${e ? 'on' : ''}"></span></button>
+      <button class="pr-main" data-open><b class="clip">${esc(p.negocio || 'Sin nombre')}</b><span class="clip">${esc([p.giro, (p.direccion || '').split(',').slice(-1)[0].trim()].filter(Boolean).join(' · '))}</span></button>
+      <span class="pr-c pr-wa">${w ? `<a class="pr-wab" href="${esc(w)}" target="_blank" rel="noopener" data-wa title="Abrir WhatsApp con el mensaje listo">${A.icon('send')}<span>WhatsApp</span></a>` : `<span class="faint small">${p.whatsapp === 'No' ? 'Sin WhatsApp' : 'Sin teléfono'}</span>`}</span>
+      <span class="pr-c pr-r">${segResp(p)}</span>
+      <span class="pr-c pr-e">${pillE(p)}</span>
+      <span class="pr-c pr-s small muted">${seg}</span>
+      <button class="pr-more" data-open aria-label="Abrir ficha">${A.icon('chev')}</button>
+    </div>`;
+  }
+  function filtra(u) {
+    const q = (u.q || '').toLowerCase();
+    return S.items.filter((p) => {
+      if (q && ![p.negocio, p.giro, p.direccion, p.telefono, p.notas].join(' ').toLowerCase().includes(q)) return false;
+      const e = estado(p);
+      if (u.f === 'todos') return u.desc || e !== 'descartado';
+      if (u.f === 'seguir') return toca(p);
+      return e === u.f;
+    });
+  }
+
+  function index(root) {
+    const u = A.ui.prospectos; u.f = u.f || 'porenviar'; u.col = u.col || {};
+    const all = S.items, cnt = (k) => (k === 'todos' ? all.filter((p) => estado(p) !== 'descartado').length : k === 'seguir' ? all.filter(toca).length : all.filter((p) => estado(p) === k).length);
+    const env = all.filter((p) => enviado(p) && p.etapa !== 'descartado').length, tot = all.filter((p) => p.etapa !== 'descartado').length, rsp = all.filter((p) => resp(p) === 'si').length;
+    const list = filtra(u), lotes = [...new Set(list.map((p) => p.lote || p.alta || ''))].sort().reverse();
+    const sub = !S.ready ? 'Cargando tus prospectos…' : S.err ? S.err : tot ? `${env} de ${tot} con mensaje enviado · ${rsp} ${rsp === 1 ? 'respondió' : 'respondieron'}${cnt('seguir') ? ' · ' + cnt('seguir') + ' para dar seguimiento hoy' : ''}` : 'Aún no hay prospectos. El lote diario aparecerá aquí.';
+    root.innerHTML = `<div class="v-prospectos">
+      <h1 class="lt">Prospectos</h1><p class="lt-sub">${esc(sub)}</p>
+      <div class="smart">${SMART.map(([k, l, i, c]) => `<button class="smc ${u.f === k ? 'on' : ''}" style="--lc:var(--f-${c})" data-f="${k}" aria-pressed="${u.f === k}"><span class="ic">${A.icon(i)}</span><span class="v num">${cnt(k)}</span><span class="l">${l}</span></button>`).join('')}</div>
+      <div class="pr-tools"><label class="pr-q">${A.icon('search')}<input type="search" placeholder="Buscar negocio, giro o zona" value="${esc(u.q || '')}" data-q aria-label="Buscar"></label>${u.f === 'todos' ? `<button class="chip ${u.desc ? 'on' : ''}" data-desc>${u.desc ? 'Ocultar' : 'Mostrar'} descartados</button>` : ''}</div>
+      ${S.mode === 'local' ? '<p class="foot-note">Vista previa: abre AM OS con tu sesión de Claude para ver y guardar tus prospectos reales.</p>' : ''}
+      ${!S.ready ? `<div class="group">${A.empty('clock', 'Cargando', 'Un momento.')}</div>` : !list.length ? `<div class="group">${A.empty('tick', u.q ? 'Sin resultados' : 'Nada en esta lista', u.q ? 'Prueba con otra búsqueda.' : 'Cambia de mosaico para ver el resto.')}</div>` : lotes.map((l, gi) => {
+        const g = list.filter((p) => (p.lote || p.alta || '') === l), ge = g.filter(enviado).length, shut = u.col[l];
+        return `<section class="pr-g" style="--gc:${A.palette[gi % 7]}"><button class="pr-gh" data-col="${esc(l)}" aria-expanded="${!shut}"><i class="car ${shut ? '' : 'open'}">${A.icon('chev')}</i><b>${l ? 'Lote del ' + esc(A.fmt.date(l)) : 'Sin lote'}</b><span class="c">${g.length}</span><span class="grow"></span><span class="pr-pg"><i style="width:${g.length ? Math.round((ge / g.length) * 100) : 0}%"></i></span><span class="small muted num">${ge} de ${g.length} enviados</span></button>
+          ${shut ? '' : `<div class="group"><div class="pr-head"><span></span><span>Negocio</span><span>Mensaje</span><span>¿Respondió?</span><span>Estado</span><span>Seguimiento</span><span></span></div>${g.map(fila).join('')}</div>`}</section>`; }).join('')}
+      <p class="foot-note">Marca el círculo cuando ya enviaste el mensaje y después indica si respondió. Cada cambio se guarda al momento.</p></div>`;
+
+    const byId = (el) => S.items.find((p) => p.id === el.closest('[data-id]').dataset.id);
+    root.querySelector('.v-prospectos').addEventListener('click', async (e) => {
+      const t = e.target, b = (s) => t.closest(s);
+      if (b('[data-f]')) { u.f = b('[data-f]').dataset.f; return A.render(); }
+      if (b('[data-desc]')) { u.desc = !u.desc; return A.render(); }
+      if (b('[data-col]')) { const k = b('[data-col]').dataset.col; u.col[k] = !u.col[k]; return A.render(); }
+      if (b('[data-wa]')) { const p = byId(t); if (p && !enviado(p)) A.toast('Cuando lo envíes, marca el círculo de ' + (p.negocio || 'ese prospecto') + '.'); return; }
+      if (b('[data-env]')) { const p = byId(t); if (!p) return; const on = !enviado(p); b('[data-env]').querySelector('.check').classList.toggle('on', on); await marcarEnviado(p, on); return setTimeout(repaint, 380); }
+      if (b('[data-resp]')) { const p = byId(t); if (!p) return; await marcarResp(p, b('[data-resp]').dataset.resp); return repaint(); }
+      if (b('[data-open]')) { const p = byId(t); if (p) ficha(p); }
+    });
+    const q = root.querySelector('[data-q]'); let qt;
+    q.addEventListener('input', () => { u.q = q.value; clearTimeout(qt); qt = setTimeout(() => { A.render(); const n = document.querySelector('.v-prospectos [data-q]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 220); });
+  }
+
+  /* ---------- ficha y alta ---------- */
+  const campos = (p) => [
+    { name: 'negocio', label: 'Negocio', placeholder: 'Nombre del negocio' }, { name: 'giro', label: 'Giro', placeholder: 'Restaurante, taller, estética…' },
+    { name: 'telefono', label: 'WhatsApp', placeholder: '10 dígitos' }, { name: 'direccion', label: 'Dirección', placeholder: 'Calle, colonia, municipio' }, '—',
+    { name: 'etapa', label: 'Etapa', type: 'select', options: ETAPAS }, { name: 'paquete', label: 'Paquete', type: 'select', options: PAQ.map((x) => [x[0], x[1]]) },
+    { name: 'seguimiento', label: 'Seguimiento', type: 'date' }, '—',
+    { name: 'notas', label: 'Notas', type: 'textarea', placeholder: 'Lo que te dijo, horarios, con quién hablar…' },
+    { name: 'mensaje', label: 'Mensaje', type: 'textarea', placeholder: p ? mensajeBase(p) : 'Si lo dejas vacío se arma uno según el giro.' },
+  ];
+  function ficha(p) {
+    const hist = (p.historial || []).slice().reverse().slice(0, 8);
+    A.sheet({ title: p.negocio || 'Prospecto', ok: 'Guardar', wide: true,
+      html: `<div class="v-prospectos-f"><div class="pr-fa">${wa(p) ? `<a class="btn" href="${esc(wa(p))}" target="_blank" rel="noopener">${A.icon('send')}Abrir WhatsApp</a>` : ''}<button class="btn plain" data-copy>${A.icon('doc')}Copiar mensaje</button><span class="grow"></span>${pillE(p)}</div>
+        ${A.form(campos(p), Object.assign({}, p, { telefono: tel(p.telefono), etapa: p.etapa || 'nuevo' }))}
+        ${hist.length ? `<div class="cap">Historial</div><div class="group">${hist.map((h) => `<div class="row"><span class="grow">${esc(h.t)}</span><span class="small muted">${esc(A.fmt.date(h.f))}</span></div>`).join('')}</div>` : ''}
+        <p style="margin-top:18px"><button class="btn plain danger" data-del>${A.icon('trash')}Eliminar prospecto</button></p></div>`,
+      onOpen(el, close) {
+        el.querySelector('[data-copy]').onclick = async () => { try { await navigator.clipboard.writeText(el.querySelector('[name=mensaje]').value.trim() || mensajeBase(p)); A.toast('Mensaje copiado.'); } catch (e) { A.toast('No se pudo copiar.'); } };
+        let armed = false; const d = el.querySelector('[data-del]');
+        d.onclick = () => { if (!armed) { armed = true; d.lastChild.textContent = 'Toca otra vez para eliminar'; return; } close(); remove(p.id); A.toast('Se eliminó ' + (p.negocio || 'el prospecto') + '.'); };
+      },
+      onOk(el) {
+        const v = A.readForm(el); if (!v.negocio) { A.toast('Escribe el nombre del negocio.'); return false; }
+        v.telefono = digits(v.telefono);
+        const patch = Object.assign({}, v);
+        if (v.etapa !== (p.etapa || 'nuevo')) { patch.enviado = v.etapa !== 'nuevo' && v.etapa !== 'descartado' ? true : v.etapa === 'nuevo' ? false : enviado(p); if (v.etapa === 'nuevo' || v.etapa === 'contactado') patch.respondio = ''; if (['respondio', 'propuesta', 'ganado'].includes(v.etapa)) patch.respondio = 'si'; }
+        save(p.id, patch, v.etapa !== (p.etapa || 'nuevo') ? 'Etapa: ' + (ETAPAS.find((e) => e[0] === v.etapa) || [])[1] : '').then(repaint);
+      },
+      onClose: repaint });
+  }
+
+  A.view('prospectos', { title: 'Prospectos', icon: 'target',
+    render(root) { init(); index(root); },
+    add() {
+      A.sheet({ title: 'Nuevo prospecto', ok: 'Agregar', onClose: repaint, html: A.form(campos(null).filter((f) => f === '—' || !['etapa', 'seguimiento'].includes(f.name)), {}),
+        onOk(el) {
+          const v = A.readForm(el); if (!v.negocio) { A.toast('Escribe el nombre del negocio.'); return false; }
+          v.telefono = digits(v.telefono);
+          const id = v.telefono.length === 10 ? 'p' + v.telefono : A.id('p');
+          if (S.items.some((p) => p.id === id)) { A.toast('Ya tienes un prospecto con ese teléfono.'); return false; }
+          save(id, Object.assign(v, { etapa: 'nuevo', enviado: false, respondio: '', whatsapp: v.telefono ? 'Sí' : 'Sin confirmar', fuente: 'Manual', lote: hoy(), alta: hoy() }), 'Agregado a mano').then(() => { A.ui.prospectos.f = 'porenviar'; repaint(); });
+        } });
+    } });
+  A.prospectos = { store: S, estado, enviado, reload: () => S.reload && S.reload() };
+})();

@@ -1,0 +1,148 @@
+/* AM OS — capa visual iOS 26: color suave, cristal flotante, tarjetas muy redondeadas. Se carga al final. */
+:root{
+--bg:light-dark(#f2f2f7,#000);
+--r:20px;--r-lg:26px;
+--f-blue:light-dark(#3478f6,#4b8ff7);--f-indigo:light-dark(#5e5ce6,#7d7aff);--f-purple:light-dark(#a06bd6,#b98be6);
+--f-pink:light-dark(#d9608a,#e27a9f);--f-cyan:light-dark(#4aa3d9,#6bb8e6);--f-teal:light-dark(#3aa6b4,#5cc0cc);
+--f-mint:light-dark(#4bb8a9,#6fd0c2);--f-brown:light-dark(#a2845e,#b89b76);--f-yellow:light-dark(#d9a93a,#e6bd5a);--f-gray:#8e8e93;
+--f-green:light-dark(#4cb866,#5fce7b);--f-orange:light-dark(#e89b3c,#f0ad55);--f-red:light-dark(#e8503f,#f06a5a);
+--glass26:light-dark(rgb(255 255 255/.72),rgb(44 44 46/.66));
+--glass26-b:light-dark(rgb(255 255 255/.9),rgb(255 255 255/.14));
+--glass26-s:0 8px 28px rgb(0 0 0/.12),0 1px 2px rgb(0 0 0/.06);
+}
+/* Fondo: un solo resplandor suave del color del módulo, como en Salud */
+body::before{background:radial-gradient(90vw 46vh at 50% 108%,color-mix(in srgb,var(--mc) 13%,transparent),transparent 72%),radial-gradient(70vw 34vh at 100% -8%,color-mix(in srgb,var(--mc) 7%,transparent),transparent 70%)!important}
+
+/* Mosaicos de color estilo Recordatorios: tono suave con luz interior, sin neón */
+.widget{border-radius:var(--r-lg)!important;box-shadow:none!important}
+.widget,.v-portal .tot>.widget{background:radial-gradient(120% 140% at 18% 20%,color-mix(in srgb,var(--wa) 78%,#fff) 0%,var(--wa) 46%,var(--wb) 100%)!important}
+.widget::after{display:none}
+.w-blue{--wa:#6ea8e6;--wb:#5a93dc}.w-green{--wa:#7cc98f;--wb:#57b377}.w-orange{--wa:#ecc08e;--wb:#e0a66c}.w-red{--wa:#e39393;--wb:#d47070}
+.w-purple{--wa:#b49ae0;--wb:#9379cf}.w-pink{--wa:#e089a6;--wb:#d1668b}.w-teal{--wa:#7fc6d2;--wb:#56aabb}.w-mint{--wa:#86cfc4;--wb:#5cb5a8}
+.w-indigo{--wa:#8d91e0;--wb:#6c6fcf}.w-dark{--wa:#5c5c5e;--wb:#38383a}.w-ai{--wa:#8d91e0;--wb:#9379cf}
+.widget .l{opacity:1;font-weight:650}.widget .d{opacity:.92}
+.v-intelligence .res{background:radial-gradient(120% 140% at 18% 20%,#a3a6ea 0%,#8d91e0 46%,#9379cf 100%)!important;box-shadow:none!important}
+.v-intelligence .ask-send{background:var(--f-indigo)!important}
+.v-proyectos .pd-hero{background:radial-gradient(120% 140% at 18% 20%,color-mix(in srgb,var(--sc) 62%,#fff) 0%,color-mix(in srgb,var(--sc) 82%,#fff) 46%,var(--sc) 100%)!important;box-shadow:none!important}
+.v-proyectos .pd-hero::after{display:none!important}
+
+/* Iconos: círculos planos de color en listas (como "Mis listas"); mosaico redondeado en la barra lateral */
+.lead{border-radius:50%!important;background:var(--lc,var(--f-blue))!important;box-shadow:none!important}
+.lead.ai,.nico.ai{background:var(--f-indigo)!important}
+.lead.soft{background:color-mix(in srgb,var(--lc) 15%,transparent)!important}
+.nico,.kpi .ico,.figs .ico,.fin-c .ico{background:var(--lc,var(--f-blue))!important;box-shadow:none!important}
+.nico svg{fill:none}
+
+/* Tarjetas blancas grandes y limpias */
+.panel,.group,.kpis{box-shadow:none!important}
+.panel .group{border-radius:0!important}
+.sheet{border-radius:30px 30px 0 0}
+.card{border-radius:16px}
+
+/* Cristal flotante: controles de la barra superior */
+#bar{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:transparent!important;pointer-events:none}
+#bar>*{pointer-events:auto}
+#bar .search-btn,#bar .back.show,#bar .ibtn{background:var(--glass26)!important;backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border:.5px solid var(--glass26-b);box-shadow:var(--glass26-s);color:var(--ink)!important}
+#bar .search-btn{border-radius:99px;height:38px}
+#bar .ibtn{width:38px;height:38px}
+#bar .ibtn.solid{background:var(--f-blue)!important;color:#fff!important;border-color:transparent}
+#bar .back.show{border-radius:99px;height:38px;padding:0 12px 0 6px;margin-left:0}
+#bar .ttl{display:none}
+
+/* Tableros Kanban: carriles neutros, tarjetas limpias */
+.board .lane{background:var(--fill2)!important;border-top:0!important;box-shadow:none!important;padding-top:10px!important;border-radius:22px}
+.board .lane.over{background:var(--fill)!important;outline-color:var(--accent)!important}
+.board .lane-h b,.board .lane-h span{color:var(--ink)}
+.board .lane-h .c{background:none!important;color:var(--ink3)!important;font-weight:500!important;min-width:0!important;padding:0!important}
+.board .lane-h .sum{color:var(--ink2)}
+.board .lane-h .dot{display:none!important}
+.board .card{box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.v-proyectos .board .card{padding-left:12px!important}
+.v-proyectos .board .card::before{display:none!important}
+.v-proyectos .kb-sv{background:none!important;color:var(--ink2)!important;padding:0!important;font-weight:550!important;font-size:12px!important;display:inline-flex;align-items:center;gap:6px}
+.v-proyectos .kb-sv::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sc);flex:none}
+
+@media(min-width:900px){
+/* Barra lateral flotante de cristal, como en iPadOS 26 */
+#side{top:10px;height:calc(100dvh - 20px);margin:10px 0 10px 10px;border-radius:26px;border:.5px solid var(--glass26-b)!important;background:var(--glass26)!important;box-shadow:var(--glass26-s)}
+.nav a{border-radius:12px}
+#bar{height:62px}
+}
+@media(max-width:899px){
+#bar{height:calc(54px + env(safe-area-inset-top))}
+#bar .search-btn{width:38px;border-radius:50%}
+/* Barra de pestañas: cápsula de cristal flotante con la pestaña activa resaltada */
+#tabs{left:14px!important;right:14px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;padding:5px!important;border-radius:99px;border:.5px solid var(--glass26-b)!important;background:var(--glass26)!important;box-shadow:var(--glass26-s)}
+#tabs a{border-radius:99px;color:var(--ink)!important;min-height:48px;transition:background .3s var(--ease),color .2s}
+#tabs a.on{background:light-dark(rgb(120 120 128/.16),rgb(255 255 255/.14));color:var(--f-blue)!important}
+#view{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+
+/* Movimiento: entrada escalonada de las tarjetas al abrir cada pantalla */
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+#view.enter>*{animation:rise .55s var(--spring) both}
+#view.enter>*:nth-child(2){animation-delay:.04s}#view.enter>*:nth-child(3){animation-delay:.08s}#view.enter>*:nth-child(4){animation-delay:.12s}
+#view.enter>*:nth-child(5){animation-delay:.16s}#view.enter>*:nth-child(6){animation-delay:.2s}#view.enter>*:nth-child(n+7){animation-delay:.24s}
+#view.enter .widget,#view.enter .board .lane{animation:rise .6s var(--spring) both}
+#view.enter .widget:nth-child(2),#view.enter .lane:nth-child(2){animation-delay:.06s}#view.enter .widget:nth-child(3),#view.enter .lane:nth-child(3){animation-delay:.12s}
+#view.enter .widget:nth-child(4),#view.enter .lane:nth-child(4){animation-delay:.18s}#view.enter .lane:nth-child(n+5){animation-delay:.24s}
+.row,.card,.widget{transition:transform .35s var(--spring),background .2s,box-shadow .2s}
+@media(hover:hover){.card:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){#view.enter>*,#view.enter .widget,#view.enter .lane{animation:none!important}}
+
+/* Inicio: el panel principal en el mismo azul suave */
+.v-inicio .hero{--wa:#6ea8e6;--wb:#4f86d6}
+/* Tareas: listas inteligentes como mosaicos de color de Recordatorios */
+.v-tareas .smc{background:radial-gradient(120% 140% at 18% 20%,color-mix(in srgb,var(--lc) 62%,#fff) 0%,color-mix(in srgb,var(--lc) 80%,#fff) 46%,color-mix(in srgb,var(--lc) 92%,#000) 100%)!important;box-shadow:none!important;border-radius:22px!important;color:#fff;opacity:.94}
+.v-tareas .smc .ic{background:none!important;box-shadow:none!important;width:30px;height:30px}
+.v-tareas .smc .ic svg{width:28px;height:28px;stroke-width:2}
+.v-tareas .smc .l{color:#fff!important;font-size:16px;font-weight:650}
+.v-tareas .smc .v{color:#fff}
+.v-tareas .smc.on{opacity:1;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--lc)!important}
+.v-tareas .smc[style*="gray"]{background:radial-gradient(120% 140% at 18% 20%,#6a6a6c 0%,#4a4a4c 46%,#38383a 100%)!important}
+
+/* Menú retráctil */
+.brand{position:relative}
+.side-tog{margin-left:auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--ink2);flex:none;transition:background .15s,transform .25s var(--spring)}
+.side-tog:hover{background:var(--fill2)}.side-tog:active{transform:scale(.9)}
+.side-tog svg{width:19px;height:19px}
+@media(min-width:900px){
+#app{transition:grid-template-columns .42s var(--spring)}
+#side{overflow-x:hidden}
+.nav a span,.brand>div,.nav-sec{transition:opacity .2s;white-space:nowrap}
+html[data-side=mini]{--side:78px}
+html[data-side=mini] .brand{flex-direction:column;gap:8px;padding:6px 0 10px}
+html[data-side=mini] .brand>div,html[data-side=mini] .nav a>span:not(.nico),html[data-side=mini] .nav-sec{display:none}
+html[data-side=mini] .side-tog{margin:0}
+html[data-side=mini] .nav a{justify-content:center;padding:0;height:40px;margin-bottom:2px}
+html[data-side=mini] .nav a .nico{width:28px;height:28px}
+html[data-side=mini] .nav{display:flex;flex-direction:column;align-items:stretch}
+html[data-side=mini] .nav a:not(:first-child):has(+ .nav-sec){margin-bottom:10px}
+}
+@media(max-width:899px){
+#tabs{transition:left .45s var(--spring),right .45s var(--spring),transform .45s var(--spring),padding .3s}
+#tabs a span{transition:opacity .2s}
+html.tabs-min #tabs{left:84px!important;right:84px!important;padding:3px!important;transform:translateY(4px)}
+html.tabs-min #tabs a{min-height:38px}
+html.tabs-min #tabs a span{display:none}
+html.tabs-min #tabs a svg{width:22px;height:22px}
+}
+/* El logo es el botón que contrae y expande el menú */
+.brand .logo{cursor:pointer;flex:none;padding:0;border:0;transition:transform .35s var(--spring)}
+.brand .logo:hover{transform:scale(1.06)}.brand .logo:active{transform:scale(.9)}
+
+/* Pantalla de acceso (solo en la versión instalable) */
+#gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:var(--bg)}
+.gate-c{width:min(380px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;animation:rise .6s var(--spring) both}
+.gate-logo{width:76px;height:76px;border-radius:20px;background:linear-gradient(160deg,#2c2c2e,#000);display:grid;place-items:center;color:#fff;box-shadow:0 12px 30px rgb(0 0 0/.18);margin-bottom:18px}
+.gate-logo svg{width:50px;height:auto}
+.gate-c h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:0}
+.gate-c>p{color:var(--ink2);margin:6px 0 22px}
+.gate-c .group{width:100%;text-align:left}
+.gate-c .frow{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:50px;border-bottom:.5px solid var(--sep)}
+.gate-c .frow:last-child{border-bottom:0}
+.gate-c .frow label{width:96px;flex:none;font-size:15px}
+.gate-c .frow input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:0;height:50px}
+.gate-err{min-height:20px;color:var(--red)!important;font-size:13.5px;margin:10px 0 8px!important}
+.gate-b{width:100%;height:50px;border-radius:14px;background:var(--f-blue);color:#fff;font-size:16px;font-weight:600;justify-content:center}
+.gate-b:disabled{opacity:.6}

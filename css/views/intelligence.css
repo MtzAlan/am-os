@@ -1,0 +1,92 @@
+/* estilos propios de la vista intelligence: todos los selectores empiezan con .v-intelligence */
+.v-intelligence .lt-sub{font-size:17px;margin-bottom:22px}
+.v-intelligence button{font:inherit;letter-spacing:inherit}
+.v-intelligence [hidden]{display:none!important}
+.v-intelligence .lay{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);grid-template-areas:"res ask" "ana ask";gap:0 28px;align-items:start}
+.v-intelligence .res{grid-area:res}
+.v-intelligence .ask{grid-area:ask;position:sticky;top:70px}
+.v-intelligence .ana{grid-area:ana}
+
+/* resumen ejecutivo: widget con degradado Apple Intelligence */
+.v-intelligence .res{padding:22px 24px 18px;border-radius:26px;gap:0;background:linear-gradient(rgb(10 10 40/.16),rgb(10 10 40/.16)),linear-gradient(130deg,#0a84ff,#5e5ce6 35%,#bf5af2 68%,#ff375f)}
+.v-intelligence .res>*{position:relative;z-index:1}
+.v-intelligence .res-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.v-intelligence .res-h h3{font-size:15px;font-weight:650}
+.v-intelligence .res-g{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgb(255 255 255/.24)}
+.v-intelligence .res-g svg{width:17px;height:17px;stroke-width:2}
+.v-intelligence .res-d{margin-left:auto;font-size:13px;opacity:.85}
+.v-intelligence .res-t{font-size:17px;line-height:1.5;font-weight:450;max-width:70ch;text-wrap:pretty;color:rgb(255 255 255/.92)}
+.v-intelligence .res-t .first{color:#fff;font-weight:650}
+.v-intelligence .res-f{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:.5px solid rgb(255 255 255/.32)}
+.v-intelligence .tally{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;margin-right:auto}
+.v-intelligence .tally span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;height:28px;padding:0 11px;border-radius:99px;background:rgb(255 255 255/.2)}
+.v-intelligence .tally .dot{box-shadow:0 0 0 1.5px #fff}
+.v-intelligence .res-b{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;background:#fff;color:#4b3fd6;font-size:14px;font-weight:600;transition:transform .12s}
+.v-intelligence .res-b:active{transform:scale(.97)}
+.v-intelligence .res-b svg{width:16px;height:16px}
+
+/* pregunta a AIDEN */
+.v-intelligence .ask{padding:20px}
+.v-intelligence .ask-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.v-intelligence .ask-h h3{font-size:17px;font-weight:650;letter-spacing:-.015em}
+/* único guiño a Apple Intelligence: un degradado sereno en el glifo y en el borde del campo */
+.v-intelligence .glyph{width:38px;height:38px;border-radius:11px}
+.v-intelligence .glyph svg{width:19px;height:19px}
+.v-intelligence .ask-f{display:flex;align-items:center;gap:6px;height:46px;padding:0 6px 0 14px;margin-bottom:12px;border-radius:14px;border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(120deg,#0a84ff,#5e5ce6 40%,#bf5af2 70%,#ff375f) border-box;transition:box-shadow .2s var(--ease)}
+.v-intelligence .ask-f:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--f-purple) 22%,transparent)}
+.v-intelligence .ask-in{flex:1;border:0;outline:0;background:none;font-size:16px;color:var(--ink);height:100%}
+.v-intelligence .ask-in::placeholder{color:var(--ink3)}
+.v-intelligence .ask-send{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,#5e5ce6,#bf5af2);color:#fff;transition:transform .12s}
+.v-intelligence .ask-send:active{transform:scale(.94)}
+.v-intelligence .ask-send svg{width:17px;height:17px;stroke-width:2.2}
+.v-intelligence .chips{gap:8px}
+.v-intelligence .chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 5px;font-size:13.5px;transition:background .15s var(--ease),color .15s var(--ease)}
+.v-intelligence .chip:hover{background:color-mix(in srgb,var(--fill) 100%,var(--ink) 6%)}
+.v-intelligence .chip .lead{width:26px;height:26px;border-radius:50%}
+.v-intelligence .chip .lead svg{width:15px;height:15px;stroke-width:2}
+.v-intelligence .chip.on{background:var(--mc);color:#fff}
+.v-intelligence .chip.on .lead{background:rgb(255 255 255/.25);box-shadow:none}
+.v-intelligence .ans{margin-top:18px;padding-top:16px;border-top:.5px solid var(--sep);animation:v-intelligence-in .3s var(--ease)}
+@keyframes v-intelligence-in{from{opacity:0;transform:translateY(4px)}}
+.v-intelligence .ans-q{font-size:13px;font-weight:600;color:var(--ink3);margin-bottom:6px}
+.v-intelligence .ans-t{font-size:16px;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere}
+.v-intelligence .ans-t.reporte{font-size:14px;line-height:1.5;color:var(--ink2);max-height:420px;overflow-y:auto;padding:12px 14px;border-radius:12px;background:var(--fill2)}
+.v-intelligence .ans-t.pensando{color:var(--ink3);animation:v-intelligence-pulse 1.4s ease-in-out infinite}
+@keyframes v-intelligence-pulse{50%{opacity:.45}}
+.v-intelligence .ans .group{margin:12px -6px 0}
+.v-intelligence .ans-f{display:flex;align-items:center;gap:10px;min-height:34px;margin-top:8px}
+.v-intelligence .ans-m{font-size:12.5px;color:var(--ink3);margin-right:auto}
+.v-intelligence .ans-m.err{color:var(--red)}
+.v-intelligence .ask .foot-note{margin:12px 0 0}
+.v-intelligence .ans+.foot-note{margin-top:4px}
+
+/* análisis */
+.v-intelligence .ana-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:34px 0 0}
+.v-intelligence .ana-h .sec{margin:0 auto 0 0}
+.v-intelligence .ana .cap{margin:22px 2px 9px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.v-intelligence .ana .cap .lead{width:24px;height:24px;border-radius:7px}
+.v-intelligence .ana .cap .lead svg{width:14px;height:14px;stroke-width:2.1}
+.v-intelligence .ana .cap .cnt{color:var(--ink3);font-weight:500}
+.v-intelligence .row{align-items:flex-start;padding-block:11px}
+.v-intelligence .row .lead{margin-top:1px}
+.v-intelligence .row .chev{margin-top:9px}
+.v-intelligence .row .grow,.v-intelligence .row .t,.v-intelligence .row .s{display:block}
+.v-intelligence .row .t{font-weight:550;text-wrap:pretty}
+.v-intelligence .row .s{margin-top:2px;line-height:1.38}
+.v-intelligence .row .v{font-weight:500;color:var(--ink);padding-top:1px}
+.v-intelligence .ana .foot-note{margin-top:14px}
+
+@media(max-width:1099px){
+.v-intelligence .lay{grid-template-columns:minmax(0,1fr);grid-template-areas:"res" "ask" "ana";gap:18px 0}
+.v-intelligence .ask{position:static}
+.v-intelligence .ana-h{margin-top:16px}
+}
+@media(max-width:899px){
+.v-intelligence .lt-sub{font-size:16px;margin-bottom:18px}
+.v-intelligence .res{padding:18px 16px 14px;border-radius:24px}
+.v-intelligence .res-t{font-size:16px}
+.v-intelligence .ask{padding:16px}
+.v-intelligence .chip{height:40px}
+.v-intelligence .ana-h .seg{width:100%}
+.v-intelligence .ana-h .seg button{flex:1;padding:0 6px;height:32px}
+}
