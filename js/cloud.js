@@ -84,7 +84,7 @@
     // estado general (clientes, proyectos, tareas…): se baja al entrar y se sube con cada cambio; gana el último cambio.
     const persist = A.persist;
     A.persist = () => { persist(); if (pulling) return; clearTimeout(pushT); pushT = setTimeout(() => A.cloud.set('estado', 'main', { v: window.AIDEN_SEED_VERSION, data: A.data }).catch(() => A.toast('Sin conexión: el cambio se guardó solo en este equipo.')), 900); };
-    const pull = async () => { try { const d = await A.cloud.get('estado', 'main'); if (d && d.data && JSON.stringify(d.data) !== JSON.stringify(A.data)) { pulling = true; A.data = d.data; persist(); pulling = false; if (!document.querySelector('.scrim')) A.render(); } } catch (e) {} };
+    const pull = async () => { try { const d = await A.cloud.get('estado', 'main'); if (d && d.data && d.v === window.AIDEN_SEED_VERSION && JSON.stringify(d.data) !== JSON.stringify(A.data)) { pulling = true; A.data = d.data; persist(); pulling = false; if (!document.querySelector('.scrim')) A.render(); } } catch (e) {} };
     await pull(); A.cloud.watch('estado', pull);
     lotes();
   }
