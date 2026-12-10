@@ -332,6 +332,7 @@
           <div class="pd-code"><span class="pd-ic">${icon(SERV_ICON[p.servicio] || 'folder')}</span><span><span class="num">${esc(p.codigo)}</span> · ${esc(p.servicio)}</span></div>
           <h1 class="lt">${esc(p.nombre)}</h1>
           <p class="pd-cli"><a data-go="clientes-${p.clienteId}" href="#clientes-${p.clienteId}">${esc(c.nombre)}</a>${c.contacto ? ` · ${esc(c.contacto)}` : ''}</p>
+          ${p.enlace ? `<p class="pd-link"><a href="${esc(/^https?:\/\//i.test(p.enlace) ? p.enlace : 'https://' + p.enlace)}" target="_blank" rel="noopener">${icon('globe')}<span>Abrir el trabajo</span></a><button data-act="copy-link" aria-label="Copiar enlace">${icon('doc')}Copiar</button></p>` : `<p class="pd-link"><button data-act="edit">${icon('plus')}Agregar enlace del trabajo</button></p>`}
           <div class="pd-meta">${pillSel('data-estado', A.ESTADOS_PROY, p.estado, 'plain', 'Cambiar estado')}${A.pill('Prioridad ' + p.prioridad.toLowerCase(), 'plain')}<span class="pill pd-st ${s.tone}">${esc(s.k === 'cerrado' ? s.txt : 'Salud: ' + s.txt.toLowerCase())}</span></div>
         </div>
         <div class="pd-hr">${A.chart.ring(p.avance, { size: 96, stroke: 10, color: '#fff' })}<div><div class="t">${esc(pz.txt)}</div><div class="s">${fmt.date(p.inicio)} → ${fmt.date(p.entrega)}</div></div></div>
@@ -506,7 +507,8 @@
     { name: 'nombre', label: 'Nombre', placeholder: 'Nombre del proyecto' },
     { name: 'clienteId', label: 'Cliente', type: 'select', options: A.data.clientes.map((c) => [c.id, c.nombre]) },
     { name: 'servicio', label: 'Tipo de servicio', type: 'select', options: A.SERVICIOS },
-    { name: 'responsableId', label: 'Responsable', type: 'select', options: A.data.equipo.map((e) => [e.id, e.nombre]) }, '—',
+    { name: 'responsableId', label: 'Responsable', type: 'select', options: A.data.equipo.map((e) => [e.id, e.nombre]) },
+    { name: 'enlace', label: 'Enlace del trabajo', placeholder: 'https://… la página o app que hiciste' }, '—',
     { name: 'inicio', label: 'Inicio', type: 'date' }, { name: 'entrega', label: 'Entrega', type: 'date' }, '—',
     { name: 'presupuesto', label: 'Presupuesto aprobado', type: 'money' }, { name: 'presupuestoCosto', label: 'Costo presupuestado', type: 'money' },
     { name: 'iva', label: 'Factura', type: 'select', options: [['', 'Sin factura (sin IVA)'], ['16', 'Con factura: precio + IVA 16%']] }, '—',
@@ -620,7 +622,7 @@
       const sg = e.target.closest('[data-seg] button'); if (sg) { u[sg.parentNode.dataset.seg] = sg.dataset.v; A.render(); return; }
       const act = e.target.closest('[data-act]'); if (!act) return;
       const k = act.dataset.act, c = act.dataset.id && A.data.cambios.find((x) => x.id === act.dataset.id);
-      if (k === 'edit') hojaEditar(p); else if (k === 'alcance') hojaAlcance(p); else if (k === 'cambio-new') hojaCambio(p); else if (k === 'ent-new') hojaEntregable(p); else if (k === 'gasto-new') hojaGasto(p);
+      if (k === 'edit') hojaEditar(p); else if (k === 'alcance') hojaAlcance(p); else if (k === 'cambio-new') hojaCambio(p); else if (k === 'ent-new') hojaEntregable(p); else if (k === 'gasto-new') hojaGasto(p); else if (k === 'copy-link') navigator.clipboard.writeText(/^https?:\/\//i.test(p.enlace) ? p.enlace : 'https://' + p.enlace).then(() => A.toast('Enlace copiado'), () => A.toast('No se pudo copiar'));
       else if (k === 'cambio-ok' && c) aprobarCambio(p, c); else if (k === 'cambio-no' && c) rechazarCambio(p, c);
       else if (k === 'hito') { const h = p.alcance.hitos[+act.dataset.i]; if (!h) return; h.hecho = !h.hecho; A.commit(h.hecho ? `Hito cumplido: ${h.t}` : '', meta); }
     });

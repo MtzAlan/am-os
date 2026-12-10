@@ -583,3 +583,8 @@
 .v-proyectos .cb-row>.lead{grid-area:ic;align-self:start;margin-top:2px}
 .v-proyectos .cb-row+.cb-row::before{left:16px}
 }
+
+.v-proyectos .pd-link{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.v-proyectos .pd-link a,.v-proyectos .pd-link button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.22);color:#fff;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+.v-proyectos .pd-link a{background:#fff;color:var(--sc,#0a84ff)}
+.v-proyectos .pd-link svg{width:16px;height:16px}
