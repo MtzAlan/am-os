@@ -25,6 +25,11 @@
   }
   const msg = (p) => p.mensaje || mensajeBase(p);
   const wa = (p) => { const t = digits(p.telefono); return t.length === 10 ? `https://wa.me/52${t}?text=${encodeURIComponent(msg(p))}` : ''; };
+  /* muestra personalizada (plantillas en /muestra/ del sitio): enlace con los datos del prospecto y mensaje para WhatsApp */
+  const giroM = (g) => { g = String(g || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); if (/comput|laptop/.test(g)) return 'computadoras'; if (/celular|telefon/.test(g)) return 'celulares'; if (/cafe/.test(g)) return 'cafe'; if (/restaur|marisc|comida|fonda|taquer/.test(g)) return 'restaurante'; if (/estetic|barber|una|salon|belleza/.test(g)) return 'estetica'; if (/taller|mecan|auto/.test(g)) return 'taller'; return 'celulares'; };
+  const muestra = (p) => `https://mtzalan.github.io/am-os/muestra/?g=${giroM(p.giro)}&n=${encodeURIComponent(p.negocio || '')}&tel=${digits(p.telefono)}&dir=${encodeURIComponent(p.direccion || '')}`;
+  const msgM = (p) => `Hola, buen día. Soy Alan, hago páginas web para negocios de Guadalajara. Le preparé una muestra gratis de cómo se vería la página de ${p.negocio || 'su negocio'}: ${muestra(p)} Si le gusta, la dejamos lista con sus fotos y precios reales. ¿Qué le parece?`;
+  const waM = (p) => { const t = digits(p.telefono); return t.length === 10 ? `https://wa.me/52${t}?text=${encodeURIComponent(msgM(p))}` : ''; };
   const tel = (t) => { const d = digits(t); return d.length === 10 ? `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}` : t || ''; };
 
   /* ---------- almacén ---------- */
@@ -95,7 +100,7 @@
     return `<div class="pr-row ${p.etapa === 'descartado' ? 'off' : ''}" data-id="${esc(p.id)}">
       <button class="pr-chk" data-env aria-pressed="${e}" aria-label="${e ? 'Marcar como no enviado' : 'Marcar mensaje enviado'}" title="Mensaje enviado"><span class="check ${e ? 'on' : ''}"></span></button>
       <button class="pr-main" data-open><b class="clip">${esc(p.negocio || 'Sin nombre')}</b><span class="clip">${esc([p.giro, (p.direccion || '').split(',').slice(-1)[0].trim()].filter(Boolean).join(' · '))}</span></button>
-      <span class="pr-c pr-wa">${w ? `<a class="pr-wab" href="${esc(w)}" target="_blank" rel="noopener" data-wa title="Abrir WhatsApp con el mensaje listo">${A.icon('send')}<span>WhatsApp</span></a>` : `<span class="faint small">${p.whatsapp === 'No' ? 'Sin WhatsApp' : 'Sin teléfono'}</span>`}</span>
+      <span class="pr-c pr-wa">${w ? `<a class="pr-wab" href="${esc(w)}" target="_blank" rel="noopener" data-wa title="Abrir WhatsApp con el mensaje listo">${A.icon('send')}<span>WhatsApp</span></a><a class="pr-wab pr-mb" href="${esc(waM(p))}" target="_blank" rel="noopener" data-wa title="Enviar por WhatsApp la muestra de su página">${A.icon('globe')}<span>Muestra</span></a>` : `<span class="faint small">${p.whatsapp === 'No' ? 'Sin WhatsApp' : 'Sin teléfono'}</span>`}</span>
       <span class="pr-c pr-r">${segResp(p)}</span>
       <span class="pr-c pr-e">${pillE(p)}</span>
       <span class="pr-c pr-s small muted">${seg}</span>
@@ -157,11 +162,12 @@
   function ficha(p) {
     const hist = (p.historial || []).slice().reverse().slice(0, 8);
     A.sheet({ title: p.negocio || 'Prospecto', ok: 'Guardar', wide: true,
-      html: `<div class="v-prospectos-f"><div class="pr-fa">${wa(p) ? `<a class="btn" href="${esc(wa(p))}" target="_blank" rel="noopener">${A.icon('send')}Abrir WhatsApp</a>` : ''}<button class="btn plain" data-copy>${A.icon('doc')}Copiar mensaje</button><span class="grow"></span>${pillE(p)}</div>
+      html: `<div class="v-prospectos-f"><div class="pr-fa">${wa(p) ? `<a class="btn" href="${esc(wa(p))}" target="_blank" rel="noopener">${A.icon('send')}Abrir WhatsApp</a>` : ''}${waM(p) ? `<a class="btn plain" href="${esc(waM(p))}" target="_blank" rel="noopener">${A.icon('globe')}Enviar muestra</a>` : ''}<a class="btn plain" href="${esc(muestra(p))}" target="_blank" rel="noopener">Ver muestra</a><button class="btn plain" data-copym>Copiar enlace</button><button class="btn plain" data-copy>${A.icon('doc')}Copiar mensaje</button><span class="grow"></span>${pillE(p)}</div>
         ${A.form(campos(p), Object.assign({}, p, { telefono: tel(p.telefono), etapa: p.etapa || 'nuevo' }))}
         ${hist.length ? `<div class="cap">Historial</div><div class="group">${hist.map((h) => `<div class="row"><span class="grow">${esc(h.t)}</span><span class="small muted">${esc(A.fmt.date(h.f))}</span></div>`).join('')}</div>` : ''}
         <p style="margin-top:18px"><button class="btn plain danger" data-del>${A.icon('trash')}Eliminar prospecto</button></p></div>`,
       onOpen(el, close) {
+        el.querySelector('[data-copym]').onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Muestra para ' + (p.negocio || ''), url: muestra(p) }); else { await navigator.clipboard.writeText(muestra(p)); A.toast('Enlace de la muestra copiado.'); } } catch (e) { try { await navigator.clipboard.writeText(muestra(p)); A.toast('Enlace de la muestra copiado.'); } catch (x) {} } };
         el.querySelector('[data-copy]').onclick = async () => { try { await navigator.clipboard.writeText(el.querySelector('[name=mensaje]').value.trim() || mensajeBase(p)); A.toast('Mensaje copiado.'); } catch (e) { A.toast('No se pudo copiar.'); } };
         let armed = false; const d = el.querySelector('[data-del]');
         d.onclick = () => { if (!armed) { armed = true; d.lastChild.textContent = 'Toca otra vez para eliminar'; return; } close(); remove(p.id); A.toast('Se eliminó ' + (p.negocio || 'el prospecto') + '.'); };

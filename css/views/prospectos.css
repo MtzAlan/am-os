@@ -24,7 +24,7 @@
 .v-prospectos .pr-pg i{display:block;height:100%;border-radius:99px;background:var(--f-green);transition:width .5s var(--ease)}
 .v-prospectos .pr-g .group{position:relative;overflow:hidden}
 .v-prospectos .pr-g .group::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gc);opacity:.85}
-.v-prospectos .pr-head,.v-prospectos .pr-row{display:grid;grid-template-columns:52px minmax(0,1.5fr) 132px 112px 176px minmax(0,150px) 36px;align-items:center;gap:0 10px;padding:0 10px 0 14px}
+.v-prospectos .pr-head,.v-prospectos .pr-row{display:grid;grid-template-columns:52px minmax(0,1.5fr) 218px 112px 176px minmax(0,150px) 36px;align-items:center;gap:0 10px;padding:0 10px 0 14px}
 .v-prospectos .pr-head{height:36px;font-size:12px;font-weight:600;color:var(--ink3);border-bottom:.5px solid var(--sep)}
 .v-prospectos .pr-row{min-height:58px;border-bottom:.5px solid var(--sep);transition:background .15s}
 .v-prospectos .pr-row:last-child{border-bottom:0}
@@ -66,3 +66,7 @@
 .v-prospectos .pr-e{grid-area:meta;justify-self:end;align-self:center}
 .v-prospectos .pr-s,.v-prospectos .pr-more{display:none}
 }
+
+/* botón de muestra junto a WhatsApp */
+.v-prospectos .pr-wa{display:flex;gap:6px;align-items:center}
+.v-prospectos .pr-mb{background:color-mix(in srgb,var(--f-blue) 13%,transparent);color:color-mix(in srgb,var(--f-blue) 78%,var(--ink))}
