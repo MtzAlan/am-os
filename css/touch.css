@@ -75,3 +75,5 @@ html.kb #tabs,html.kb #upd{opacity:0;pointer-events:none;transform:translateY(30
 .rsm .hc .n{font-size:17px;font-weight:650;letter-spacing:-.015em;margin-top:8px}
 .rsm .hc .b{display:flex;align-items:baseline;gap:6px;font-size:14px}.rsm .hc .big{font-size:30px;font-weight:700;letter-spacing:-.03em}
 .rsm .hc .bar{height:6px;border-radius:3px;background:var(--fill);margin-top:8px;overflow:hidden}.rsm .hc .bar i{display:block;height:100%;border-radius:3px;background:var(--f-indigo)}
+
+.cx.cx-plain.in{background:light-dark(rgb(0 0 0/.12),rgb(0 0 0/.3))}

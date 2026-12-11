@@ -35,7 +35,7 @@
     let r = m.el.getBoundingClientRect(); const vw = innerWidth, vh = innerHeight;
     const cx = document.createElement('div'); cx.className = 'cx'; cx.setAttribute('role', 'presentation');
     // Vista previa: una copia del elemento, levantada sobre el fondo atenuado.
-    const pv = m.el.cloneNode(true); pv.classList.remove('is-press'); pv.classList.add('cx-pv'); pv.removeAttribute('data-go'); pv.setAttribute('aria-hidden', 'true');
+    const pv = m.plain ? document.createElement('i') : m.el.cloneNode(true); pv.classList.remove('is-press'); pv.classList.add('cx-pv'); pv.removeAttribute('data-go'); pv.setAttribute('aria-hidden', 'true');
     const host = document.createElement('div'); host.className = 'cx-host ' + (m.el.closest('[class*="v-"]')?.className.split(' ').filter((c) => c.startsWith('v-')).join(' ') || '');
     let ph = Math.min(r.height, vh * 0.34), pr = r;
     if (m.peek) { // Peek: una tarjeta con el resumen del elemento que crece desde donde presionaste (como 3D Touch).
@@ -46,7 +46,7 @@
       pr = host.getBoundingClientRect(); host.style.setProperty('--fx', (r.left + r.width / 2 - (pr.left + pr.width / 2)) + 'px'); host.style.setProperty('--fy', (r.top + r.height / 2 - (pr.top + pr.height / 2)) + 'px'); host.style.setProperty('--fs', Math.max(0.3, Math.min(1, r.width / pr.width)));
       document.documentElement.classList.add('peeking');
       if (m.pop) host.addEventListener('click', (e) => { e.stopPropagation(); close(); setTimeout(() => m.pop(m.el), 140); });
-    } else { host.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${ph}px`; host.appendChild(pv); cx.appendChild(host); }
+    } else if (m.plain) { ph = r.height; cx.classList.add('cx-plain'); } else { host.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${ph}px`; host.appendChild(pv); cx.appendChild(host); }
     const r0 = r; r = pr; if (m.peek) x = pr.left + pr.width / 2;
     const menu = document.createElement('div'); menu.className = 'cx-menu'; menu.setAttribute('role', 'menu');
     const below = !!m.peek || r.top + ph + 12 + m.items.length * 46 < vh - 20 || r.top < vh * 0.4;
@@ -73,7 +73,7 @@
     document.removeEventListener('keydown', cx._key); if (cx._off) cx._off();
     if (now) return cx.remove(); cx.classList.remove('in'); cx.classList.add('out'); setTimeout(() => cx.remove(), 220);
   }
-  A.ctx.close = close;
+  A.ctx.close = close; A.ctx.open = (m, x, y) => { opened = false; open(m, x, y); };
   addEventListener('hashchange', () => close(true)); addEventListener('resize', () => close(true));
 
   /* ---------- barra de pestañas: mantener y deslizar para cambiar ---------- */
