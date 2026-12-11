@@ -330,11 +330,12 @@
     document.title = (h1 ? h1.textContent : v.title) + ' · AM OS';
     root.addEventListener('scroll', onScroll, { passive: true }); A.scrollTo(keepY); root.style.minHeight = ''; onScroll(); updateCounts();
     if (changed) A.countUp(root);
+    if (A.motion) A.motion(root, changed);
   };
   // Cifras grandes que cuentan desde cero al abrir una pantalla (solo nodos de texto simple; respeta "reducir movimiento").
   A.countUp = (root) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    root.querySelectorAll('.widget .v, .kpi .v, .hero-v').forEach((el) => {
+    root.querySelectorAll('.widget .v, .kpi .v, .hero-v, .rm .v, .hc .big, .smc .v').forEach((el) => {
       const node = [...el.childNodes].find((n) => n.nodeType === 3 && /\d/.test(n.nodeValue)); if (!node) return;
       const txt = node.nodeValue, m = /\d[\d,]*(\.\d+)?/.exec(txt); if (!m) return;
       const end = parseFloat(m[0].replace(/,/g, '')), dec = (m[1] || '').length ? m[1].length - 1 : 0, commas = m[0].includes(',');
@@ -395,13 +396,16 @@
     s.addEventListener('mousedown', (e) => { if (e.target === s) close(); });
     document.body.appendChild(s); build(); inp.focus();
   };
+  // Material de la interfaz: 'solido' (tarjetas blancas) o 'cristal' (Liquid Glass en todo).
+  A.material = (m) => { const k = KEY + '-material'; if (m) { try { localStorage.setItem(k, m); } catch (e) {} } let s = 'solido'; try { s = new URLSearchParams(location.search).get('material') || localStorage.getItem(k) || 'solido'; } catch (e) {} if (m) s = m; document.documentElement.classList.toggle('lg', s === 'cristal'); return s; };
   A.settings = function () {
     const cur = A.theme();
     A.sheet({ title: 'Ajustes', html: `<div class="cap">Apariencia</div><div style="text-align:center;margin-bottom:6px">${A.seg('theme', [['auto', 'Automática'], ['light', 'Clara'], ['dark', 'Oscura']], cur)}</div>
+      <div class="cap">Material</div><div style="text-align:center;margin-bottom:6px">${A.seg('mat', [['solido', 'Sólido'], ['cristal', 'Liquid Glass']], A.material())}</div>
       <div class="cap">Datos</div><div class="group"><button class="row" data-reset><span class="t" style="color:var(--red)">Borrar todo y empezar en blanco</span></button></div>
       <p class="foot-note">Aquí solo aparece lo que tú captures.</p>
       <div class="cap">Atajos en Mac</div><div class="group"><div class="row"><span class="t">Buscar o ir a un módulo</span><span class="v">⌘K o /</span></div><div class="row"><span class="t">Cambiar de módulo</span><span class="v">1 – 9, 0</span></div><div class="row"><span class="t">Nuevo elemento</span><span class="v">N</span></div></div>`,
-      onOpen(el, close) { el.addEventListener('click', (e) => { const b = e.target.closest('[data-seg] button'); if (b) { A.theme(b.dataset.v); el.querySelectorAll('[data-seg] button').forEach((x) => x.classList.toggle('on', x === b)); } if (e.target.closest('[data-reset]')) { close(); A.reset(); } }); } });
+      onOpen(el, close) { el.addEventListener('click', (e) => { const b = e.target.closest('[data-seg] button'); if (b) { if (b.parentNode.dataset.seg === 'mat') A.material(b.dataset.v); else A.theme(b.dataset.v); b.parentNode.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); } if (e.target.closest('[data-reset]')) { close(); A.reset(); } }); } });
   };
   A.moreSheet = function () {
     const rest = NAV.flatMap((g) => g[1]).filter((n) => !TABS.includes(n) && A.views[n]);
@@ -411,7 +415,7 @@
 
   /* ---------- arranque ---------- */
   A.start = function () {
-    A.theme(); A.load();
+    A.theme(); A.material(); A.load();
     const link = (n, tab) => { const v = A.views[n]; if (!v) return ''; return `<a href="#${n}" data-nav="${n}" title="${A.esc(v.title)}">${tab ? A.icon(v.icon) : A.nico(n)}<span>${A.esc(tab ? v.short || v.title : v.title)}</span>${!tab && ['tareas', 'proyectos', 'pipeline'].includes(n) ? `<span class="cnt" data-cnt="${n}"></span>` : ''}</a>`; };
     document.getElementById('side').innerHTML = `<div class="brand"><button class="logo" data-side aria-label="Contraer o expandir el menú" title="Contraer o expandir el menú">${A.logo}</button><div><b>AM OS</b><span>Business Operating System</span></div></div><nav class="nav">${NAV.map(([sec, names]) => (sec ? `<div class="nav-sec">${sec}</div>` : '') + names.map((n) => link(n)).join('')).join('')}</nav><div class="side-foot nav"><a href="#" data-settings>${A.icon('gear')}<span>Ajustes</span></a></div>`;
     document.getElementById('tabs').innerHTML = TABS.map((n) => link(n, true)).join('') + `<a href="#" data-nav="mas" data-more>${A.icon('more')}<span>Más</span></a>`;

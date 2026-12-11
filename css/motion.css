@@ -1,0 +1,34 @@
+/* AM OS — movimiento: sobrio, con resorte, y siempre respetando "reducir movimiento". */
+@media (prefers-reduced-motion:no-preference){
+.mv{opacity:0}
+.mv-in{animation:mv-rise .62s var(--spring) var(--d,0ms) both}
+.rm.mv-in,.smc.mv-in{animation-name:mv-pop}
+@keyframes mv-rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes mv-pop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+/* barras y anillos se llenan al entrar */
+#view.enter .hc .bar i,#view.enter .fz-bar i,#view.enter .bud i{animation:mv-fill 1s var(--ease) .25s both;transform-origin:left}
+@keyframes mv-fill{from{transform:scaleX(0)}}
+/* fondo ambiental que respira muy despacio */
+body::before{animation:mv-amb 26s ease-in-out infinite alternate}
+@keyframes mv-amb{from{transform:translate3d(-2%,1.5%,0) scale(1.04)}to{transform:translate3d(2.5%,-1.5%,0) scale(1.1)}}
+/* tarjeta de dinero: un brillo lento que la recorre */
+.rsm .wc{position:relative;overflow:hidden;isolation:isolate}
+.rsm .wc::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg at 50% 50%,transparent 0 62%,rgb(120 160 255/.22) 74%,rgb(255 255 255/.16) 80%,transparent 90%);animation:mv-spin 16s linear infinite}
+@keyframes mv-spin{to{transform:rotate(1turn)}}
+/* iconos de los mosaicos: un latido único al entrar */
+.rm.mv-in .ic,.smc.mv-in .ic{animation:mv-ic .7s var(--spring) calc(var(--d,0ms) + .18s) both}
+@keyframes mv-ic{from{transform:scale(.4) rotate(-18deg);opacity:0}}
+/* al marcar un paso, una onda sale del círculo */
+.check.on{position:relative}
+.check.on::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--accent);animation:mv-ring .6s var(--ease) both;pointer-events:none}
+@keyframes mv-ring{from{transform:scale(1);opacity:.7}to{transform:scale(2.3);opacity:0}}
+.row:has(.check.on) .t{transition:color .4s,opacity .4s}
+}
+/* luz que sigue al dedo */
+.wc::after,.rm::after,.smc::after,.pd-hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(180px circle at var(--lx,50%) var(--ly,-40%),rgb(255 255 255/.26),transparent 70%);opacity:0;transition:opacity .35s}
+.rm,.smc,.pd-hero{position:relative;overflow:hidden}
+.wc:hover::after,.rm:hover::after,.smc:hover::after,.pd-hero:hover::after,.wc.is-press::after,.rm.is-press::after,.smc.is-press::after{opacity:1}
+/* pastilla deslizante de la barra de pestañas */
+#tabs .ind{position:absolute;left:0;top:5px;bottom:5px;border-radius:99px;background:light-dark(rgb(120 120 128/.16),rgb(255 255 255/.14));transition:transform .5s var(--spring),width .3s var(--ease),opacity .2s;pointer-events:none;z-index:0}
+#tabs a{position:relative;z-index:1}
+#tabs:has(.ind) a.on{background:none!important}

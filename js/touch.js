@@ -87,6 +87,36 @@
   document.addEventListener('focusout', () => setTimeout(() => { if (typing(document.activeElement)) return; document.documentElement.classList.remove('kb'); if (A.phone()) { window.scrollTo(0, 0); document.body.scrollTop = 0; } }, 120));
   if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (!typing(document.activeElement) && A.phone()) { window.scrollTo(0, 0); document.documentElement.classList.remove('kb'); } });
 
+  /* ---------- movimiento: entrada en cascada, aparición al desplazar, luz que sigue al dedo ---------- */
+  const BLOCKS = '.wc,.rm,.hc,.smc,.sg-now,.pd-hero,.fin,.pd-aside>.group,.rs-health,.group,.panel,.widget,.kpi,.card,.pr-row,.tg,.cap,.hm-sec,.sec,table.t,.fz-cost';
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let io = null;
+  A.motion = (root, changed) => {
+    moveInd();
+    if (!changed || still()) return;
+    if (io) io.disconnect();
+    const els = [...root.querySelectorAll(BLOCKS)].filter((el) => !el.parentElement.closest(BLOCKS) || el.matches('.rm,.smc,.pr-row,.hc')).slice(0, 90);
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    els.forEach((el) => el.classList.add('mv'));
+    let batch = 0, last = 0;
+    io = new IntersectionObserver((ents) => { const now = performance.now(); if (now - last > 260) batch = 0; last = now;
+      ents.forEach((en) => { if (!en.isIntersecting) return; const el = en.target; io.unobserve(el); el.style.setProperty('--d', Math.min(batch++, 12) * 42 + 'ms'); el.classList.add('mv-in'); el.addEventListener('animationend', () => el.classList.remove('mv', 'mv-in'), { once: true }); }); },
+      { root: A.phone() ? root : null, rootMargin: '0px 0px -4% 0px', threshold: 0.01 });
+    els.forEach((el) => io.observe(el));
+    // Por si algo falla, nada se queda oculto.
+    setTimeout(() => els.forEach((el) => { if (el.classList.contains('mv') && !el.classList.contains('mv-in')) { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.remove('mv'); } }), 1400);
+  };
+  // La pastilla de la pestaña activa se desliza de una a otra.
+  function moveInd() {
+    const tabs = document.getElementById('tabs'); if (!tabs || !tabs.offsetParent) return;
+    let ind = tabs.querySelector('.ind'); if (!ind) { ind = document.createElement('i'); ind.className = 'ind'; tabs.prepend(ind); }
+    const on = tabs.querySelector('a.on'); if (!on) { ind.style.opacity = 0; return; }
+    ind.style.opacity = 1; ind.style.width = on.offsetWidth + 'px'; ind.style.transform = `translateX(${on.offsetLeft}px)`;
+  }
+  addEventListener('resize', moveInd);
+  // Luz que sigue al dedo o al cursor sobre las tarjetas principales.
+  document.addEventListener('pointermove', (e) => { const el = e.target.closest && e.target.closest('.wc,.rm,.smc,.pd-hero'); if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty('--lx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); el.style.setProperty('--ly', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }, { passive: true });
+
   /* ---------- menús generales (proyectos, tareas, clientes) ---------- */
   const idOf = (el, pre) => { const g = el.dataset.go || ''; return g.startsWith(pre + '-') ? g.slice(pre.length + 1) : ''; };
   const url = (s) => (/^https?:\/\//i.test(s) ? s : 'https://' + s);
