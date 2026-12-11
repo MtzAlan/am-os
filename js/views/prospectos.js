@@ -174,6 +174,48 @@
     return pr;
   }
 
+  /* ---------- cotización: documento limpio que se abre con un enlace ---------- */
+  const COT_BASE = 'https://mtzalan.github.io/am-os/cotizacion/';
+  const COT_PAQ = {
+    menu: ['Menú Digital', 'página con menú y código QR', 'Página web de una sección con menú digital', 'Menú con fotos, código QR para las mesas, pedidos por WhatsApp, mapa y ficha de Google Maps'],
+    arranque: ['Paquete Arranque', 'página web de una sección', 'Página web de una sección', 'Botón de WhatsApp, mapa, horarios y fotos del negocio'],
+    negocio: ['Paquete Negocio', 'página web de hasta 5 secciones', 'Página web de hasta 5 secciones', 'Galería, formulario de contacto, SEO local y ficha de Google Maps'],
+    citas: ['Web + Citas', 'página web con agenda en línea', 'Página web con agenda en línea', 'Agenda de citas, base de clientes y recordatorios automáticos por WhatsApp'],
+    mensual: ['Paquete Negocio sin pago inicial', '12 mensualidades', 'Página web de hasta 5 secciones (mensualidad)', 'Galería, formulario de contacto, SEO local y ficha de Google Maps'],
+    '': ['Página web', '', 'Página web a la medida', ''],
+  };
+  const condBase = (iva) => ['Precios en pesos mexicanos (MXN). ' + (iva ? 'El total ya incluye IVA.' : 'No incluyen IVA; si requiere factura se agrega el 16%.'), 'Forma de pago: anticipo para iniciar y el resto contra entrega.', 'El tiempo de entrega corre a partir del anticipo y de recibir fotos, textos y logotipo.', 'Incluye dominio y hosting del primer año. Renovación: $2,500 al año o $300 al mes.', 'Incluye 2 rondas de cambios. Cambios adicionales o secciones nuevas se cotizan aparte.', 'El contenido (fotos, textos y precios) lo proporciona el cliente.'].join('\n');
+  const cotUrl = (q) => COT_BASE + '?d=' + btoa(unescape(encodeURIComponent(JSON.stringify(q)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const cotMsg = (p) => `Hola, buen día. Le comparto la cotización ${p.cot.f} para ${p.negocio || 'su negocio'}: ${cotUrl(p.cot)}\nQuedo atento a cualquier duda.`;
+  const waCot = (p) => { const t = digits(p.telefono); return t.length === 10 ? `https://wa.me/52${t}?text=${encodeURIComponent(cotMsg(p))}` : ''; };
+  function cotizar(p) {
+    const emp = A.data.empresa || (A.data.empresa = {}), k = p.cot, pq = COT_PAQ[p.paquete || ''] || COT_PAQ[''], base = monto(p) || 0, mens = p.paquete === 'mensual';
+    const it = k ? k.it : [[pq[2], pq[3], mens ? 12 : 1, mens ? 749 : base], ['Dominio y hosting del primer año', '', 1, 0]];
+    const v = { cliente: (k && k.c) || p.negocio || '', servicio: (k && k.s) || pq[0], c1: it[0] ? it[0][0] : '', d1: it[0] ? it[0][1] : '', n1: it[0] ? it[0][2] : 1, p1: it[0] ? it[0][3] : 0, c2: it[1] ? it[1][0] : '', p2: it[1] ? it[1][3] : 0, c3: it[2] ? it[2][0] : '', p3: it[2] ? it[2][3] : 0,
+      iva: k ? (k.iva ? '1' : '') : '', ant: k ? k.ant : 50, ent: k ? k.ent : 14, vig: k ? k.v : 15, nombre: (k && k.n) || emp.cotNombre || (A.data.equipo[0] || {}).nombre || 'Alan Martínez', tel: (k && k.tel) || emp.cotTel || '', mail: (k && k.mail) || emp.cotMail || '', cond: k ? k.cond.join('\n') : condBase(false) };
+    A.sheet({ title: k ? 'Cotización ' + k.f : 'Nueva cotización', ok: 'Crear y ver', wide: true,
+      html: `<div class="v-prospectos-f">${A.form([{ name: 'cliente', label: 'Para', placeholder: 'Nombre del negocio' }, { name: 'servicio', label: 'Servicio', placeholder: 'Paquete Negocio' }, '—',
+        { name: 'c1', label: 'Concepto 1', placeholder: 'Qué le vas a hacer' }, { name: 'd1', label: 'Detalle', placeholder: 'Qué incluye' }, { name: 'n1', label: 'Cantidad', type: 'number' }, { name: 'p1', label: 'Precio', type: 'money' }, '—',
+        { name: 'c2', label: 'Concepto 2', placeholder: 'Opcional' }, { name: 'p2', label: 'Precio', type: 'money' }, { name: 'c3', label: 'Concepto 3', placeholder: 'Opcional' }, { name: 'p3', label: 'Precio', type: 'money' }, '—',
+        { name: 'iva', label: 'Factura', type: 'select', options: [['', 'Sin IVA'], ['1', 'Sumar IVA 16%']] }, { name: 'ant', label: 'Anticipo %', type: 'number' }, { name: 'ent', label: 'Entrega (días)', type: 'number' }, { name: 'vig', label: 'Vigencia (días)', type: 'number' }, '—',
+        { name: 'nombre', label: 'Cotiza', placeholder: 'Tu nombre' }, { name: 'tel', label: 'Tu WhatsApp', placeholder: 'Aparece al pie' }, { name: 'mail', label: 'Tu correo', placeholder: 'Opcional' }, '—',
+        { name: 'cond', label: 'Condiciones (una por línea)', type: 'textarea' }], v)}<p class="foot-note">Un concepto con precio 0 aparece como "Incluido". Tus datos se guardan para la próxima cotización.</p></div>`,
+      onOk(el) {
+        const f = A.readForm(el); if (!f.cliente) { A.toast('Escribe para quién es.'); return false; } if (!f.c1) { A.toast('Escribe al menos un concepto.'); return false; }
+        const items = [[f.c1, f.d1, Math.max(1, f.n1 || 1), f.p1 || 0]]; if (f.c2) items.push([f.c2, '', 1, f.p2 || 0]); if (f.c3) items.push([f.c3, '', 1, f.p3 || 0]);
+        let folio = k && k.f; if (!folio) { emp.cotN = (emp.cotN || 0) + 1; folio = 'COT-' + new Date().getFullYear() + '-' + String(emp.cotN).padStart(4, '0'); }
+        Object.assign(emp, { cotNombre: f.nombre, cotTel: f.tel, cotMail: f.mail });
+        let cond = f.cond.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 12); if (!k && f.iva) cond = condBase(true).split('\n');
+        if (f.ent) cond = cond.map((c) => (/^El tiempo de entrega corre/.test(c) ? `Entrega estimada: ${f.ent} días naturales a partir del anticipo y de recibir fotos, textos y logotipo.` : c));
+        const q = { c: f.cliente, f: folio, d: (k && k.d) || hoy(), v: f.vig || 15, n: f.nombre, s: f.servicio, ss: (COT_PAQ[p.paquete || ''] || [])[1] || '', it: items, iva: f.iva ? 1 : 0, ant: f.ant || 0, ent: f.ent || 0, tel: f.tel, mail: f.mail, cond };
+        if (p.paquete === 'citas') q.mes = 'Servicio mensual de agenda y recordatorios: $650 al mes a partir de la publicación.';
+        window.open(cotUrl(q), '_blank', 'noopener');
+        const tot = items.reduce((s, r) => s + r[2] * r[3], 0);
+        A.commit('');
+        save(p.id, { cot: q, precio: p.precio || String(tot), etapa: ['nuevo', 'contactado', 'respondio'].includes(p.etapa || 'nuevo') ? 'propuesta' : p.etapa, enviado: true, respondio: p.respondio || 'si' }, 'Cotización ' + folio + ' por ' + A.fmt.money(tot * (q.iva ? 1.16 : 1))).then(() => { repaint(); A.toast('Cotización ' + folio + ' lista. Envíala desde la ficha.'); });
+      } });
+  }
+
   /* ---------- ficha y alta ---------- */
   const campos = (p) => [
     { name: 'negocio', label: 'Negocio', placeholder: 'Nombre del negocio' }, { name: 'giro', label: 'Giro', placeholder: 'Restaurante, taller, estética…' },
@@ -188,15 +230,17 @@
     const hist = (p.historial || []).slice().reverse().slice(0, 8);
     A.sheet({ title: p.negocio || 'Prospecto', ok: 'Guardar', wide: true,
       html: `<div class="v-prospectos-f"><div class="pr-top">${pillE(p)}<span class="muted">${esc([p.giro, tel(p.telefono)].filter(Boolean).join(' · '))}</span></div>
-        <div class="pr-qa">${wa(p) ? `<a class="qa" href="${esc(wa(p))}" target="_blank" rel="noopener" style="--lc:var(--f-green)"><span>${A.icon('send')}</span>WhatsApp</a>` : ''}${waM(p) ? `<a class="qa" href="${esc(waM(p))}" target="_blank" rel="noopener" style="--lc:var(--f-blue)"><span>${A.icon('globe')}</span>Muestra</a>` : ''}<button class="qa" data-copy style="--lc:var(--f-orange)"><span>${A.icon('doc')}</span>Copiar</button><button class="qa" data-mas style="--lc:var(--f-gray)"><span>${A.icon('more')}</span>Más</button></div>
+        <div class="pr-qa">${wa(p) ? `<a class="qa" href="${esc(wa(p))}" target="_blank" rel="noopener" style="--lc:var(--f-green)"><span>${A.icon('send')}</span>WhatsApp</a>` : ''}${waM(p) ? `<a class="qa" href="${esc(waM(p))}" target="_blank" rel="noopener" style="--lc:var(--f-blue)"><span>${A.icon('globe')}</span>Muestra</a>` : ''}<button class="qa" data-cot style="--lc:var(--f-indigo)"><span>${A.icon('doc')}</span>Cotización</button><button class="qa" data-mas style="--lc:var(--f-gray)"><span>${A.icon('more')}</span>Más</button></div>
         ${proyDe(p) ? `<button class="btn pr-big plain" data-proy>${A.icon('folder')}Ver su proyecto</button>` : ['propuesta', 'ganado'].includes(p.etapa) ? `<button class="btn pri pr-big" data-conv>${A.icon('folder')}Aceptó: pasar a proyecto</button>` : ''}
         ${A.form(campos(p), Object.assign({}, p, { telefono: tel(p.telefono), etapa: p.etapa || 'nuevo' }))}
         ${hist.length ? `<div class="cap">Historial</div><div class="group">${hist.map((h) => `<div class="row"><span class="grow">${esc(h.t)}</span><span class="small muted">${esc(A.fmt.date(h.f))}</span></div>`).join('')}</div>` : ''}
         <p style="margin-top:18px"><button class="btn plain danger" data-del>${A.icon('trash')}Eliminar prospecto</button></p></div>`,
       onOpen(el, close) {
         const copyM = async () => { try { if (navigator.share) await navigator.share({ title: 'Muestra para ' + (p.negocio || ''), url: muestra(p) }); else { await navigator.clipboard.writeText(muestra(p)); A.toast('Enlace de la muestra copiado.'); } } catch (e) { try { await navigator.clipboard.writeText(muestra(p)); A.toast('Enlace de la muestra copiado.'); } catch (x) {} } };
-        el.querySelector('[data-mas]').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); A.ctx.open({ el: e.currentTarget, plain: true, items: [{ t: 'Ver la muestra', ic: 'eye', href: muestra(p) }, { t: 'Compartir enlace de la muestra', ic: 'link', run: copyM }, wa(p) && { t: 'Llamar', ic: 'phone', href: 'tel:+52' + digits(p.telefono) }].filter(Boolean) }, r.left + r.width / 2, r.bottom); };
-        el.querySelector('[data-copy]').onclick = async () => { try { await navigator.clipboard.writeText(el.querySelector('[name=mensaje]').value.trim() || mensajeBase(p)); A.toast('Mensaje copiado.'); } catch (e) { A.toast('No se pudo copiar.'); } };
+        el.querySelector('[data-mas]').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); A.ctx.open({ el: e.currentTarget, plain: true, items: [{ t: 'Copiar mensaje', ic: 'doc', run: copyMsg }, { t: 'Ver la muestra', ic: 'eye', href: muestra(p) }, { t: 'Compartir enlace de la muestra', ic: 'link', run: copyM }, wa(p) && { t: 'Llamar', ic: 'phone', href: 'tel:+52' + digits(p.telefono) }].filter(Boolean) }, r.left + r.width / 2, r.bottom); };
+        const copyMsg = async () => { try { await navigator.clipboard.writeText(el.querySelector('[name=mensaje]').value.trim() || mensajeBase(p)); A.toast('Mensaje copiado.'); } catch (e) { A.toast('No se pudo copiar.'); } };
+        el.querySelector('[data-cot]').onclick = (e) => { if (!p.cot) { close(); return setTimeout(() => cotizar(p), 320); } const r = e.currentTarget.getBoundingClientRect();
+          A.ctx.open({ el: e.currentTarget, plain: true, items: [waCot(p) && { t: 'Enviar por WhatsApp', ic: 'send', href: waCot(p) }, { t: 'Ver cotización ' + p.cot.f, ic: 'eye', href: cotUrl(p.cot) }, { t: 'Copiar enlace', ic: 'link', run: () => navigator.clipboard.writeText(cotUrl(p.cot)).then(() => A.toast('Enlace de la cotización copiado.'), () => A.toast('No se pudo copiar.')) }, { t: 'Editar cotización', ic: 'edit', sep: true, run: () => { close(); setTimeout(() => cotizar(S.items.find((x) => x.id === p.id) || p), 320); } }].filter(Boolean) }, r.left + r.width / 2, r.bottom); };
         const bp = el.querySelector('[data-proy]'); if (bp) bp.onclick = () => { close(); A.go('proyectos', p.proyectoId); };
         const bc = el.querySelector('[data-conv]'); if (bc) bc.onclick = async () => { const v = A.readForm(el); v.telefono = digits(v.telefono); v.etapa = 'ganado'; await save(p.id, Object.assign(v, { enviado: true, respondio: 'si' }), p.etapa !== 'ganado' ? 'Etapa: Ganado' : ''); close(); const pr = convertir(S.items.find((x) => x.id === p.id) || p); A.go('proyectos', pr.id); };
         let armed = false; const d = el.querySelector('[data-del]');

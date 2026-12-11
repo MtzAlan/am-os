@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cotización</title>
+<style>
+:root{--ink:#0b1b33;--ink2:#44546c;--ink3:#8492a6;--line:#dfe4ec;--blue:#1f4fd8;--bg:#eef1f6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.tools{position:sticky;top:0;z-index:5;display:flex;gap:10px;justify-content:center;padding:10px 14px;background:rgb(238 241 246/.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tools button{border:0;border-radius:99px;height:40px;padding:0 20px;font:inherit;font-weight:600;background:var(--ink);color:#fff;cursor:pointer}
+.tools button.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.page{max-width:820px;margin:8px auto 40px;background:#fff;padding:52px 52px 40px;border-radius:6px;box-shadow:0 10px 40px rgb(11 27 51/.1)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.brand svg{width:64px;height:auto}
+.brand b{display:block;font-size:13px;letter-spacing:.34em;font-weight:600}
+.brand span{display:block;font-size:11px;letter-spacing:.12em;color:var(--ink3);margin-top:2px;text-transform:uppercase}
+.kick{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2)}
+.doc{text-align:right}.doc p{margin:6px 0 0;color:var(--ink3);font-size:12.5px}
+h1{font-size:38px;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px;font-weight:700}
+.for{margin-top:46px}.for p{margin:0;color:var(--ink2);max-width:60ch}
+.meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 56px;margin:26px 0 30px}
+.meta b{display:block;font-size:17px;font-weight:650;letter-spacing:-.01em;margin-top:5px}
+.meta .folio b{color:var(--blue);font-variant-numeric:tabular-nums}
+h2{font-size:25px;letter-spacing:-.025em;margin:2px 0 0;font-weight:700;display:inline-block}
+.sub{color:var(--ink2);margin-left:14px}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
+th{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);text-align:left;padding:0 8px 10px;border-bottom:1.5px solid var(--ink)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.i{color:var(--ink3);width:28px}
+td b{font-weight:600}td small{display:block;color:var(--ink3);font-size:12px;margin-top:2px;line-height:1.35}
+td.u{color:var(--ink2)}td.t{font-weight:650}
+.inc{color:var(--ink3);font-weight:500}
+.bottom{display:grid;grid-template-columns:1fr 330px;gap:34px;margin-top:26px;align-items:start}
+.cond ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:12.5px;color:var(--ink2);line-height:1.4}
+.cond li{display:grid;grid-template-columns:20px 1fr}.cond li i{font-style:normal;font-weight:700;color:var(--ink)}
+.tot{display:grid;gap:7px}
+.tot div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;background:#eef2fb;color:var(--ink);padding:11px 14px;border-radius:4px;font-weight:600;font-variant-numeric:tabular-nums}
+.tot div.big{background:var(--ink);color:#fff;font-size:17px;padding:14px}
+.tot div.big small{font-weight:500;opacity:.7;font-size:11.5px;margin-left:4px}
+.tot p{margin:6px 2px 0;font-size:12.5px;color:var(--ink2)}
+.sign{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+.sign b{color:var(--ink)}
+.err{max-width:520px;margin:80px auto;padding:30px;background:#fff;border-radius:16px;text-align:center}
+@media(max-width:700px){.page{margin:0;border-radius:0;padding:30px 20px 34px}h1{font-size:30px}.meta{grid-template-columns:1fr 1fr;gap:16px 24px}.bottom{grid-template-columns:1fr}.tot{order:-1}th.h,td.h{display:none}.sub{display:block;margin:2px 0 0}.brand svg{width:52px}}
+@media print{@page{size:letter;margin:12mm}body{background:#fff}.tools{display:none}.page{box-shadow:none;margin:0;padding:0;max-width:none}.bottom{grid-template-columns:1fr 300px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="tools"><button onclick="print()">Guardar en PDF</button><button class="alt" id="share">Compartir</button></div>
+<main id="doc"></main>
+<script>
+(function () {
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var money = function (n) { return '$' + Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var fecha = function (iso) { var d = new Date(iso + 'T12:00:00'); return isNaN(d) ? '' : d.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }); };
+  var q = null;
+  try { var raw = new URLSearchParams(location.search).get('d') || ''; raw = raw.replace(/-/g, '+').replace(/_/g, '/'); q = JSON.parse(decodeURIComponent(escape(atob(raw)))); } catch (e) { q = null; }
+  var el = document.getElementById('doc');
+  if (!q || !q.it) { el.innerHTML = '<div class="err"><h2>Cotización no disponible</h2><p>El enlace está incompleto. Pide que te lo envíen de nuevo.</p></div>'; document.querySelector('.tools').style.display = 'none'; return; }
+  var hasta = new Date((q.d || '') + 'T12:00:00'); hasta.setDate(hasta.getDate() + (+q.v || 15)); var hastaIso = hasta.toISOString().slice(0, 10);
+  var sub = 0, rows = q.it.map(function (r, i) { var cant = +r[2] || 1, unit = +r[3] || 0, imp = cant * unit; sub += imp;
+    return '<tr><td class="i">' + (i + 1) + '</td><td><b>' + esc(r[0]) + '</b>' + (r[1] ? '<small>' + esc(r[1]) + '</small>' : '') + '</td><td class="n h">' + cant + '</td><td class="n u h">' + (unit ? money(unit) : '') + '</td><td class="n t">' + (unit ? money(imp) : '<span class="inc">Incluido</span>') + '</td></tr>'; }).join('');
+  var iva = q.iva ? sub * 0.16 : 0, total = sub + iva, L = 'ABCDEFGHIJKLMNOP';
+  var logo = '<svg viewBox="-12 -12 257.2 124" aria-hidden="true"><path d="M0 100 L64 0 L128 100 Z M42 100 L86 100 L64 65.62 Z M75 0 L117 0 L154.12 58 L191.24 0 L233.24 0 L233.24 100 L139 100 Z" fill="currentColor" fill-rule="evenodd"/></svg>';
+  document.title = 'Cotización ' + (q.f || '') + ' · ' + (q.c || '');
+  el.innerHTML = '<div class="page"><div class="top"><div class="brand">' + logo + '<div><b>ALAN MARTINEZ</b><span>Páginas web · CRM · Software</span></div></div><div class="doc"><div class="kick">Cotización</div><p>' + esc(fecha(q.d)) + '</p></div></div>'
+    + '<div class="for"><div class="kick">Preparada para</div><h1>' + esc(q.c || 'Cliente') + '</h1><p>Gracias por su interés. Sin compromiso, pongo a su consideración la siguiente propuesta.</p></div>'
+    + '<div class="meta"><div class="folio"><span class="kick">Folio</span><b>' + esc(q.f || '') + '</b></div><div><span class="kick">Válida hasta</span><b>' + esc(fecha(hastaIso)) + '</b></div><div><span class="kick">Cotizó</span><b>' + esc(q.n || 'Alan Martínez') + '</b></div></div>'
+    + '<div class="kick">El servicio</div><h2>' + esc(q.s || 'Página web') + '</h2>' + (q.ss ? '<span class="sub">' + esc(q.ss) + '</span>' : '')
+    + '<table><thead><tr><th>#</th><th>Concepto</th><th class="n h">Cant.</th><th class="n h">Unitario</th><th class="n">Importe</th></tr></thead><tbody>' + rows + '</tbody></table>'
+    + '<div class="bottom"><div class="cond"><div class="kick">Condiciones</div><ol>' + (q.cond || []).map(function (c, i) { return '<li><i>' + L[i] + '</i><span>' + esc(c) + '</span></li>'; }).join('') + '</ol></div>'
+    + '<div class="tot">' + (q.iva ? '<div><span>Subtotal</span><span>' + money(sub) + '</span></div><div><span>IVA 16%</span><span>' + money(iva) + '</span></div>' : '')
+    + '<div class="big"><span>Precio total<small>' + (q.iva ? 'con IVA · MXN' : 'MXN') + '</small></span><span>' + money(total) + '</span></div>'
+    + (q.ant ? '<p>Anticipo para iniciar (' + (+q.ant) + '%): <b>' + money(total * q.ant / 100) + '</b></p>' : '') + (q.mes ? '<p>' + esc(q.mes) + '</p>' : '') + '</div></div>'
+    + '<div class="sign"><span><b>' + esc(q.n || 'Alan Martínez') + '</b>' + (q.tel ? ' · WhatsApp ' + esc(q.tel) : '') + (q.mail ? ' · ' + esc(q.mail) : '') + '</span><span>Guadalajara, Jalisco</span></div></div>';
+  var sh = document.getElementById('share');
+  sh.onclick = function () { if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { sh.textContent = 'Enlace copiado'; }); };
+})();
+</script>
+</body>
+</html>
