@@ -317,7 +317,7 @@
     // nodo nuevo en cada pintado: así no se acumulan los listeners que las vistas enlazan sobre root
     // La posición se lee ANTES de vaciar la vista: si no, la página se encoge y el navegador la regresa arriba.
     const key = r.name + '-' + r.param, changed = key !== lastRoute; lastRoute = key;
-    const keepY = changed ? 0 : window.scrollY;
+    const keepY = changed ? 0 : A.scrollY();
     const prev = document.getElementById('view'), root = prev.cloneNode(false); root.style.minHeight = changed ? '' : prev.offsetHeight + 'px'; prev.replaceWith(root);
     document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === r.name || (a.dataset.nav === 'mas' && !TABS.includes(r.name))));
     bar.querySelector('.back').classList.toggle('show', !!r.param);
@@ -328,7 +328,7 @@
     try { v.render(root, r.param); } catch (e) { console.error(e); root.innerHTML = A.empty('alert', 'No se pudo mostrar esta vista', e.message); }
     const h1 = root.querySelector('.lt'); bar.querySelector('.ttl').textContent = h1 ? h1.textContent : v.title;
     document.title = (h1 ? h1.textContent : v.title) + ' · AM OS';
-    window.scrollTo(0, keepY); root.style.minHeight = ''; onScroll(); updateCounts();
+    root.addEventListener('scroll', onScroll, { passive: true }); A.scrollTo(keepY); root.style.minHeight = ''; onScroll(); updateCounts();
     if (changed) A.countUp(root);
   };
   // Cifras grandes que cuentan desde cero al abrir una pantalla (solo nodos de texto simple; respeta "reducir movimiento").
@@ -346,7 +346,12 @@
       requestAnimationFrame(step);
     });
   };
-  function onScroll() { document.getElementById('bar').classList.toggle('scrolled', window.scrollY > 34); }
+  // En teléfono la página no se desplaza: solo #view. Así la barra inferior vive dentro de un marco fijo
+  // y no depende de position:fixed, que en iOS 26 queda flotando a media pantalla tras cerrar el teclado.
+  A.phone = () => window.matchMedia('(max-width:899px)').matches;
+  A.scrollY = () => (A.phone() ? (document.getElementById('view') || {}).scrollTop || 0 : window.scrollY);
+  A.scrollTo = (y) => { if (A.phone()) { const v = document.getElementById('view'); if (v) v.scrollTop = y; } else window.scrollTo(0, y); };
+  function onScroll() { document.getElementById('bar').classList.toggle('scrolled', A.scrollY() > 34); }
   function updateCounts() {
     const c = { tareas: A.data.tareas.filter((t) => t.estado !== 'Hecha').length, proyectos: A.data.proyectos.filter(A.calc.proyActivo).length, pipeline: A.data.oportunidades.filter(A.calc.opAbierta).length };
     document.querySelectorAll('[data-cnt]').forEach((el) => { el.textContent = c[el.dataset.cnt] ?? ''; });

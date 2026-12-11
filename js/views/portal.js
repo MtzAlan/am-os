@@ -118,8 +118,8 @@
       el.addEventListener('click', (e) => {
         const b = (s) => e.target.closest(s); let x;
         if ((x = b('[data-seg] button'))) { Object.assign(u, { sec: x.dataset.v, proy: '', confirm: null }); A.render(); }
-        else if ((x = b('[data-sec]'))) { Object.assign(u, { sec: x.dataset.sec, proy: '' }); A.render(); window.scrollTo({ top: 0 }); }
-        else if ((x = b('[data-proy]'))) { u.proy = x.dataset.proy; A.render(); window.scrollTo({ top: 0 }); }
+        else if ((x = b('[data-sec]'))) { Object.assign(u, { sec: x.dataset.sec, proy: '' }); A.render(); A.scrollTo(0); }
+        else if ((x = b('[data-proy]'))) { u.proy = x.dataset.proy; A.render(); A.scrollTo(0); }
         else if ((x = b('[data-chg]'))) { u.confirm = { id: x.dataset.chg, a: x.dataset.a }; A.render(); }
         else if (b('[data-cf-x]')) { u.confirm = null; A.render(); }
         else if (b('[data-cf-ok]')) { const k = d.cambios.find((y) => y.id === (u.confirm || {}).id), ok = u.confirm.a === 'ok'; u.confirm = null; if (k && PEND.includes(k.estado)) resolver(c, k, ok); else A.render(); }

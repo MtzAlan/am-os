@@ -4,7 +4,7 @@
 (function () {
   const A = window.A, REG = [];
   A.ctx = { add: (sel, fn) => REG.push([sel, fn]) };
-  const PRESS = '.row[data-go],a.row,button.row,.card,.widget,.kpi,.pr-row,.tr[data-go],.fin-c,.smc,.sg-now,.ex,[data-go].ex-card,tbody tr[data-go],.pill[data-go],.chip';
+  const PRESS = '.row[data-go],a.row,button.row,.card,.widget,.kpi,.pr-row,.tr[data-go],.fin-c,.smc,.sg-now,.hm-tile,.ex,[data-go].ex-card,tbody tr[data-go],.pill[data-go],.chip';
   const buzz = (ms) => { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {} };
 
   /* ---------- respuesta al presionar ---------- */
@@ -80,6 +80,12 @@
     tabs.addEventListener('pointerup', end); tabs.addEventListener('pointercancel', end); tabs.addEventListener('touchend', end);
     tabs.addEventListener('contextmenu', (e) => e.preventDefault());
   });
+
+  /* ---------- teclado: esconder la barra mientras se escribe y reacomodar al cerrar ---------- */
+  const typing = (el) => el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=date]),textarea');
+  document.addEventListener('focusin', (e) => { if (typing(e.target) && A.phone()) document.documentElement.classList.add('kb'); });
+  document.addEventListener('focusout', () => setTimeout(() => { if (typing(document.activeElement)) return; document.documentElement.classList.remove('kb'); if (A.phone()) { window.scrollTo(0, 0); document.body.scrollTop = 0; } }, 120));
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (!typing(document.activeElement) && A.phone()) { window.scrollTo(0, 0); document.documentElement.classList.remove('kb'); } });
 
   /* ---------- menús generales (proyectos, tareas, clientes) ---------- */
   const idOf = (el, pre) => { const g = el.dataset.go || ''; return g.startsWith(pre + '-') ? g.slice(pre.length + 1) : ''; };

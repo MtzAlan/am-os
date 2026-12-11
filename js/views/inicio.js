@@ -244,5 +244,39 @@
     });
   }
 
-  A.view('inicio', { title: 'Inicio', icon: 'home', render, add });
+
+  /* ---------- Inicio sencillo, con la lógica de la app Casa: estado arriba, y abajo mosaicos por sección ---------- */
+  const solo = () => (A.data.equipo || []).length <= 1;
+  function renderCasa(root) {
+    const d = A.data, hoy = A.today(), P = A.prosp, ok = P && P.ready(); if (P && !ok) P.start();
+    const n = (k) => (ok ? P.cnt(k) : 0);
+    const act = d.proyectos.filter(c.proyActivo), abiertas = d.tareas.filter((t) => t.estado !== 'Hecha');
+    const hoyT = abiertas.filter((t) => t.limite && t.limite <= hoy), vend = A.sum(act, c.proyContratado), gas = A.sum(act, c.proyCosto);
+    const h = new Date().getHours(), saludo = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches', yo = ((d.equipo[0] || {}).nombre || '').split(' ')[0];
+    const chip = (go, ic, col, l, v) => `<a class="hm-chip" data-go="${go}" href="#${go}"><span class="ic" style="--lc:var(--f-${col})">${A.icon(ic)}</span><span><b>${e(l)}</b><i>${e(v)}</i></span></a>`;
+    const tile = (go, ic, col, t, s, on, extra) => `<a class="hm-tile ${on ? 'on' : ''}" data-go="${go}" href="#${go}" style="--lc:var(--f-${col})"><span class="ic">${A.icon(ic)}</span>${extra || ''}<span class="t">${e(t)}</span><span class="s">${e(s)}</span></a>`;
+    const sec = (t, go) => `<h2 class="hm-sec">${go ? `<a data-go="${go}" href="#${go}">${e(t)}${A.icon('chev')}</a>` : e(t)}</h2>`;
+    // Qué sigue: el siguiente paso de cada proyecto activo y los prospectos que piden algo hoy.
+    const sig = act.map((p) => { const t = d.tareas.filter((x) => x.proyectoId === p.id && x.estado !== 'Hecha').sort((a, b) => ((a.limite || '9') < (b.limite || '9') ? -1 : 1))[0]; return t && { p, t }; }).filter(Boolean);
+    const toca = [
+      ...sig.map(({ p, t }) => { const late = c.tareaAtrasada(t); return tile('proyectos-' + p.id, late ? 'alert' : 'check', late ? 'red' : 'blue', t.nombre, (late ? 'Venció ' : 'Límite ') + f.rel(t.limite) + ' · ' + A.name.cliente(p.clienteId), true); }),
+      n('respondio') ? tile('prospectos', 'tick', 'green', pl(n('respondio'), 'prospecto respondió', 'prospectos respondieron'), 'Contéstales y mándales propuesta', true) : '',
+      n('seguir') ? tile('prospectos', 'bell', 'purple', pl(n('seguir'), 'seguimiento hoy', 'seguimientos hoy'), 'Ya pasaron 3 días sin respuesta', true) : '',
+      n('porenviar') ? tile('prospectos', 'send', 'orange', pl(n('porenviar'), 'mensaje por enviar', 'mensajes por enviar'), 'Prospectos nuevos de tu lote', true) : '',
+    ].filter(Boolean);
+    root.innerHTML = `<div class="v-inicio hm">
+      <p class="hm-date">${e(f.date(hoy, true))}</p><h1 class="lt">${saludo}${yo ? ', ' + e(yo) : ''}</h1>
+      <div class="hm-chips">${chip('prospectos', 'target', 'blue', 'Prospectos', ok ? (n('respondio') ? n('respondio') + ' respondieron' : n('porenviar') + ' por enviar') : 'Cargando…')}${chip('proyectos', 'folder', 'indigo', 'Proyectos', act.length ? pl(act.length, 'activo', 'activos') : 'Ninguno aún')}${chip('tareas', 'check', hoyT.length ? 'red' : 'green', 'Tareas', hoyT.length ? hoyT.length + ' para hoy' : abiertas.length ? abiertas.length + ' pendientes' : 'Al día')}${chip('finanzas', 'dollar', 'green', 'Neto', f.money(vend - gas))}</div>
+      ${sec('Ahora toca')}
+      ${toca.length ? `<div class="hm-grid">${toca.join('')}</div>` : `<div class="hm-empty">${A.icon('check')}<b>Todo al día</b><span>No hay nada urgente. Buen momento para mandar mensajes a prospectos nuevos.</span></div>`}
+      ${sec('Prospectos', 'prospectos')}
+      <div class="hm-grid">${tile('prospectos', 'send', 'blue', 'Por enviar', ok ? String(n('porenviar')) : '…', n('porenviar') > 0)}${tile('prospectos', 'clock', 'orange', 'Esperando', ok ? String(n('esperando')) : '…', false)}${tile('prospectos', 'tick', 'green', 'Respondieron', ok ? String(n('respondio')) : '…', n('respondio') > 0)}${tile('prospectos', 'doc', 'purple', 'Con propuesta', ok ? String(n('propuesta')) : '…', n('propuesta') > 0)}</div>
+      ${sec('Proyectos', 'proyectos')}
+      ${act.length ? `<div class="hm-grid">${act.map((p) => tile('proyectos-' + p.id, 'folder', 'indigo', p.nombre, A.name.cliente(p.clienteId) + ' · neto ' + f.money(c.proyUtilidad(p)), true, `<span class="pc">${pct(p.avance)}</span>`)).join('')}</div>` : `<div class="hm-empty">${A.icon('folder')}<b>Aún no tienes proyectos</b><span>Cuando un prospecto acepte, márcalo como Ganado y aquí aparece su proyecto con sus pasos.</span></div>`}
+      ${sec('Dinero', 'finanzas')}
+      <div class="hm-grid">${tile('finanzas', 'doc', 'blue', 'Vendido', f.money(vend), vend > 0)}${tile('finanzas', 'card', 'pink', 'Gastos', f.money(gas), false)}${tile('finanzas', 'chart', 'green', 'Neto para ti', f.money(vend - gas), vend - gas > 0)}${tile('clientes', 'people', 'teal', 'Clientes', String(d.clientes.length), false)}</div>
+      <p class="foot-note">Mantén presionado cualquier mosaico de proyecto para ver acciones rápidas.</p></div>`;
+  }
+
+  A.view('inicio', { title: 'Inicio', icon: 'home', render: (root, param) => (solo() ? renderCasa(root) : render(root, param)), add });
 })();

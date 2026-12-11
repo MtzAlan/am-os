@@ -35,7 +35,9 @@
   /* ---------- almacén ---------- */
   const S = { items: [], ready: false, mode: '', err: '', started: false };
   const LS = 'am-os-prospectos';
-  const repaint = () => { if (A.route().name === 'prospectos' && !document.querySelector('.scrim')) A.render(); };
+  const repaint = () => { if (['prospectos', 'inicio'].includes(A.route().name) && !document.querySelector('.scrim')) A.render(); };
+  // Resumen para la pantalla de Inicio.
+  A.prosp = { ready: () => S.ready, start: () => init(), cnt: (k) => (k === 'seguir' ? S.items.filter(toca).length : S.items.filter((p) => estado(p) === k).length), lista: (k) => S.items.filter((p) => (k === 'seguir' ? toca(p) : estado(p) === k)) };
   async function init() {
     if (S.started) return; S.started = true;
     if (A.cloud) { // versión instalable: datos en la nube propia
