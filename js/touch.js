@@ -4,7 +4,7 @@
 (function () {
   const A = window.A, REG = [];
   A.ctx = { add: (sel, fn) => REG.push([sel, fn]) };
-  const PRESS = '.row[data-go],a.row,button.row,.card,.widget,.kpi,.pr-row,.tr[data-go],.fin-c,.smc,.sg-now,.hm-tile,.ex,[data-go].ex-card,tbody tr[data-go],.pill[data-go],.chip';
+  const PRESS = '.row[data-go],a.row,button.row,.card,.widget,.kpi,.pr-row,.tr[data-go],.fin-c,.smc,.sg-now,.rm,.hc,.wc,.ex,[data-go].ex-card,tbody tr[data-go],.pill[data-go],.chip';
   const buzz = (ms) => { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {} };
 
   /* ---------- respuesta al presionar ---------- */

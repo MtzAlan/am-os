@@ -245,38 +245,42 @@
   }
 
 
-  /* ---------- Inicio sencillo, con la lógica de la app Casa: estado arriba, y abajo mosaicos por sección ---------- */
+  /* ---------- Inicio sencillo. Referencias: Wallet (tarjeta de dinero), Recordatorios (mosaicos de color
+     con el número grande y lista con círculos para marcar) y Salud (tarjetas blancas con título de color). ---------- */
   const solo = () => (A.data.equipo || []).length <= 1;
-  function renderCasa(root) {
+  function renderResumen(root) {
     const d = A.data, hoy = A.today(), P = A.prosp, ok = P && P.ready(); if (P && !ok) P.start();
     const n = (k) => (ok ? P.cnt(k) : 0);
     const act = d.proyectos.filter(c.proyActivo), abiertas = d.tareas.filter((t) => t.estado !== 'Hecha');
-    const hoyT = abiertas.filter((t) => t.limite && t.limite <= hoy), vend = A.sum(act, c.proyContratado), gas = A.sum(act, c.proyCosto);
-    const h = new Date().getHours(), saludo = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches', yo = ((d.equipo[0] || {}).nombre || '').split(' ')[0];
-    const chip = (go, ic, col, l, v) => `<a class="hm-chip" data-go="${go}" href="#${go}"><span class="ic" style="--lc:var(--f-${col})">${A.icon(ic)}</span><span><b>${e(l)}</b><i>${e(v)}</i></span></a>`;
-    const tile = (go, ic, col, t, s, on, extra) => `<a class="hm-tile ${on ? 'on' : ''}" data-go="${go}" href="#${go}" style="--lc:var(--f-${col})"><span class="ic">${A.icon(ic)}</span>${extra || ''}<span class="t">${e(t)}</span><span class="s">${e(s)}</span></a>`;
-    const sec = (t, go) => `<h2 class="hm-sec">${go ? `<a data-go="${go}" href="#${go}">${e(t)}${A.icon('chev')}</a>` : e(t)}</h2>`;
-    // Qué sigue: el siguiente paso de cada proyecto activo y los prospectos que piden algo hoy.
+    const hoyT = abiertas.filter((t) => t.limite && t.limite <= hoy), vend = A.sum(act, c.proyContratado), gas = A.sum(act, c.proyCosto), neto = vend - gas;
+    const mos = (go, ic, col, l, v) => `<a class="rm" data-go="${go}" href="#${go}" style="--lc:var(--f-${col})"><span class="ic">${A.icon(ic)}</span><span class="v num">${v}</span><span class="l">${e(l)}</span></a>`;
+    // Lo que sigue: el siguiente paso de cada proyecto y lo que piden hoy los prospectos.
     const sig = act.map((p) => { const t = d.tareas.filter((x) => x.proyectoId === p.id && x.estado !== 'Hecha').sort((a, b) => ((a.limite || '9') < (b.limite || '9') ? -1 : 1))[0]; return t && { p, t }; }).filter(Boolean);
-    const toca = [
-      ...sig.map(({ p, t }) => { const late = c.tareaAtrasada(t); return tile('proyectos-' + p.id, late ? 'alert' : 'check', late ? 'red' : 'blue', t.nombre, (late ? 'Venció ' : 'Límite ') + f.rel(t.limite) + ' · ' + A.name.cliente(p.clienteId), true); }),
-      n('respondio') ? tile('prospectos', 'tick', 'green', pl(n('respondio'), 'prospecto respondió', 'prospectos respondieron'), 'Contéstales y mándales propuesta', true) : '',
-      n('seguir') ? tile('prospectos', 'bell', 'purple', pl(n('seguir'), 'seguimiento hoy', 'seguimientos hoy'), 'Ya pasaron 3 días sin respuesta', true) : '',
-      n('porenviar') ? tile('prospectos', 'send', 'orange', pl(n('porenviar'), 'mensaje por enviar', 'mensajes por enviar'), 'Prospectos nuevos de tu lote', true) : '',
+    const fila = (go, col, t, s, late) => `<a class="row rr" data-go="${go}" href="#${go}"><span class="lead" style="--lc:var(--f-${col})"></span><span class="grow"><span class="t">${e(t)}</span><span class="s ${late ? 'down' : ''}">${e(s)}</span></span>${A.icon('chev', 'chev')}</a>`;
+    const pasos = sig.map(({ p, t }) => { const late = c.tareaAtrasada(t), why = A.porquePaso(t);
+      return `<div class="row rr"><button class="hit" data-paso="${t.id}" aria-label="Marcar como hecho"><span class="check"></span></button><a class="grow" data-go="proyectos-${p.id}" href="#proyectos-${p.id}"><span class="t">${e(t.nombre)}</span><span class="s ${late ? 'down' : ''}">${e(A.name.cliente(p.clienteId))} · ${late ? 'venció ' : 'límite '}${e(f.rel(t.limite))}</span>${why ? `<span class="w">${e(why)}</span>` : ''}</a></div>`; });
+    const avisos = [
+      n('respondio') ? fila('prospectos', 'green', pl(n('respondio'), 'prospecto te respondió', 'prospectos te respondieron'), 'Contéstales hoy y mándales su propuesta') : '',
+      n('seguir') ? fila('prospectos', 'purple', pl(n('seguir'), 'seguimiento para hoy', 'seguimientos para hoy'), 'Ya pasaron 3 días sin respuesta') : '',
+      n('porenviar') ? fila('prospectos', 'blue', pl(n('porenviar'), 'mensaje por enviar', 'mensajes por enviar'), 'Prospectos nuevos de tu lote') : '',
     ].filter(Boolean);
-    root.innerHTML = `<div class="v-inicio hm">
-      <p class="hm-date">${e(f.date(hoy, true))}</p><h1 class="lt">${saludo}${yo ? ', ' + e(yo) : ''}</h1>
-      <div class="hm-chips">${chip('prospectos', 'target', 'blue', 'Prospectos', ok ? (n('respondio') ? n('respondio') + ' respondieron' : n('porenviar') + ' por enviar') : 'Cargando…')}${chip('proyectos', 'folder', 'indigo', 'Proyectos', act.length ? pl(act.length, 'activo', 'activos') : 'Ninguno aún')}${chip('tareas', 'check', hoyT.length ? 'red' : 'green', 'Tareas', hoyT.length ? hoyT.length + ' para hoy' : abiertas.length ? abiertas.length + ' pendientes' : 'Al día')}${chip('finanzas', 'dollar', 'green', 'Neto', f.money(vend - gas))}</div>
-      ${sec('Ahora toca')}
-      ${toca.length ? `<div class="hm-grid">${toca.join('')}</div>` : `<div class="hm-empty">${A.icon('check')}<b>Todo al día</b><span>No hay nada urgente. Buen momento para mandar mensajes a prospectos nuevos.</span></div>`}
-      ${sec('Prospectos', 'prospectos')}
-      <div class="hm-grid">${tile('prospectos', 'send', 'blue', 'Por enviar', ok ? String(n('porenviar')) : '…', n('porenviar') > 0)}${tile('prospectos', 'clock', 'orange', 'Esperando', ok ? String(n('esperando')) : '…', false)}${tile('prospectos', 'tick', 'green', 'Respondieron', ok ? String(n('respondio')) : '…', n('respondio') > 0)}${tile('prospectos', 'doc', 'purple', 'Con propuesta', ok ? String(n('propuesta')) : '…', n('propuesta') > 0)}</div>
-      ${sec('Proyectos', 'proyectos')}
-      ${act.length ? `<div class="hm-grid">${act.map((p) => tile('proyectos-' + p.id, 'folder', 'indigo', p.nombre, A.name.cliente(p.clienteId) + ' · neto ' + f.money(c.proyUtilidad(p)), true, `<span class="pc">${pct(p.avance)}</span>`)).join('')}</div>` : `<div class="hm-empty">${A.icon('folder')}<b>Aún no tienes proyectos</b><span>Cuando un prospecto acepte, márcalo como Ganado y aquí aparece su proyecto con sus pasos.</span></div>`}
-      ${sec('Dinero', 'finanzas')}
-      <div class="hm-grid">${tile('finanzas', 'doc', 'blue', 'Vendido', f.money(vend), vend > 0)}${tile('finanzas', 'card', 'pink', 'Gastos', f.money(gas), false)}${tile('finanzas', 'chart', 'green', 'Neto para ti', f.money(vend - gas), vend - gas > 0)}${tile('clientes', 'people', 'teal', 'Clientes', String(d.clientes.length), false)}</div>
-      <p class="foot-note">Mantén presionado cualquier mosaico de proyecto para ver acciones rápidas.</p></div>`;
+    const lista = pasos.concat(avisos);
+    const proy = act.map((p) => { const u = c.proyUtilidad(p), late = c.proyAtrasado(p);
+      return `<a class="hc" data-go="proyectos-${p.id}" href="#proyectos-${p.id}"><span class="k">${A.icon('folder')}${e(A.name.cliente(p.clienteId))}<i>${e(late ? 'Atrasado' : 'Entrega ' + f.rel(p.entrega))}</i>${A.icon('chev', 'chev')}</span><span class="n">${e(p.nombre)}</span><span class="b"><span class="num big">${pct(p.avance)}</span><span class="muted">de avance · neto ${e(f.money(u))}</span></span><span class="bar"><i style="width:${Math.round(p.avance * 100)}%"></i></span></a>`; }).join('');
+    root.innerHTML = `<div class="v-inicio rsm">
+      <p class="rs-date">${e(f.date(hoy, true))}</p><h1 class="lt">Resumen</h1>
+      <a class="wc" data-go="finanzas" href="#finanzas"><span class="wk">Neto para ti<i>${act.length ? pl(act.length, 'proyecto activo', 'proyectos activos') : 'sin proyectos activos'}</i></span><span class="wv hero-v num">${e(f.money(neto))}</span>
+        <span class="wr"><span><i>Vendido</i><b class="num">${e(f.money(vend))}</b></span><span><i>Gastos</i><b class="num">${e(f.money(gas))}</b></span><span><i>Clientes</i><b class="num">${d.clientes.length}</b></span></span></a>
+      <div class="rm-grid">${mos('prospectos', 'send', 'blue', 'Por enviar', ok ? n('porenviar') : '·')}${mos('prospectos', 'tick', 'green', 'Respondieron', ok ? n('respondio') : '·')}${mos('proyectos', 'folder', 'indigo', 'Proyectos', act.length)}${mos('tareas', 'check', hoyT.length ? 'red' : 'orange', hoyT.length ? 'Tareas para hoy' : 'Tareas pendientes', hoyT.length || abiertas.length)}</div>
+      <div class="cap">Ahora toca</div>
+      ${lista.length ? `<div class="group">${lista.join('')}</div>` : `<div class="group"><div class="row rr"><span class="lead" style="--lc:var(--f-green)"></span><span class="grow"><span class="t">Todo al día</span><span class="s">No hay nada urgente. Buen momento para escribirle a prospectos nuevos.</span></span></div></div>`}
+      <div class="cap">Tus proyectos</div>
+      ${proy || `<div class="group"><div class="row rr"><span class="grow"><span class="t">Aún no tienes proyectos</span><span class="s">Cuando un prospecto acepte, márcalo como Ganado y aquí aparece con sus pasos.</span></span></div></div>`}</div>`;
+    root.firstElementChild.addEventListener('click', (ev) => { const b = ev.target.closest('[data-paso]'); if (!b) return; ev.preventDefault(); ev.stopPropagation();
+      const t = d.tareas.find((x) => x.id === b.dataset.paso); if (!t) return; b.querySelector('.check').classList.add('on'); t.estado = 'Hecha';
+      const p = A.get.proyecto(t.proyectoId); if (p) { const ts = d.tareas.filter((x) => x.proyectoId === p.id); p.avance = ts.filter((x) => x.estado === 'Hecha').length / ts.length; if (p.estado === 'Planeación') p.estado = 'En desarrollo'; }
+      setTimeout(() => { A.commit(`Paso hecho: ${t.nombre}`, { tipo: 'tarea', proyectoId: t.proyectoId }); A.toast('Hecho. Sigue el siguiente paso.'); }, 420); });
   }
 
-  A.view('inicio', { title: 'Inicio', icon: 'home', render: (root, param) => (solo() ? renderCasa(root) : render(root, param)), add });
+  A.view('inicio', { title: 'Inicio', icon: 'home', render: (root, param) => (solo() ? renderResumen(root) : render(root, param)), add });
 })();
