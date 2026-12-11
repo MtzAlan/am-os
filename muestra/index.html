@@ -194,6 +194,15 @@ const T={
   why:[['Citas','sin esperas'],['Expertas','en color y uñas'],['Higiene','material esterilizado'],['Recordatorio','por WhatsApp']],
   rev:[['Me encantó mi balayage, justo lo que quería.','Valeria H.'],['Las uñas me duran perfecto, súper detallistas.','Mariana C.'],['Agendé por WhatsApp y me atendieron puntual.','Daniela R.']],
   hours:[['Mar a Sáb','10:00 – 20:00'],['Domingo','10:00 – 15:00'],['Lunes','Cerrado']],extra:'cita'},
+ lineablanca:{c:'#0369a1',c2:'#075985',soft:'#f0f9ff',ico:'🧺',eyebrow:'Reparación de línea blanca',ph:'Ej. Lavadora LG 18 kg',
+  h1:n=>`Tu lavadora o refri funcionando otra vez.`,lead:'Reparación y mantenimiento de lavadoras, refrigeradores, secadoras y estufas. Servicio a domicilio en Guadalajara y zona metropolitana.',
+  waTxt:'Cotizar por WhatsApp',facts:[['A domicilio','en toda la zona'],['Diagnóstico','al momento'],['Garantía','por escrito']],
+  card:['Servicio a domicilio','Mándanos por WhatsApp la marca y qué falla. Te damos precio y horario de visita.'],
+  svcH:'Servicios',svcSub:'Trabajamos Whirlpool, Mabe, LG, Samsung, Easy, Acros y más.',
+  svc:[['🧺','Lavadoras','No centrifuga, no desagua, tira agua o no enciende.','desde $450'],['🧊','Refrigeradores','No enfría, hace hielo de más o hace ruido.','desde $550'],['🌀','Secadoras','No calienta o no gira el tambor.','desde $450'],['🔥','Estufas y hornos','Encendido, quemadores y válvulas.','desde $400'],['❄️','Carga de gas','Recarga y detección de fugas en refrigeradores.','desde $850'],['🧰','Mantenimiento','Limpieza y revisión para alargar la vida de tus equipos.','desde $350']],
+  why:[['A domicilio','vamos a tu casa'],['Garantía','por escrito'],['Refacciones','originales y de calidad'],['WhatsApp','cotización en minutos']],
+  rev:[['Vinieron el mismo día y mi lavadora quedó perfecta.','Rosa E.'],['Me explicaron la falla y el precio fue el acordado.','Héctor B.'],['Mi refri volvió a enfriar. Muy recomendables.','Gabriela S.']],
+  hours:[['Lun a Vie','9:00 – 19:00'],['Sábado','9:00 – 15:00'],['Domingo','Cerrado']],extra:'cotiza'},
  restaurante:{c:'#ea580c',c2:'#9a3412',soft:'#fff7ed',ico:'🍽️',eyebrow:'Restaurante',
   h1:n=>`Comida casera, hecha con cariño.`,lead:'Consulta nuestro menú, haz tu pedido por WhatsApp y pasa a recogerlo o pide a domicilio.',
   waTxt:'Pedir por WhatsApp',facts:[['Menú','digital con QR'],['Pedidos','por WhatsApp'],['Para llevar','y a domicilio']],
@@ -205,7 +214,7 @@ const T={
   hours:[['Lun a Sáb','8:00 – 18:00'],['Domingo','9:00 – 16:00']],extra:'pedido'}
 };
 T.cafe=Object.assign({},T.restaurante,{c:'#92400e',c2:'#78350f',soft:'#fef3c7',ico:'☕',eyebrow:'Cafetería',h1:()=>'Tu café de todos los días.',lead:'Café de especialidad, postres y desayunos. Consulta el menú y pide por WhatsApp para llevar.',menu:[['Café',[['Americano','','$45'],['Latte','con leche de tu elección','$60'],['Capuchino','','$60'],['Frappé','moka, vainilla o caramelo','$75']]],['Postres',[['Pastel del día','','$65'],['Galletas','de la casa','$30'],['Pan dulce','','$25']]],['Desayunos',[['Chilaquiles','con huevo','$95'],['Bagel','de jamón o salmón','$90'],['Fruta con yogurt','y granola','$70']]],['Otras bebidas',[['Chai latte','','$65'],['Té','varios sabores','$40'],['Smoothie','fresa o mango','$70']]]],why:[['Especialidad','café de Jalisco y Chiapas'],['Wifi','para trabajar'],['QR','menú en cada mesa'],['WhatsApp','pedidos para llevar']]});
-const alias={celular:'celulares','reparación de celulares':'celulares',computadora:'computadoras','reparación de computadoras':'computadoras',talleres:'taller',auto:'taller',estética:'estetica',esteticas:'estetica',salon:'estetica',barberia:'estetica',restaurantes:'restaurante',comida:'restaurante','café':'cafe',cafeteria:'cafe'};
+const alias={celular:'celulares','reparación de celulares':'celulares',computadora:'computadoras','reparación de computadoras':'computadoras',talleres:'taller',auto:'taller',estética:'estetica',esteticas:'estetica',salon:'estetica',barberia:'estetica',restaurantes:'restaurante',comida:'restaurante','café':'cafe',cafeteria:'cafe',lavadoras:'lineablanca',refrigeradores:'lineablanca','línea blanca':'lineablanca','linea blanca':'lineablanca',electrodomesticos:'lineablanca'};
 let g=(q.get('g')||'celulares').toLowerCase().trim(); g=T[g]?g:(alias[g]||'celulares');
 const t=T[g];
 const n=(q.get('n')||'Tu Negocio').trim().slice(0,60);
@@ -239,7 +248,7 @@ const ex={cita:['Agenda tu cita','Elige el servicio, el día y la hora. Te confi
 $('extraBody').innerHTML=`<div class="book"><div class="reveal"><h2>${ex[0]}</h2><p class="sub" style="margin-top:10px">${ex[1]}</p><div class="why" style="grid-template-columns:1fr 1fr;margin-top:22px"><div><b>1</b><span>Llenas el formulario</span></div><div><b>2</b><span>Te confirmamos por WhatsApp</span></div></div></div>
 <form id="f" class="reveal"><div><label>Tu nombre</label><input name="nom" required placeholder="Nombre"></div>
 <div><label>${t.extra==='pedido'?'Platillo':'Servicio'}</label><select name="srv">${opts}</select></div>
-${t.extra==='cita'?`<div class="two"><div><label>Día</label><input type="date" name="dia" required></div><div><label>Hora</label><input type="time" name="hora" required></div></div>`:t.extra==='pedido'?`<div class="two"><div><label>Cantidad</label><input type="number" name="cant" min="1" value="1"></div><div><label>Entrega</label><select name="ent"><option>Paso a recoger</option><option>A domicilio</option></select></div></div>`:`<div><label>Marca y modelo</label><input name="mod" placeholder="Ej. Samsung A54"></div>`}
+${t.extra==='cita'?`<div class="two"><div><label>Día</label><input type="date" name="dia" required></div><div><label>Hora</label><input type="time" name="hora" required></div></div>`:t.extra==='pedido'?`<div class="two"><div><label>Cantidad</label><input type="number" name="cant" min="1" value="1"></div><div><label>Entrega</label><select name="ent"><option>Paso a recoger</option><option>A domicilio</option></select></div></div>`:`<div><label>Marca y modelo</label><input name="mod" placeholder="${esc(t.ph||'Ej. Samsung A54')}"></div>`}
 <div><label>Comentarios</label><textarea name="com" rows="3" placeholder="Opcional"></textarea></div>
 <button class="btn wa" type="submit">${ex[2]} por WhatsApp</button></form></div>`;
 $('f').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));let m=`Hola ${n}, soy ${d.nom}. `;
