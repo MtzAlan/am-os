@@ -48,6 +48,38 @@
     async signOut() { await sb.auth.signOut(); location.reload(); },
   };
 
+  /* ---------- avisos (notificaciones push) ---------- */
+  const FN = C.supabaseUrl + '/functions/v1/avisos';
+  const b64 = (t) => { const p = '='.repeat((4 - (t.length % 4)) % 4), r = atob((t + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...r].map((c) => c.charCodeAt(0))); };
+  const ab = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  A.cloud.avisos = {
+    soportado: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
+    // 'activo' | 'inactivo' | 'bloqueado' | 'no' (este equipo no puede recibir avisos)
+    async estado() {
+      if (!this.soportado()) return 'no'; if (Notification.permission === 'denied') return 'bloqueado';
+      try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && (await reg.pushManager.getSubscription()); return sub && Notification.permission === 'granted' ? 'activo' : 'inactivo'; } catch (e) { return 'inactivo'; }
+    },
+    async activar() {
+      if (!this.soportado()) throw new Error(/iPhone|iPad/.test(navigator.userAgent) ? 'En iPhone los avisos solo funcionan con la app instalada en la pantalla de inicio (Compartir, Agregar a inicio) y iOS 16.4 o más nuevo.' : 'Este navegador no permite avisos.');
+      const perm = await Notification.requestPermission(); // primero, mientras sigue vivo el toque del usuario
+      if (perm !== 'granted') throw new Error('No diste permiso para los avisos. Puedes cambiarlo en Ajustes del iPhone, Notificaciones, AM OS.');
+      const reg = await navigator.serviceWorker.ready;
+      const k = await (await fetch(FN + '?clave=1')).json(); if (!k || !k.clave) throw new Error('El servidor de avisos no respondió. Intenta de nuevo en un momento.');
+      let sub = await reg.pushManager.getSubscription();
+      if (sub && sub.options && sub.options.applicationServerKey && ab(sub.options.applicationServerKey) !== k.clave) { await sub.unsubscribe(); sub = null; }
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k.clave) });
+      const j = sub.toJSON();
+      must(await sb.from('am_push').upsert({ owner: uid, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, equipo: /iPhone/.test(navigator.userAgent) ? 'iPhone' : /iPad/.test(navigator.userAgent) ? 'iPad' : /Mac/.test(navigator.userAgent) ? 'Mac' : 'Otro' }, { onConflict: 'endpoint' }));
+      const ses = (await sb.auth.getSession()).data.session;
+      const r = await (await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ses.access_token }, body: JSON.stringify({ test: true }) })).json();
+      if (!r || !r.ok) throw new Error('Quedó registrado, pero el aviso de prueba no salió' + (r && (r.error || (r.errores || []).join(', ')) ? ' (' + (r.error || r.errores.join(', ')) + ')' : '') + '.');
+      return r;
+    },
+    async desactivar() { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && (await reg.pushManager.getSubscription()); if (sub) { try { await sb.from('am_push').delete().eq('endpoint', sub.endpoint); } catch (e) {} await sub.unsubscribe(); } },
+  };
+  const sinGlobo = () => { if (!document.hidden && navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); };
+  document.addEventListener('visibilitychange', sinGlobo); sinGlobo();
+
   /* ---------- pantalla de acceso ---------- */
   function gate(msg, alta) {
     document.getElementById('app').style.display = 'none'; const tabs = document.getElementById('tabs'); if (tabs) tabs.style.display = 'none';
