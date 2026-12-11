@@ -70,7 +70,7 @@
       <div class="tb"><div class="tn">${prio(t)}<span>${A.esc(t.nombre)}</span></div>
         <div class="tm">${fecha ? `<span class="only-m ${late ? 'down' : ''}">${A.esc(fecha)}</span>` : ''}${ctx ? `<span class="clip">${grupo !== 'proyecto' ? '<i class="dot" style="--lc:var(--gc)"></i>' : ''}${A.esc(ctx)}</span>` : ''}${m}</div></div>
       <span class="td num only-d ${late ? 'down' : ''}">${A.esc(fecha)}</span>
-      ${grupo === 'responsable' ? '' : A.avatar(per, 'sm')}
+      ${grupo === 'responsable' || A.esencial() ? '' : A.avatar(per, 'sm')}
     </div>`;
   }
   function card(t) {
@@ -94,7 +94,8 @@
 
   /* ---------- índice ---------- */
   function index(root) {
-    const u = A.ui.tareas, h = A.today(), ab = abiertas();
+    const u = A.ui.tareas, h = A.today(), ab = abiertas(), S = A.esencial(), SM = S ? SMART.filter((x) => !['mias', 'bloqueadas'].includes(x[0])) : SMART;
+    if (S) { u.vista = 'lista'; u.grupo = 'proyecto'; u.q = ''; if (!SM.some((x) => x[0] === u.filtro)) u.filtro = 'todas'; }
     const cnt = Object.fromEntries(SMART.map(([k, , f]) => [k, ab.filter((t) => f(t, h)).length]));
     const av = avisos(), nRec = av.filter((a) => a.k === 'rec').length;
     const frase = [cnt.atrasadas ? pl(cnt.atrasadas, 'tarea atrasada', 'tareas atrasadas') : '', cnt.hoy ? pl(cnt.hoy, 'vence hoy', 'vencen hoy') : '', nRec ? pl(nRec, 'recordatorio', 'recordatorios') + ' esta semana' : ''].filter(Boolean).join(' · ') || 'Todo al corriente. Nada vence hoy.';
@@ -109,18 +110,18 @@
       const list = u.hechas ? base : base.filter((t) => t.estado !== 'Hecha');
       const gs = grupos(list, u.grupo);
       body = gs.length ? gs.map((g) => `<section class="tg" style="--gc:${g.col}"><h3 class="gh">${g.go ? `<a data-go="${g.go}">${A.esc(g.titulo)}</a>` : `<span>${A.esc(g.titulo)}</span>`}<span class="c num">${g.items.length}</span>${g.nota ? `<span class="n clip">${A.esc(g.nota)}</span>` : ''}</h3><div class="group">${g.items.map((t) => row(t, u.grupo)).join('')}</div></section>`).join('')
-        : `<div class="group">${q ? A.empty('search', 'Sin resultados', 'Ninguna tarea coincide con “' + u.q.trim() + '”.') : nHechas ? A.empty('check', 'Todo hecho', pl(nHechas, 'tarea hecha', 'tareas hechas') + ' en esta lista. Activa “Mostrar hechas” para verlas.') : A.empty('check', 'Nada por aquí', 'No hay tareas en ' + f[1].toLowerCase() + '.')}</div>`;
+        : `<div class="group">${q ? A.empty('search', 'Sin resultados', 'Ninguna tarea coincide con “' + u.q.trim() + '”.') : nHechas ? A.empty('check', 'Todo hecho', pl(nHechas, 'tarea hecha', 'tareas hechas') + ' en esta lista. Activa “Mostrar hechas” para verlas.') : A.empty('check', 'Nada por aquí', S && !A.data.tareas.length ? 'Las tareas salen solas de los pasos de cada proyecto. También puedes agregar una con el botón +.' : 'No hay tareas en ' + f[1].toLowerCase() + '.')}</div>`;
     }
     const aside = `<aside class="av"><div class="cap">Avisos</div>${av.length ? `<div class="group">${av.map((a) => `<div class="row has-lead" data-go="tareas-${a.t.id}"><span class="lead ${a.k === 'rec' ? (a.f < h ? 'red' : 'orange') : ''}">${A.icon(a.icon)}</span><div class="grow"><div class="t clip">${A.esc(a.t.nombre)}</div><div class="s">${A.esc(a.s)} · ${A.esc(A.name.persona(a.t.responsableId).split(' ')[0])}</div></div></div>`).join('')}</div>` : `<div class="group">${A.empty('bell', 'Sin avisos', 'Nada vence hoy ni hay recordatorios esta semana.')}</div>`}<p class="foot-note">Se calculan con las fechas de tus tareas. Este prototipo no envía notificaciones.</p></aside>`;
     root.innerHTML = `<div class="v-tareas"><h1 class="lt">Tareas</h1><p class="lt-sub">${A.esc(frase)}</p>
-      <div class="smart">${SMART.map(([k, l, , i, c]) => `<button class="smc ${u.filtro === k ? 'on' : ''}" style="--lc:var(--f-${c})" data-filtro="${k}" aria-pressed="${u.filtro === k}"><span class="ic">${A.icon(i)}</span><span class="v num">${cnt[k]}</span><span class="l">${l}</span></button>`).join('')}</div>
-      <div class="tools">${A.seg('vista', [['lista', 'Lista'], ['tablero', 'Tablero']], u.vista)}
+      <div class="smart ${S ? 's4' : ''}">${SM.map(([k, l, , i, c]) => `<button class="smc ${u.filtro === k ? 'on' : ''}" style="--lc:var(--f-${c})" data-filtro="${k}" aria-pressed="${u.filtro === k}"><span class="ic">${A.icon(i)}</span><span class="v num">${cnt[k]}</span><span class="l">${l}</span></button>`).join('')}</div>
+      ${S ? `<div class="tools"><button class="chip ${u.hechas ? 'on' : ''}" data-hechas aria-pressed="${u.hechas}">Mostrar hechas</button><span class="grow"></span>${ab.some((t) => t.limite) ? `<button class="btn more" data-cal>${A.icon('bell')}Recordármelo</button>` : ''}</div>` : `<div class="tools">${A.seg('vista', [['lista', 'Lista'], ['tablero', 'Tablero']], u.vista)}
         ${u.vista === 'lista' ? `<label class="gsel"><span class="only-d muted small">Agrupar por</span><select class="field" data-grupo aria-label="Agrupar por">${opts([['proyecto', 'Proyecto'], ['responsable', 'Responsable'], ['fecha', 'Fecha'], ['prioridad', 'Prioridad']], u.grupo)}</select></label>` : ''}
         <span class="grow only-d"></span><button class="chip ${u.hechas ? 'on' : ''}" data-hechas aria-pressed="${u.hechas}">Mostrar hechas</button>
-        <input class="field q" type="search" placeholder="Buscar tarea, proyecto o persona" value="${A.esc(u.q)}" aria-label="Buscar tareas"></div>
-      ${u.vista === 'tablero' ? body : `<div class="lay"><div class="main">${body}</div>${aside}</div>`}</div>`;
+        <input class="field q" type="search" placeholder="Buscar tarea, proyecto o persona" value="${A.esc(u.q)}" aria-label="Buscar tareas"></div>`}
+      ${u.vista === 'tablero' || S ? body : `<div class="lay"><div class="main">${body}</div>${aside}</div>`}</div>`;
     const el = root.firstElementChild;
-    if (u._focus) { const i = el.querySelector('.q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); u._focus = 0; }
+    if (u._focus && el.querySelector('.q')) { const i = el.querySelector('.q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); u._focus = 0; }
     el.addEventListener('input', (e) => { if (e.target.matches('.q')) { u.q = e.target.value; u._focus = 1; A.render(); } });
     el.addEventListener('change', (e) => { if (e.target.matches('[data-grupo]')) { u.grupo = e.target.value; A.render(); } });
     el.addEventListener('click', (e) => {
@@ -129,6 +130,7 @@
       else if (s) { u.vista = s.dataset.v; A.render(); }
       else if (k) { u.filtro = k.dataset.filtro; A.render(); }
       else if (e.target.closest('[data-hechas]')) { u.hechas = !u.hechas; A.render(); }
+      else if (e.target.closest('[data-cal]')) A.calendario(A.pendientes().filter((x) => A.data.tareas.some((t) => t.id === x.id)), 'am-os-tareas');
     });
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.card')) A.go('tareas', e.target.dataset.id); });
     // arrastrar y soltar (Mac)
@@ -161,30 +163,30 @@
         ${fr('Fecha de inicio', `<input type="date" data-f="inicio" value="${A.esc(t.inicio)}">`, 'calendar', 'var(--f-green)')}
         ${fr('Fecha límite', `<input type="date" data-f="limite" value="${A.esc(t.limite)}" class="${late ? 'down' : ''}">`, 'calendar', 'var(--f-red)')}
       </div>
-      <div class="cap">Tiempo</div>
-      <div class="group">
+      <div class="cap pro">Tiempo</div>
+      <div class="group pro">
         ${fr('Tiempo estimado', `<input type="number" min="0" step="any" inputmode="decimal" data-f="est" value="${t.est || 0}" aria-label="Horas estimadas"><span class="unit">h</span>`, 'gauge', 'var(--f-purple)')}
         <div class="frow"><span class="lead" style="--lc:var(--f-teal)">${A.icon('clock')}</span><label>Tiempo real</label><span class="grow right num ${over ? 'warn' : ''}">${A.fmt.hours(t.real)}</span>${u.log ? '' : '<button class="btn" data-log>+ Registrar tiempo</button>'}</div>
         ${u.log ? `<div class="frow log"><label>Horas trabajadas</label><input type="number" min="0" step="any" inputmode="decimal" data-loginput placeholder="0" aria-label="Horas a registrar"><span class="unit">h</span><button class="btn plain" data-logx>Cancelar</button><button class="btn pri" data-logok>Registrar</button></div>` : ''}
         ${t.est > 0 ? `<div class="frow bar">${A.progress(t.real / t.est, over ? 'orange' : '')}<span class="small ${over ? 'warn' : 'muted'} num">${over ? A.fmt.hours(t.real - t.est) + ' sobre lo estimado' : A.fmt.pct(t.real / t.est) + ' del estimado'}</span></div>` : ''}
       </div>
-      ${p ? `<p class="foot-note">Las horas registradas se suman al costo de ${A.esc(p.nombre)}: ${A.fmt.money(A.calc.proyCostoPersonal(p))} de personal hasta hoy.</p>` : ''}
+      ${p ? `<p class="foot-note pro">Las horas registradas se suman al costo de ${A.esc(p.nombre)}: ${A.fmt.money(A.calc.proyCostoPersonal(p))} de personal hasta hoy.</p>` : ''}
       <div class="cap">Subtareas${t.subtareas.length ? ` · ${sd} de ${t.subtareas.length}` : ''}</div>
       <div class="group">${t.subtareas.length ? `<div class="frow bar solo">${A.progress(sd / t.subtareas.length, sd === t.subtareas.length ? 'green' : '')}</div>` : ''}
         ${t.subtareas.map((s, i) => `<div class="frow sub ${s.hecha ? 'done' : ''}"><button class="tk" data-sub="${i}" aria-label="${s.hecha ? 'Desmarcar' : 'Marcar'}: ${A.esc(s.t)}"><span class="check ${s.hecha ? 'on' : ''}"></span></button><span class="grow">${A.esc(s.t)}</span><button class="xb" data-subx="${i}" aria-label="Quitar subtarea">${A.icon('x')}</button></div>`).join('')}
         <div class="frow add"><span class="plus">${A.icon('plus')}</span><input data-addsub placeholder="Agregar subtarea" aria-label="Agregar subtarea" enterkeyhint="done"></div></div>
-      <div class="cap">Depende de</div>
-      <div class="group">${deps.map((d) => `<div class="frow dep"><a class="grow clip" data-go="tareas-${d.id}">${A.esc(d.nombre)}</a>${A.pill(d.estado)}<button class="xb" data-depx="${d.id}" aria-label="Quitar dependencia">${A.icon('x')}</button></div>`).join('')}
+      <div class="cap pro">Depende de</div>
+      <div class="group pro">${deps.map((d) => `<div class="frow dep"><a class="grow clip" data-go="tareas-${d.id}">${A.esc(d.nombre)}</a>${A.pill(d.estado)}<button class="xb" data-depx="${d.id}" aria-label="Quitar dependencia">${A.icon('x')}</button></div>`).join('')}
         ${cand.length ? `<div class="frow add"><span class="plus">${A.icon('plus')}</span><select data-adddep aria-label="Agregar dependencia"><option value="">Agregar una tarea de la que depende</option>${cand.map((x) => `<option value="${x.id}">${A.esc(x.nombre)}${x.proyectoId && x.proyectoId !== t.proyectoId ? ' — ' + A.esc(A.name.proyecto(x.proyectoId)) : ''}</option>`).join('')}</select></div>` : ''}</div>
       <div class="cap">Recordatorio y repetición</div>
       <div class="group">
         ${fr('Recordatorio', `<input type="date" data-f="recordatorio" value="${A.esc(t.recordatorio)}">`, 'bell', 'var(--f-orange)')}
         ${fr('Repetir', `<select data-f="recurrente">${opts([['', 'No'], 'Semanal', 'Mensual'], t.recurrente)}</select>`, 'repeat', 'var(--f-indigo)')}
       </div>
-      <p class="foot-note">El recordatorio aparece en Avisos ese día; no se envían notificaciones. ${t.recurrente ? 'Al marcarla como hecha se crea la siguiente ocurrencia ' + (t.recurrente === 'Semanal' ? '7' : '30') + ' días después.' : ''}</p>
+      <p class="foot-note pro">El recordatorio aparece en Avisos ese día; no se envían notificaciones. ${t.recurrente ? 'Al marcarla como hecha se crea la siguiente ocurrencia ' + (t.recurrente === 'Semanal' ? '7' : '30') + ' días después.' : ''}</p>
       ${t.archivos && t.archivos.length ? `<div class="cap">Archivos</div><div class="group">${t.archivos.map((a) => `<div class="row has-lead"><span class="lead" style="--lc:var(--f-brown)">${A.icon('paperclip')}</span><span class="t">${A.esc(typeof a === 'string' ? a : a.nombre || a.t)}</span></div>`).join('')}</div>` : ''}
-      <div class="cap">Comentarios</div>
-      <div class="group cm">${t.comentarios.map((c) => `<div class="c">${A.avatar(A.name.persona(c.autorId), 'sm')}<div class="grow"><div class="small"><b>${A.esc(A.name.persona(c.autorId))}</b> <span class="faint">${A.esc(A.fmt.rel(c.fecha))}</span></div><div>${A.esc(c.texto)}</div></div></div>`).join('')}
+      <div class="cap pro">Comentarios</div>
+      <div class="group cm pro">${t.comentarios.map((c) => `<div class="c">${A.avatar(A.name.persona(c.autorId), 'sm')}<div class="grow"><div class="small"><b>${A.esc(A.name.persona(c.autorId))}</b> <span class="faint">${A.esc(A.fmt.rel(c.fecha))}</span></div><div>${A.esc(c.texto)}</div></div></div>`).join('')}
         <div class="frow add">${A.avatar(A.name.persona(ME), 'sm')}<input data-addcom placeholder="Escribe un comentario" aria-label="Escribe un comentario" enterkeyhint="send"><button class="send" data-sendcom aria-label="Agregar comentario">${A.icon('send')}</button></div></div>
       <div class="group del">${u.del ? `<div class="frow"><span class="grow">¿Eliminar esta tarea?</span><button class="btn plain" data-delx>Cancelar</button><button class="btn danger" data-delok>Eliminar</button></div>` : '<button class="row" data-del><span class="t down">Eliminar tarea</span></button>'}</div>
     </div>${page ? '</div>' : ''}`;
@@ -258,18 +260,18 @@
       if (t) showSheet(param); else closeSheet();
     },
     add() {
-      const h = A.today();
-      A.sheet({ title: 'Nueva tarea', ok: 'Agregar', html: A.form([
+      const h = A.today(), S = A.esencial();
+      A.sheet({ title: 'Nueva tarea', ok: 'Agregar', html: A.form(S ? [{ name: 'nombre', label: 'Qué hay que hacer', placeholder: 'Mandar fotos al cliente' }, { name: 'proyectoId', label: 'Proyecto', type: 'select', options: [['', 'Sin proyecto']].concat(A.data.proyectos.filter(A.calc.proyActivo).map((p) => [p.id, p.nombre])) }, { name: 'limite', label: 'Para cuándo', type: 'date' }, { name: 'descripcion', label: 'Nota', type: 'textarea', placeholder: 'Opcional' }] : [
         { name: 'nombre', label: 'Nombre', placeholder: 'Qué hay que hacer' }, { name: 'proyectoId', label: 'Proyecto', type: 'select', options: [['', 'Sin proyecto']].concat(A.data.proyectos.filter(A.calc.proyActivo).map((p) => [p.id, p.nombre])) },
         { name: 'responsableId', label: 'Responsable', type: 'select', options: A.data.equipo.map((e) => [e.id, e.nombre]) }, { name: 'prioridad', label: 'Prioridad', type: 'select', options: ['Alta', 'Media', 'Baja'] }, '—',
         { name: 'inicio', label: 'Fecha de inicio', type: 'date' }, { name: 'limite', label: 'Fecha límite', type: 'date' }, { name: 'est', label: 'Tiempo estimado (h)', type: 'number', placeholder: '0' }, '—',
         { name: 'recurrente', label: 'Repetir', type: 'select', options: [['', 'No'], 'Semanal', 'Mensual'] }, { name: 'recordatorio', label: 'Recordatorio', type: 'date' }, '—',
         { name: 'descripcion', label: 'Descripción', type: 'textarea', placeholder: 'Contexto o criterios de aceptación' },
-      ], { responsableId: ME, prioridad: 'Media', inicio: h }),
+      ], { responsableId: ME, prioridad: 'Media', inicio: h, limite: S ? h : '' }),
         onOk(el) {
           const v = A.readForm(el); if (!v.nombre) { A.toast('Escribe el nombre de la tarea'); el.querySelector('[name=nombre]').focus(); return false; }
           if (v.limite && v.inicio && v.limite < v.inicio) { A.toast('La fecha límite es anterior al inicio'); return false; }
-          const t = Object.assign({ id: A.id('t'), estado: 'Pendiente', real: 0, dependeDe: [], subtareas: [], comentarios: [], archivos: [] }, v, { est: Math.max(0, v.est || 0) });
+          const t = Object.assign({ id: A.id('t'), estado: 'Pendiente', real: 0, dependeDe: [], subtareas: [], comentarios: [], archivos: [], responsableId: ME, prioridad: 'Media', inicio: h, recurrente: '', recordatorio: '' }, v, { est: Math.max(0, v.est || 0) });
           A.data.tareas.push(t); A.commit('Nueva tarea: ' + t.nombre, meta(t)); A.toast('Tarea agregada');
         } });
     },

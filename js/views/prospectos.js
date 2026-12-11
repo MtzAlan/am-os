@@ -37,7 +37,7 @@
   const LS = 'am-os-prospectos';
   const repaint = () => { if (['prospectos', 'inicio'].includes(A.route().name) && !document.querySelector('.scrim')) A.render(); };
   // Resumen para la pantalla de Inicio.
-  A.prosp = { ready: () => S.ready, start: () => init(), cnt: (k) => (k === 'seguir' ? S.items.filter(toca).length : S.items.filter((p) => estado(p) === k).length), lista: (k) => S.items.filter((p) => (k === 'seguir' ? toca(p) : estado(p) === k)) };
+  A.prosp = { ready: () => S.ready, start: () => init(), cnt: (k) => (k === 'seguir' ? S.items.filter(toca).length : S.items.filter((p) => estado(p) === k).length), lista: (k) => S.items.filter((p) => (k === 'todos' ? true : k === 'seguir' ? toca(p) : estado(p) === k)) };
   async function init() {
     if (S.started) return; S.started = true;
     if (A.cloud) { // versión instalable: datos en la nube propia
@@ -162,12 +162,13 @@
     if (!c) { c = { id: A.id('c'), nombre: p.negocio || 'Cliente', razon: '', contacto: '', correo: '', telefono: tel(p.telefono), industria: p.giro || '', direccion: p.direccion || '', web: '', registro: t, ejecutivoId: e, estado: 'Cliente activo', notas: p.notas || '' }; D.clientes.push(c); }
     else c.estado = 'Cliente activo';
     const n = Math.max(2600, ...D.proyectos.map((x) => +(/^AM-(\d+)$/.exec(x.codigo) || [])[1] || 0)) + 1;
-    const nom = (paqOf(p.paquete)[1] || '').replace(/\s*\$.*$/, ''), m = monto(p);
-    const pr = { id: A.id('p'), codigo: 'AM-' + n, nombre: (p.paquete ? nom : 'Página web') + ' · ' + c.nombre, clienteId: c.id, servicio: (A.SERVICIOS || []).includes('Página web') ? 'Página web' : (A.SERVICIOS || [''])[0], responsableId: e, equipo: e ? [e] : [], inicio: t, entrega: A.addDays(t, 14), presupuesto: m, presupuestoCosto: 0, avance: 0, prioridad: 'Media', estado: 'Planeación',
-      alcance: { vendido: p.paquete ? nom : '', incluye: [], noIncluye: [], modulos: 0, unidad: 'módulos', funcionalidades: [], revisiones: { incluidas: 2, usadas: 0 }, hitos: [] },
-      entregables: [], riesgos: [], dependencias: [], historial: [{ fecha: t, t: 'Proyecto creado desde el prospecto ganado' }] };
+    const nom = (paqOf(p.paquete)[1] || '').replace(/\s*\$.*$/, ''), q = p.cot && p.cot.it && p.cot.it.length ? p.cot : null;
+    const m = q ? q.it.reduce((s, r) => s + (+r[2] || 0) * (+r[3] || 0), 0) : monto(p), dias = q && q.ent > 0 ? +q.ent : 14;
+    const pr = { id: A.id('p'), codigo: 'AM-' + n, nombre: (p.paquete ? nom : 'Página web') + ' · ' + c.nombre, clienteId: c.id, servicio: (A.SERVICIOS || []).includes('Página web') ? 'Página web' : (A.SERVICIOS || [''])[0], responsableId: e, equipo: e ? [e] : [], inicio: t, entrega: A.addDays(t, dias), iva: q && q.iva ? '16' : '', anticipoPct: q && q.ant ? +q.ant : 50, cotFolio: q ? q.f : '', presupuesto: m, presupuestoCosto: 0, avance: 0, prioridad: 'Media', estado: 'Planeación',
+      alcance: { vendido: q ? (q.s || nom) : p.paquete ? nom : '', incluye: q ? q.it.map((r) => r[0] + (r[1] ? ': ' + r[1] : '')) : [], noIncluye: [], modulos: 0, unidad: 'módulos', funcionalidades: [], revisiones: { incluidas: 2, usadas: 0 }, hitos: [] },
+      entregables: [], riesgos: [], dependencias: [], historial: [{ fecha: t, t: q ? 'Proyecto creado desde la cotización ' + q.f + ' aceptada' : 'Proyecto creado desde el prospecto ganado' }] };
     D.proyectos.push(pr);
-    A.crearPasos(pr);
+    A.crearPasos(pr, dias);
     A.commit('Prospecto ganado: ' + c.nombre + ' pasó a clientes y proyectos', { tipo: 'proyecto', proyectoId: pr.id, clienteId: c.id });
     save(p.id, { proyectoId: pr.id, clienteId: c.id }, 'Se creó el proyecto ' + pr.codigo);
     A.toast(pr.codigo + ' creado con su cliente y 5 tareas');

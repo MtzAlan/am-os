@@ -20,7 +20,8 @@
   const FACT_COLOR = { Pagada: 'green', Vencida: 'red', Enviada: '', Parcial: 'orange', Borrador: 'gray' };
   const dotPill = (text, color) => `<span class="pill dotc" style="--pd:${color}">${E(text)}</span>`;
   const wg = (cls, icon, l, v, d) => `<div class="widget ${cls}"><div class="l">${A.icon(icon)}${E(l)}</div><div class="v">${v}</div><div class="d">${d || '&nbsp;'}</div></div>`;
-  const FIELDS = () => [
+  const debeC = (c) => A.sum(A.data.proyectos.filter((p) => p.clienteId === c.id), A.calc.proyDebe);
+  const FIELDS = () => A.esencial() ? [{ name: 'nombre', label: 'Negocio', placeholder: 'Obligatorio' }, { name: 'contacto', label: 'Con quién tratas' }, { name: 'telefono', label: 'WhatsApp', type: 'tel', placeholder: '10 dígitos' }, { name: 'correo', label: 'Correo', type: 'email' }, '—', { name: 'industria', label: 'Giro' }, { name: 'direccion', label: 'Dirección' }, { name: 'web', label: 'Su página', type: 'url', placeholder: 'https://' }] : [
     { name: 'nombre', label: 'Nombre comercial', placeholder: 'Obligatorio' }, { name: 'razon', label: 'Razón social' }, '—',
     { name: 'contacto', label: 'Contacto principal' }, { name: 'correo', label: 'Correo', type: 'email', placeholder: 'nombre@empresa.com' }, { name: 'telefono', label: 'Teléfono', type: 'tel', placeholder: '10 dígitos' }, '—',
     { name: 'industria', label: 'Industria' }, { name: 'direccion', label: 'Dirección' }, { name: 'web', label: 'Sitio web', type: 'url', placeholder: 'https://' }, '—',
@@ -34,7 +35,7 @@
     const r = (renta || A.calc.rentaPorCliente()).find((x) => x.cliente.id === c.id);
     const contratado = A.sum(ps, A.calc.proyContratado);
     return {
-      ps, fs, contratado, cobrado: A.sum(ps, A.calc.proyCobrado), saldo: A.sum(fs, A.calc.factSaldo),
+      ps, fs, contratado, cobrado: A.sum(ps, A.calc.proyCobrado), saldo: A.esencial() ? A.sum(ps, A.calc.proyDebe) : A.sum(fs, A.calc.factSaldo),
       vencido: A.sum(fs.filter((f) => A.calc.factEstado(f) === 'Vencida'), A.calc.factSaldo),
       margen: r ? r.margen : null, utilidad: r ? r.utilidad : 0, activos: ps.filter(A.calc.proyActivo).length,
       mrr: A.sum(D.recurrentes.filter((x) => x.clienteId === c.id && x.activo), (x) => x.monto),
@@ -66,14 +67,18 @@
       <td class="n">${s.activos || dash}</td><td class="n">${s.contratado ? $(s.contratado) : dash}</td>
       <td class="n">${s.saldo ? `<span class="${s.vencido ? 'down' : ''}">${$(s.saldo)}</span>` : dash}</td>
       <td class="n muted">${s.ult ? A.fmt.rel(s.ult) : dash}</td></tr>`).join('')}</tbody></table></div>`;
-    const ios = `<div class="group only-m">${list.map(({ c, s }) => `<a class="row has-lead" href="#clientes-${c.id}" data-go="clientes-${c.id}">${A.avatar(c.nombre)}<div class="grow"><div class="t clip">${E(c.nombre)}</div><div class="s clip">${E([c.contacto, c.industria].filter(Boolean).join(' · '))}</div></div>${pill(c.estado, CORTO[c.estado])}${A.icon('chev', 'chev')}</a>`).join('')}</div>`;
-    return mac + ios + `<p class="foot-note">${list.length} de ${A.data.clientes.length} clientes${u.estado || u.q ? ' · <button class="link" data-clear>Quitar filtros</button>' : ''}</p>`;
+    const ios = `<div class="group only-m">${list.map(({ c, s }) => `<a class="row has-lead" href="#clientes-${c.id}" data-go="clientes-${c.id}">${A.avatar(c.nombre)}<div class="grow"><div class="t clip">${E(c.nombre)}</div><div class="s clip">${E([c.contacto, c.industria].filter(Boolean).join(' · '))}</div></div>${A.esencial() ? (s.saldo ? `<span class="v num down">${$(s.saldo)}</span>` : '') : pill(c.estado, CORTO[c.estado])}${A.icon('chev', 'chev')}</a>`).join('')}</div>`;
+    return (A.esencial() ? ios.replace('group only-m', 'group') : mac + ios) + `<p class="foot-note">${list.length} de ${A.data.clientes.length} clientes${u.estado || u.q ? ' · <button class="link" data-clear>Quitar filtros</button>' : ''}</p>`;
   }
   function index(root) {
     const u = A.ui.clientes, cs = A.data.clientes, n = (f) => cs.filter(f).length;
     const act = n((c) => ACTIVOS.includes(c.estado)), com = n((c) => COMERCIAL.includes(c.estado));
     const contratado = A.sum(A.data.proyectos, A.calc.proyContratado), venc = A.calc.vencido();
-    root.innerHTML = `<div class="v-clientes"><h1 class="lt">Clientes</h1>
+    const S = A.esencial(), deben = A.calc.teDeben(); if (S) u.estado = '';
+    if (S) root.innerHTML = `<div class="v-clientes simple"><h1 class="lt">Clientes</h1><p class="lt-sub">${cs.length ? cs.length + (cs.length === 1 ? ' cliente' : ' clientes') + (deben ? ' · te deben ' + $(deben) : ' · nadie te debe') : 'Cuando un prospecto acepte, aquí queda como cliente.'}</p>
+      ${cs.length > 5 ? `<div class="tools"><label class="search">${A.icon('search')}<input class="field" type="search" placeholder="Buscar cliente" aria-label="Buscar clientes" value="${E(u.q || '')}"></label></div>` : ''}
+      <div data-list>${cs.length ? listHTML() : `<div class="group">${A.empty('people', 'Aún no tienes clientes', 'Se crean solos al marcar un prospecto como Ganado, o con el botón +.')}</div>`}</div></div>`;
+    else root.innerHTML = `<div class="v-clientes"><h1 class="lt">Clientes</h1>
       <p class="lt-sub">${act} ${act === 1 ? 'cliente activo' : 'clientes activos'} · ${com} en proceso comercial</p>
       <div class="wgs">
         ${wg('w-teal', 'dollar', 'Ingresos contratados', $(contratado), n((c) => A.data.proyectos.some((p) => p.clienteId === c.id)) + ' clientes con proyecto')}
@@ -85,7 +90,7 @@
       <div class="chips scroll" role="tablist"><button class="chip all ${!u.estado ? 'on' : ''}" data-estado="">Todos <i>${cs.length}</i></button>${A.ESTADOS_CLIENTE.map((s) => `<button class="chip est ${u.estado === s ? 'on' : ''}" style="${estVars(s)}" data-estado="${E(s)}"><span class="dot"></span>${E(s)} <i>${n((c) => c.estado === s)}</i></button>`).join('')}</div>
       <div data-list>${listHTML()}</div></div>`;
     const list = root.querySelector('[data-list]');
-    root.querySelector('.search input').addEventListener('input', (e) => { u.q = e.target.value; list.innerHTML = listHTML(); });
+    const qi = root.querySelector('.search input'); if (qi) qi.addEventListener('input', (e) => { u.q = e.target.value; list.innerHTML = listHTML(); });
     root.firstElementChild.addEventListener('click', (e) => {
       const chip = e.target.closest('[data-estado]'), th = e.target.closest('th[data-sort]');
       if (chip) { u.estado = chip.dataset.estado; A.render(); }
@@ -186,6 +191,7 @@
     const c = A.get.cliente(id), u = A.ui.clientes;
     if (!c) { root.innerHTML = `<div class="v-clientes"><h1 class="lt">Clientes</h1>${A.empty('people', 'Cliente no encontrado', 'Puede que se haya eliminado.')}<p style="text-align:center"><button class="btn" data-go="clientes">Ver todos los clientes</button></p></div>`; return; }
     if (u.cid !== id) { u.cid = id; u.sec = 'resumen'; u.actF = ''; }
+    const S = A.esencial(), secs = S ? SECS.filter((x) => ['resumen', 'proyectos', 'actividad', 'notas'].includes(x[0])) : SECS; if (S && !secs.some((x) => x[0] === u.sec)) u.sec = 'resumen';
     const sec = SEC[u.sec] ? u.sec : 'resumen', st = stats(c), items = feed(c, st);
     const tel = String(c.telefono || '').replace(/\D/g, '').slice(-10), web = /^https:\/\//.test(c.web || '') ? c.web : '';
     const act = (href, icon, label, color, ext) => (href ? `<a class="qa" style="--lc:var(--f-${color})" href="${E(href)}" ${ext ? 'target="_blank" rel="noopener"' : ''}><i>${icon}</i><span>${label}</span></a>` : `<span class="qa off" aria-disabled="true"><i>${icon}</i><span>${label}</span></span>`);
@@ -198,12 +204,12 @@
         <nav class="qas" aria-label="Acciones rápidas">${act(tel.length === 10 ? 'tel:+52' + tel : '', A.icon('phone'), 'Llamar', 'green')}${act(c.correo ? 'mailto:' + c.correo : '', A.icon('mail'), 'Correo', 'blue')}${act(tel.length === 10 ? 'https://wa.me/52' + tel : '', CHAT, 'WhatsApp', 'green', true)}${web ? act(web, A.icon('globe'), 'Sitio web', 'indigo', true) : ''}</nav>
       </header>
       <div class="wgs">
-        ${wg('w-teal', 'dollar', 'Ingresos contratados', $(st.contratado), st.ps.length ? `${st.activos} ${st.activos === 1 ? 'proyecto activo' : 'proyectos activos'} de ${st.ps.length}` : 'Sin proyectos')}
+        ${wg('w-teal', 'dollar', S ? 'Vendido' : 'Ingresos contratados', $(st.contratado), st.ps.length ? `${st.activos} ${st.activos === 1 ? 'proyecto activo' : 'proyectos activos'} de ${st.ps.length}` : 'Sin proyectos')}
         ${wg('w-green', 'tick', 'Cobrado', $(st.cobrado), (st.contratado ? A.fmt.pct(st.cobrado / st.contratado) + ' de lo contratado' : 'Sin cobros') + (st.mrr ? `<span class="only-d"> · ${$(st.mrr)} al mes</span>` : ''))}
-        ${wg(st.vencido ? 'w-red' : st.saldo ? 'w-orange' : 'w-dark', 'clock', 'Por cobrar', $(st.saldo), st.vencido ? $(st.vencido) + ' vencido' : st.saldo ? 'Al corriente' : 'Sin saldo')}
-        ${wg('w-purple', 'chart', 'Margen', st.margen == null ? '—' : A.fmt.pct(st.margen), st.margen == null ? 'Sin proyectos' : $(st.utilidad) + ' de utilidad')}
+        ${wg(st.vencido ? 'w-red' : st.saldo ? 'w-orange' : 'w-dark', 'clock', S ? 'Te debe' : 'Por cobrar', $(st.saldo), st.vencido ? $(st.vencido) + ' vencido' : st.saldo ? (S ? 'Regístralo al cobrar' : 'Al corriente') : 'Sin saldo')}
+        ${S ? '' : wg('w-purple', 'chart', 'Margen', st.margen == null ? '—' : A.fmt.pct(st.margen), st.margen == null ? 'Sin proyectos' : $(st.utilidad) + ' de utilidad')}
       </div>
-      <div class="secnav">${A.seg('sec', SECS, sec)}</div>
+      <div class="secnav">${A.seg('sec', secs, sec)}</div>
       <section class="body">${SEC[sec](c, st, items)}</section></div>`;
 
     const nav = root.querySelector('.secnav'), on = nav.querySelector('.on'); if (on) { const r = on.getBoundingClientRect(), n = nav.getBoundingClientRect(); nav.scrollLeft += r.left - n.left - (n.width - r.width) / 2; }
@@ -243,7 +249,7 @@
     add() {
       A.sheet({ title: 'Nuevo cliente', ok: 'Crear', html: A.form(FIELDS(), { estado: 'Prospecto', ejecutivoId: A.data.equipo[0].id }), onOk(el) {
         const v = A.readForm(el); if (!v.nombre) { A.toast('Escribe el nombre comercial'); return false; }
-        const c = Object.assign({ id: A.id('c'), registro: A.today(), notas: '' }, v);
+        const c = Object.assign({ id: A.id('c'), registro: A.today(), notas: '', razon: '', estado: 'Cliente activo', ejecutivoId: A.data.equipo[0].id }, v);
         A.data.clientes.push(c); A.commit('Cliente registrado: ' + c.nombre, { tipo: 'nota', clienteId: c.id }); A.go('clientes', c.id);
       } });
     },

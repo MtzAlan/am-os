@@ -171,10 +171,52 @@
       onOpen(el, close) { el.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { close(); ACT[b.dataset.k](); } }); } });
   }
 
+  /* ---------- Dinero: versión sencilla para quien trabaja solo ---------- */
+  function gastoSimple() {
+    A.sheet({ title: 'Registrar gasto', ok: 'Guardar', html: A.form([{ name: 'concepto', label: 'En qué gastaste', placeholder: 'Dominio, hosting, internet…' }, { name: 'monto', label: 'Cuánto', type: 'money' }, { name: 'fecha', label: 'Fecha', type: 'date' }, { name: 'proyectoId', label: 'Es de un proyecto', type: 'select', options: [['', 'No, es gasto general'], ...A.data.proyectos.map((p) => [p.id, p.nombre])] }], { fecha: A.today() }) + '<p class="foot-note">Si eliges un proyecto, se resta de su neto.</p>',
+      onOk(el) { const v = A.readForm(el); if (!v.concepto) { A.toast('Escribe en qué gastaste'); return false; } if (!(v.monto > 0)) { A.toast('Escribe un monto mayor a cero'); return false; }
+        const p = A.get.proyecto(v.proyectoId); A.data.gastos.push({ id: A.id('x'), concepto: v.concepto, categoria: p ? 'Hosting' : 'Otros', monto: v.monto, fecha: v.fecha || A.today(), proyectoId: v.proyectoId });
+        A.commit(`Gasto registrado: ${v.concepto} por ${fmt.money(v.monto)}`, { tipo: 'nota', proyectoId: v.proyectoId, clienteId: p ? p.clienteId : '' }); A.toast('Gasto guardado'); } });
+  }
+  function cobroSimple() {
+    const ps = A.data.proyectos.filter((p) => calc.proyDebe(p) > 0);
+    if (!ps.length) { A.toast(A.data.proyectos.length ? 'Nadie te debe: todos tus proyectos están pagados.' : 'Primero crea un proyecto para poder cobrarlo.'); return; }
+    if (ps.length === 1) return A.cobrar(ps[0]);
+    A.sheet({ title: '¿Quién te pagó?', html: `<div class="group">${ps.map((p) => `<button class="row has-lead" data-p="${esc(p.id)}"><span class="lead green">${A.icon('dollar')}</span><span class="grow"><span class="t" style="display:block">${esc(A.name.cliente(p.clienteId))}</span><span class="s">${esc(p.nombre)}</span></span><span class="v num">${fmt.money(calc.proyDebe(p))}</span></button>`).join('')}</div>`,
+      onOpen(el, close) { el.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; close(); setTimeout(() => A.cobrar(A.get.proyecto(b.dataset.p)), 300); }); } });
+  }
+  function elegirSimple() {
+    const ops = [['cobro', 'arrowdown', 'green', 'Registrar cobro', 'Un cliente te pagó'], ['gasto', 'arrowup', 'pink', 'Registrar gasto', 'Dominio, hosting u otro gasto']];
+    A.sheet({ title: 'Dinero', html: `<div class="group">${ops.map(([k, ic, tn, t, d]) => `<button class="row has-lead" data-k="${k}"><span class="lead ${tn}">${A.icon(ic)}</span><span class="grow"><span class="t" style="display:block">${t}</span><span class="s">${d}</span></span>${A.icon('chev', 'chev')}</button>`).join('')}</div>`,
+      onOpen(el, close) { el.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; close(); setTimeout(b.dataset.k === 'cobro' ? cobroSimple : gastoSimple, 300); }); } });
+  }
+  function dinero(root) {
+    const ym = ymHoy(), mes = mesL(ym), cobs = A.cobros(), D = A.data;
+    const cobMes = calc.ingresosMes(ym), gasMes = sum(D.gastos.filter((g) => A.ym(g.fecha) === ym), (g) => g.monto), deben = calc.teDeben();
+    const ps = D.proyectos.filter((p) => calc.proyDebe(p) > 0).sort((a, b) => a.entrega.localeCompare(b.entrega));
+    const mov = cobs.map((x) => ({ f: x.fecha, t: x.concepto + ' · ' + A.name.cliente(x.clienteId), s: A.name.proyecto(x.proyectoId), m: x.monto, in: 1 }))
+      .concat(D.pagos.map((x) => { const f = A.get.factura(x.facturaId) || {}; return { f: x.fecha, t: 'Pago · ' + A.name.cliente(f.clienteId), s: f.folio || '', m: x.monto, in: 1 }; }))
+      .concat(D.gastos.map((x) => ({ f: x.fecha, t: x.concepto, s: x.proyectoId ? A.name.proyecto(x.proyectoId) : 'Gasto general', m: x.monto, in: 0 }))).sort((a, b) => (a.f < b.f ? 1 : -1));
+    const ms = calc.meses(6), serie = ms.map((m) => ({ label: fmt.month(m), value: calc.ingresosMes(m) }));
+    root.innerHTML = `<div class="v-finanzas dn rsm"><h1 class="lt">Dinero</h1><p class="lt-sub">${deben ? 'Te deben ' + fmt.money(deben) + '. ' : ''}${cobMes ? 'Cobraste ' + fmt.money(cobMes) + ' en ' + mes + '.' : 'Aún no registras cobros en ' + mes + '.'}</p>
+      <div class="wc" role="group"><span class="wk">Te deben<i>${ps.length ? ps.length + (ps.length === 1 ? ' proyecto' : ' proyectos') + ' con saldo' : 'nadie te debe'}</i></span><span class="wv hero-v num">${fmt.money(deben)}</span>
+        <span class="wr"><span><i>Cobrado en ${mes}</i><b class="num">${fmt.money(cobMes)}</b></span><span><i>Gastos</i><b class="num">${fmt.money(gasMes)}</b></span><span><i>Te queda</i><b class="num">${fmt.money(cobMes - gasMes)}</b></span></span></div>
+      <div class="dn-acts"><button class="btn pri" data-dn="cobro">${A.icon('arrowdown')}Registrar cobro</button><button class="btn" data-dn="gasto">${A.icon('arrowup')}Registrar gasto</button></div>
+      <div class="cap">Por cobrar</div>
+      ${ps.length ? `<div class="group">${ps.map((p) => { const tot = calc.proyTotal(p), cob = calc.proyCobrado(p); return `<button class="row dn-row" data-cobrar="${esc(p.id)}"><span class="grow"><span class="t">${esc(A.name.cliente(p.clienteId))}</span><span class="s">${esc(p.nombre)} · cobrado ${fmt.money(cob)} de ${fmt.money(tot)}</span><span class="bar"><i style="width:${Math.min(100, Math.round((cob / (tot || 1)) * 100))}%"></i></span></span><span class="v num">${fmt.money(calc.proyDebe(p))}</span><span class="go">Cobrar</span></button>`; }).join('')}</div>` : `<div class="group"><div class="row"><span class="grow"><span class="t" style="display:block">Nadie te debe</span><span class="s">Cuando tengas un proyecto con saldo, aquí lo cobras con un toque.</span></span></div></div>`}
+      ${mov.length ? `<div class="cap">Lo que cobraste por mes</div><div class="panel">${A.chart.cols(serie, { h: 130, fmt: (v) => fmt.money(v) })}</div>` : ''}
+      <div class="cap">Movimientos</div>
+      ${mov.length ? `<div class="group">${mov.slice(0, 30).map((x) => `<div class="row has-lead"><span class="lead ${x.in ? 'green' : 'pink'}">${A.icon(x.in ? 'arrowdown' : 'arrowup')}</span><span class="grow"><span class="t clip" style="display:block">${esc(x.t)}</span><span class="s clip">${esc(fmt.date(x.f, true))}${x.s ? ' · ' + esc(x.s) : ''}</span></span><span class="v num ${x.in ? 'up' : ''}">${x.in ? '+' : '−'}${fmt.money(x.m)}</span></div>`).join('')}</div>` : `<div class="group"><div class="row"><span class="grow"><span class="s">Aquí van a aparecer tus cobros y gastos.</span></span></div></div>`}
+      ${D.facturas.length ? '<p class="foot-note"><button class="link" data-dn="full">Ver finanzas completas (facturas y rentabilidad)</button></p>' : ''}</div>`;
+    root.firstElementChild.onclick = (e) => { const b = e.target.closest('[data-dn]'), c = e.target.closest('[data-cobrar]');
+      if (c) A.cobrar(A.get.proyecto(c.dataset.cobrar)); else if (b) { if (b.dataset.dn === 'cobro') cobroSimple(); else if (b.dataset.dn === 'gasto') gastoSimple(); else { ui().full = true; A.render(); } } };
+  }
+
   const TABS = [['resumen', 'Resumen'], ['facturas', 'Facturas'], ['movimientos', 'Movimientos'], ['rentabilidad', 'Rentabilidad'], ['recurrentes', 'Recurrentes']];
   A.view('finanzas', { title: 'Finanzas', icon: 'chart',
     render(root, param) {
       const s = ui(); s.tab = s.tab || 'resumen';
+      if (!param && A.esencial() && !s.full) return dinero(root);
       const f = param && A.get.factura(param);
       if (param && !f) { root.innerHTML = `<div class="v-finanzas">${A.empty('doc', 'No encontramos esta factura', 'Puede que se haya eliminado.')}<p style="text-align:center"><button class="btn" data-go="finanzas">Ver finanzas</button></p></div>`; return; }
       if (f) root.innerHTML = facturaDetalle(f);
@@ -196,6 +238,6 @@
       };
       w.onchange = (ev) => { if (ev.target.matches('[data-mm]')) { s.mm = ev.target.value; A.render(); } };
     },
-    add(param) { const f = param && A.get.factura(param); if (f && calc.factSaldo(f) > 0) pagoSheet(f.id); else elegir(); },
+    add(param) { if (!param && A.esencial() && !ui().full) return elegirSimple(); const f = param && A.get.factura(param); if (f && calc.factSaldo(f) > 0) pagoSheet(f.id); else elegir(); },
   });
 })();

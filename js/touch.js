@@ -139,7 +139,8 @@
     const its = [{ t: 'Abrir proyecto', ic: 'folder', run: () => A.go('proyectos', p.id) },
       p.enlace && { t: 'Abrir el trabajo', ic: 'globe', href: url(p.enlace) },
       p.enlace && { t: 'Copiar enlace', ic: 'link', run: () => navigator.clipboard.writeText(url(p.enlace)).then(() => A.toast('Enlace copiado'), () => A.toast('No se pudo copiar')) },
-      { t: 'Ver el dinero', ic: 'dollar', sep: true, run: () => { A.ui.proyectos = A.ui.proyectos || {}; A.ui.proyectos.sec = 'finanzas'; A.go('proyectos', p.id); } },
+      A.calc.proyDebe(p) > 0 && { t: 'Registrar cobro', ic: 'dollar', sep: true, run: () => A.cobrar(p) },
+      { t: 'Ver el dinero', ic: 'chart', sep: !(A.calc.proyDebe(p) > 0), run: () => { A.ui.proyectos = A.ui.proyectos || {}; A.ui.proyectos.sec = 'finanzas'; A.go('proyectos', p.id); } },
       p.estado !== 'Finalizado' && { t: 'Marcar como finalizado', ic: 'check', sep: true, run: () => { p.estado = 'Finalizado'; p.avance = 1; p.historial.push({ fecha: A.today(), t: 'Proyecto finalizado' }); A.commit(`Proyecto finalizado: ${p.nombre}`, { tipo: 'proyecto', proyectoId: p.id, clienteId: p.clienteId }); A.toast(p.codigo + ' finalizado'); } }];
     const sig = A.data.tareas.filter((x) => x.proyectoId === p.id && x.estado !== 'Hecha').sort((a, b) => ((a.limite || '9') < (b.limite || '9') ? -1 : 1))[0], av = Math.round(p.avance * 100);
     its.peek = `<div class="pk-k" style="--lc:var(--f-indigo)">${A.icon('folder')}${A.esc(p.codigo)} · ${A.esc(p.estado)}</div><div class="pk-n">${A.esc(p.nombre)}</div><div class="pk-s">${A.esc(A.name.cliente(p.clienteId))} · entrega ${A.esc(A.fmt.rel(p.entrega))}</div>
@@ -174,6 +175,6 @@
     const nuevo = (v) => () => { A.go(v); setTimeout(() => A.views[v] && A.views[v].add && A.views[v].add(), 420); };
     return [A.views.prospectos && A.views.prospectos.add && { t: 'Nuevo prospecto', ic: 'target', run: nuevo('prospectos') }, A.views.proyectos && A.views.proyectos.add && { t: 'Nuevo proyecto', ic: 'folder', run: nuevo('proyectos') },
       A.views.tareas && A.views.tareas.add && { t: 'Nueva tarea', ic: 'check', run: nuevo('tareas') }, A.views.clientes && A.views.clientes.add && { t: 'Nuevo cliente', ic: 'person', run: nuevo('clientes') },
-      A.views.finanzas && A.views.finanzas.add && { t: 'Registrar en Dinero', ic: 'dollar', sep: true, run: nuevo('finanzas') }];
+      A.views.finanzas && A.views.finanzas.add && { t: 'Registrar cobro o gasto', ic: 'dollar', sep: true, run: nuevo('finanzas') }];
   });
 })();

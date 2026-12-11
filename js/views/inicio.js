@@ -252,7 +252,7 @@
     const d = A.data, hoy = A.today(), P = A.prosp, ok = P && P.ready(); if (P && !ok) P.start();
     const n = (k) => (ok ? P.cnt(k) : 0);
     const act = d.proyectos.filter(c.proyActivo), abiertas = d.tareas.filter((t) => t.estado !== 'Hecha');
-    const hoyT = abiertas.filter((t) => t.limite && t.limite <= hoy), vend = A.sum(act, c.proyContratado), gas = A.sum(act, c.proyCosto), neto = vend - gas;
+    const hoyT = abiertas.filter((t) => t.limite && t.limite <= hoy), vend = A.sum(act, c.proyContratado), gas = A.sum(act, c.proyCosto), neto = vend - gas, deben = c.teDeben();
     const mos = (go, ic, col, l, v) => `<a class="rm" data-go="${go}" href="#${go}" style="--lc:var(--f-${col})"><span class="ic">${A.icon(ic)}</span><span class="v num">${v}</span><span class="l">${e(l)}</span></a>`;
     // Lo que sigue: el siguiente paso de cada proyecto y lo que piden hoy los prospectos.
     const sig = act.map((p) => { const t = d.tareas.filter((x) => x.proyectoId === p.id && x.estado !== 'Hecha').sort((a, b) => ((a.limite || '9') < (b.limite || '9') ? -1 : 1))[0]; return t && { p, t }; }).filter(Boolean);
@@ -264,22 +264,23 @@
       n('seguir') ? fila('prospectos', 'purple', pl(n('seguir'), 'seguimiento para hoy', 'seguimientos para hoy'), 'Ya pasaron 3 días sin respuesta') : '',
       n('porenviar') ? fila('prospectos', 'blue', pl(n('porenviar'), 'mensaje por enviar', 'mensajes por enviar'), 'Prospectos nuevos de tu lote') : '',
     ].filter(Boolean);
-    const lista = pasos.concat(avisos);
+    const cobrosP = d.proyectos.filter((p) => c.proyDebe(p) > 0 && (p.estado === 'Finalizado' || p.avance >= 1)).map((p) => fila('proyectos-' + p.id, 'green', 'Cobrar ' + f.money(c.proyDebe(p)) + ' a ' + A.name.cliente(p.clienteId), 'Ya terminaste ' + p.nombre + ' y falta ese pago'));
+    const lista = pasos.concat(cobrosP, avisos);
     const proy = act.map((p) => { const u = c.proyUtilidad(p), late = c.proyAtrasado(p);
-      return `<a class="hc" data-go="proyectos-${p.id}" href="#proyectos-${p.id}"><span class="k">${A.icon('folder')}${e(A.name.cliente(p.clienteId))}<i>${e(late ? 'Atrasado' : 'Entrega ' + f.rel(p.entrega))}</i>${A.icon('chev', 'chev')}</span><span class="n">${e(p.nombre)}</span><span class="b"><span class="num big">${pct(p.avance)}</span><span class="muted">de avance · neto ${e(f.money(u))}</span></span><span class="bar"><i style="width:${Math.round(p.avance * 100)}%"></i></span></a>`; }).join('');
+      return `<a class="hc" data-go="proyectos-${p.id}" href="#proyectos-${p.id}"><span class="k">${A.icon('folder')}${e(A.name.cliente(p.clienteId))}<i>${e(late ? 'Atrasado' : 'Entrega ' + f.rel(p.entrega))}</i>${A.icon('chev', 'chev')}</span><span class="n">${e(p.nombre)}</span><span class="b"><span class="num big">${pct(p.avance)}</span><span class="muted">de avance · ${c.proyDebe(p) ? 'te debe ' + e(f.money(c.proyDebe(p))) : 'neto ' + e(f.money(u))}</span></span><span class="bar"><i style="width:${Math.round(p.avance * 100)}%"></i></span></a>`; }).join('');
     root.innerHTML = `<div class="v-inicio rsm">
       <p class="rs-date">${e(f.date(hoy, true))}</p><h1 class="lt">Resumen</h1>
       <a class="wc" data-go="finanzas" href="#finanzas"><span class="wk">Neto para ti<i>${act.length ? pl(act.length, 'proyecto activo', 'proyectos activos') : 'sin proyectos activos'}</i></span><span class="wv hero-v num">${e(f.money(neto))}</span>
-        <span class="wr"><span><i>Vendido</i><b class="num">${e(f.money(vend))}</b></span><span><i>Gastos</i><b class="num">${e(f.money(gas))}</b></span><span><i>Clientes</i><b class="num">${d.clientes.length}</b></span></span></a>
+        <span class="wr"><span><i>Vendido</i><b class="num">${e(f.money(vend))}</b></span><span><i>Cobrado</i><b class="num">${e(f.money(A.sum(act, c.proyCobrado)))}</b></span><span><i>Te deben</i><b class="num">${e(f.money(deben))}</b></span></span></a>
       <div class="rm-grid">${mos('prospectos', 'send', 'blue', 'Por enviar', ok ? n('porenviar') : '·')}${mos('prospectos', 'tick', 'green', 'Respondieron', ok ? n('respondio') : '·')}${mos('proyectos', 'folder', 'indigo', 'Proyectos', act.length)}${mos('tareas', 'check', hoyT.length ? 'red' : 'orange', hoyT.length ? 'Tareas para hoy' : 'Tareas pendientes', hoyT.length || abiertas.length)}</div>
-      <div class="cap">Ahora toca</div>
+      <div class="sec cb-sec">Ahora toca${lista.length ? `<button class="btn more" data-cal>${A.icon('bell')}Recordármelo</button>` : ''}</div>
       ${lista.length ? `<div class="group">${lista.join('')}</div>` : `<div class="group"><div class="row rr"><span class="lead" style="--lc:var(--f-green)"></span><span class="grow"><span class="t">Todo al día</span><span class="s">No hay nada urgente. Buen momento para escribirle a prospectos nuevos.</span></span></div></div>`}
       <div class="cap">Tus proyectos</div>
       ${proy || `<div class="group"><div class="row rr"><span class="grow"><span class="t">Aún no tienes proyectos</span><span class="s">Cuando un prospecto acepte, márcalo como Ganado y aquí aparece con sus pasos.</span></span></div></div>`}</div>`;
     root.firstElementChild.addEventListener('click', (ev) => { const b = ev.target.closest('[data-paso]'); if (!b) return; ev.preventDefault(); ev.stopPropagation();
-      const t = d.tareas.find((x) => x.id === b.dataset.paso); if (!t) return; b.querySelector('.check').classList.add('on'); t.estado = 'Hecha';
-      const p = A.get.proyecto(t.proyectoId); if (p) { const ts = d.tareas.filter((x) => x.proyectoId === p.id); p.avance = ts.filter((x) => x.estado === 'Hecha').length / ts.length; if (p.estado === 'Planeación') p.estado = 'En desarrollo'; }
-      setTimeout(() => { A.commit(`Paso hecho: ${t.nombre}`, { tipo: 'tarea', proyectoId: t.proyectoId }); A.toast('Hecho. Sigue el siguiente paso.'); }, 420); });
+      const t = d.tareas.find((x) => x.id === b.dataset.paso); if (!t || b.dataset.busy) return; b.dataset.busy = 1; b.querySelector('.check').classList.add('on');
+      setTimeout(() => A.pasoHecho(t, true), 420); });
+    const cal = root.querySelector('[data-cal]'); if (cal) cal.onclick = () => A.calendario(A.pendientes());
   }
 
   A.view('inicio', { title: 'Inicio', icon: 'home', render: (root, param) => (solo() ? renderResumen(root) : render(root, param)), add });

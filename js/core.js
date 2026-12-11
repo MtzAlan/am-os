@@ -238,7 +238,45 @@
     ['Publicar y entregar', 12, 14, 'Media', 'Publica, manda el enlace final y cobra lo que falte. Después marca el proyecto como Finalizado.'],
   ];
   A.porquePaso = (t) => t.porque || (A.PASOS.find((x) => x[0] === t.nombre) || [])[4] || t.descripcion || '';
-  A.crearPasos = (pr) => { const t = A.today(), e = pr.responsableId || (A.data.equipo[0] || {}).id || ''; A.PASOS.forEach((x) => A.data.tareas.push({ id: A.id('t'), proyectoId: pr.id, nombre: x[0], porque: x[4], descripcion: '', responsableId: e, estado: 'Pendiente', prioridad: x[3], inicio: A.addDays(t, x[1]), limite: A.addDays(t, x[2]), est: 0, real: 0, dependeDe: [], subtareas: [], comentarios: [], archivos: [], recurrente: '', recordatorio: '' })); };
+  A.crearPasos = (pr, dias) => { const k = dias > 0 ? dias / 14 : 1, t = A.today(), e = pr.responsableId || (A.data.equipo[0] || {}).id || ''; A.PASOS.forEach((x) => A.data.tareas.push({ id: A.id('t'), proyectoId: pr.id, nombre: x[0], porque: x[4], descripcion: '', responsableId: e, estado: 'Pendiente', prioridad: x[3], inicio: A.addDays(t, Math.round(x[1] * k)), limite: A.addDays(t, Math.max(1, Math.round(x[2] * k))), est: 0, real: 0, dependeDe: [], subtareas: [], comentarios: [], archivos: [], recurrente: '', recordatorio: '' })); };
+  A.cobros = () => A.data.cobros || (A.data.cobros = []);
+  A.solo = () => (A.data.equipo || []).length <= 1;
+  // Modo esencial: trabajando solo se esconden los módulos de empresa con equipo. Se puede cambiar en Ajustes.
+  const HIDE = ['intelligence', 'pipeline', 'recursos', 'portal'];
+  A.modulos = (v) => { if (v) { try { localStorage.setItem(KEY + '-modulos', v); } catch (e) {} } let s = ''; try { s = localStorage.getItem(KEY + '-modulos') || ''; } catch (e) {} return s === 'todos' ? 'todos' : 'esencial'; };
+  A.esencial = () => A.solo() && A.modulos() === 'esencial';
+  const recalc = (p) => { const ts = A.data.tareas.filter((x) => x.proyectoId === p.id); p.avance = ts.length ? ts.filter((x) => x.estado === 'Hecha').length / ts.length : p.avance; };
+  // Marcar un paso como hecho (o deshacerlo). Si el paso es de cobro, abre la hoja para anotar cuánto pagó el cliente.
+  A.pasoHecho = function (t, ok) {
+    if (ok === undefined) ok = t.estado !== 'Hecha';
+    t.estado = ok ? 'Hecha' : 'Pendiente'; const p = A.get.proyecto(t.proyectoId);
+    if (p) { recalc(p); if (ok && p.estado === 'Planeación') p.estado = 'En desarrollo'; }
+    A.commit(ok ? `Paso hecho: ${t.nombre}` : '', { tipo: 'tarea', proyectoId: t.proyectoId, clienteId: p ? p.clienteId : '' });
+    if (!ok || !p) return;
+    const debe = A.calc.proyDebe(p), ant = /anticipo/i.test(t.nombre), fin = /entregar|cobra/i.test(t.nombre) && !ant;
+    if (ant && !A.cobros().some((g) => g.proyectoId === p.id) && debe > 0) setTimeout(() => A.cobrar(p, { concepto: 'Anticipo', nota: 'Marcaste el anticipo como cobrado. Anota cuánto te pagó.' }), 350);
+    else if (fin && debe > 0) setTimeout(() => A.cobrar(p, { concepto: 'Pago final', nota: 'Ya entregaste. Si te pagó lo que faltaba, anótalo aquí.' }), 350);
+    else A.toast('Hecho. Avance: ' + A.fmt.pct(p.avance));
+  };
+  // Hoja "Registrar cobro": un toque en el anticipo o en lo que falta y listo.
+  A.cobrar = function (p, o) {
+    o = o || {}; const c = A.calc, tot = Math.round(c.proyTotal(p)), cob = c.proyCobrado(p), debe = c.proyDebe(p), pct = +p.anticipoPct || 50, ant = Math.round(tot * pct / 100);
+    const sug = o.concepto === 'Anticipo' || (!cob && !o.concepto) ? Math.min(ant, debe) : debe;
+    const chip = (v, l) => (v > 0 ? `<button type="button" class="chip" data-m="${v}" data-c="${l[1]}">${l[0]} · ${A.fmt.money(v)}</button>` : '');
+    A.sheet({ title: 'Registrar cobro', ok: 'Guardar',
+      html: `${o.nota ? `<p class="foot-note" style="margin-top:0">${A.esc(o.nota)}</p>` : ''}<div class="cb-sum"><b>${A.esc(p.nombre)}</b><span>Total ${A.fmt.money(tot)}${p.iva ? ' con IVA' : ''} · cobrado ${A.fmt.money(cob)} · falta <b class="num">${A.fmt.money(debe)}</b></span></div>
+        <div class="chips cb-chips">${!cob ? chip(Math.min(ant, debe), ['Anticipo ' + pct + '%', 'Anticipo']) : ''}${chip(debe, [cob ? 'Lo que falta' : 'Todo', cob ? 'Pago final' : 'Pago completo'])}</div>
+        ${A.form([{ name: 'monto', label: 'Cuánto te pagó', type: 'money' }, { name: 'concepto', label: 'Concepto', type: 'select', options: ['Anticipo', 'Abono', 'Pago final', 'Pago completo'] }, { name: 'metodo', label: 'Cómo pagó', type: 'select', options: ['Transferencia', 'Efectivo', 'Tarjeta', 'Depósito'] }, { name: 'fecha', label: 'Fecha', type: 'date' }], { monto: sug || '', concepto: o.concepto || (cob ? 'Pago final' : 'Anticipo'), metodo: 'Transferencia', fecha: A.today() })}`,
+      onOpen(el) { el.addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; el.querySelector('[name=monto]').value = b.dataset.m; el.querySelector('[name=concepto]').value = b.dataset.c; el.querySelectorAll('[data-m]').forEach((x) => x.classList.toggle('on', x === b)); }); },
+      onOk(el) {
+        const v = A.readForm(el); if (!(v.monto > 0)) { A.toast('Escribe cuánto te pagó'); return false; }
+        A.cobros().push({ id: A.id('k'), proyectoId: p.id, clienteId: p.clienteId, monto: v.monto, concepto: v.concepto, metodo: v.metodo, fecha: v.fecha || A.today() });
+        if (v.concepto === 'Anticipo') { const t = A.data.tareas.find((x) => x.proyectoId === p.id && x.estado !== 'Hecha' && /anticipo/i.test(x.nombre)); if (t) { t.estado = 'Hecha'; recalc(p); if (p.estado === 'Planeación') p.estado = 'En desarrollo'; } }
+        p.historial && p.historial.push({ fecha: A.today(), t: `Cobro registrado: ${v.concepto} por ${A.fmt.money(v.monto)}` });
+        A.commit(`Cobro registrado: ${v.concepto} de ${p.nombre} por ${A.fmt.money(v.monto)}`, { tipo: 'pago', proyectoId: p.id, clienteId: p.clienteId });
+        const f = A.calc.proyDebe(p); A.toast(f > 0 ? 'Cobro guardado. Te faltan ' + A.fmt.money(f) + '.' : 'Cobro guardado. Este proyecto ya está pagado completo.');
+      } });
+  };
   A.SERVICIOS = ['Página web', 'CRM', 'App / software', 'Automatización', 'Solución a medida', 'Mantenimiento y soporte'];
   A.calc = {
     // --- proyectos ---
@@ -251,7 +289,10 @@
     proyCambios: (p) => sum(A.data.cambios.filter((c) => c.proyectoId === p.id && c.estado === 'Aprobado'), (c) => c.impactoCosto),
     proyContratado: (p) => p.presupuesto + A.calc.proyCambios(p), // precio vendido + cambios aprobados
     proyFacturado: (p) => sum(A.data.facturas.filter((f) => f.proyectoId === p.id && f.estado !== 'Borrador'), (f) => f.monto),
-    proyCobrado: (p) => sum(A.data.pagos.filter((g) => A.get.factura(g.facturaId)?.proyectoId === p.id), (g) => g.monto),
+    proyCobrado: (p) => sum(A.data.pagos.filter((g) => A.get.factura(g.facturaId)?.proyectoId === p.id), (g) => g.monto) + sum(A.cobros().filter((g) => g.proyectoId === p.id), (g) => g.monto),
+    proyTotal: (p) => A.calc.proyContratado(p) * (p.iva ? 1.16 : 1), // lo que paga el cliente, con IVA si se factura
+    proyDebe: (p) => (p.estado === 'Cancelado' ? 0 : Math.max(0, Math.round(A.calc.proyTotal(p) - A.calc.proyCobrado(p)))),
+    teDeben: () => sum(A.data.proyectos, A.calc.proyDebe),
     proyUtilidad: (p) => A.calc.proyContratado(p) - A.calc.proyCosto(p),
     proyMargen: (p) => { const c = A.calc.proyContratado(p); return c ? A.calc.proyUtilidad(p) / c : 0; },
     proyConsumo: (p) => (p.presupuestoCosto ? A.calc.proyCosto(p) / p.presupuestoCosto : 0), // costo real vs costo presupuestado
@@ -268,7 +309,7 @@
     porCobrar: () => sum(A.data.facturas, A.calc.factSaldo),
     vencido: () => sum(A.data.facturas.filter((f) => A.calc.factEstado(f) === 'Vencida'), A.calc.factSaldo),
     // --- periodos (ym = 'AAAA-MM') ---
-    ingresosMes: (ym) => { const h = A.data.historial.find((x) => x.ym === ym); return h ? h.ingresos : sum(A.data.pagos.filter((g) => A.ym(g.fecha) === ym), (g) => g.monto); },
+    ingresosMes: (ym) => { const h = A.data.historial.find((x) => x.ym === ym); return h ? h.ingresos : sum(A.data.pagos.filter((g) => A.ym(g.fecha) === ym), (g) => g.monto) + sum(A.cobros().filter((g) => A.ym(g.fecha) === ym), (g) => g.monto); },
     gastosMes: (ym) => { const h = A.data.historial.find((x) => x.ym === ym); return h ? h.gastos : sum(A.data.gastos.filter((g) => A.ym(g.fecha) === ym), (g) => g.monto) + A.calc.nominaMes(); },
     nominaMes: () => sum(A.data.equipo, (e) => e.sueldoMes || 0),
     meses(n) { const out = []; const d = new Date(); d.setDate(1); for (let i = n - 1; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); out.push(x.getFullYear() + '-' + pad(x.getMonth() + 1)); } return out; },
@@ -298,6 +339,7 @@
     ['Clientes', ['portal']],
   ];
   const TABS = ['inicio', 'prospectos', 'proyectos', 'tareas'];
+  const navs = () => NAV.map(([s, n]) => [s, n.filter((x) => A.views[x] && !(A.esencial() && HIDE.includes(x)))]).filter((g) => g[1].length);
   A.view = (name, def) => { A.views[name] = def; A.ui[name] = A.ui[name] || {}; };
   A.route = () => { const h = (location.hash || '#inicio').slice(1); const i = h.indexOf('-'); const name = i < 0 ? h : h.slice(0, i); return A.views[name] ? { name, param: i < 0 ? '' : h.slice(i + 1) } : { name: 'inicio', param: '' }; };
   A.go = (name, param) => { const h = '#' + name + (param ? '-' + param : ''); if (location.hash === h) A.render(); else location.hash = h; };
@@ -377,7 +419,7 @@
     const build = () => {
       const q = inp.value.trim().toLowerCase(); const m = (t) => !q || String(t).toLowerCase().includes(q);
       items = [];
-      NAV.flatMap((g) => g[1]).forEach((n, i) => { const v = A.views[n]; if (v && m(v.title)) items.push({ icon: v.icon, label: v.title, k: i < 9 ? String(i + 1) : '', go: [n] }); });
+      navs().flatMap((g) => g[1]).forEach((n, i) => { const v = A.views[n]; if (v && m(v.title)) items.push({ icon: v.icon, label: v.title, k: i < 9 ? String(i + 1) : '', go: [n] }); });
       if (q) {
         A.data.clientes.filter((c) => m(c.nombre) || m(c.contacto)).slice(0, 5).forEach((c) => items.push({ icon: 'people', label: c.nombre, k: 'Cliente', go: ['clientes', c.id] }));
         A.data.proyectos.filter((p) => m(p.nombre) || m(p.codigo)).slice(0, 5).forEach((p) => items.push({ icon: 'folder', label: p.nombre, k: p.codigo, go: ['proyectos', p.id] }));
@@ -401,13 +443,41 @@
     const cur = A.theme();
     A.sheet({ title: 'Ajustes', html: `<div class="cap">Apariencia</div><div style="text-align:center;margin-bottom:6px">${A.seg('theme', [['auto', 'Automática'], ['light', 'Clara'], ['dark', 'Oscura']], cur)}</div>
       <div class="cap">Movimiento</div><div style="text-align:center;margin-bottom:6px">${A.seg('mov', [['sutil', 'Sutil'], ['dinamico', 'Dinámico'], ['maximo', 'Máximo 3D']], A.movimiento ? A.movimiento() : 'dinamico')}</div><p class="foot-note" style="margin-top:0">Sutil: solo aparece. Dinámico: cascada y resortes. Máximo 3D: las tarjetas giran al entrar y se inclinan con el dedo.</p>
-      <div class="cap">Datos</div><div class="group"><button class="row" data-reset><span class="t" style="color:var(--red)">Borrar todo y empezar en blanco</span></button></div>
-      <p class="foot-note">Aquí solo aparece lo que tú captures.</p>
+      ${A.solo() ? `<div class="cap">Módulos</div><div style="text-align:center;margin-bottom:6px">${A.seg('mod', [['esencial', 'Lo esencial'], ['todos', 'Todos']], A.modulos())}</div><p class="foot-note" style="margin-top:0">Lo esencial: Prospectos, Clientes, Proyectos, Tareas, Dinero y Documentos, en versión sencilla. Todos: agrega Pipeline, Recursos, Intelligence y Portal.</p>` : ''}
+      <div class="cap">Tus datos</div><div class="group"><button class="row has-lead" data-bak><span class="lead" style="--lc:var(--f-blue)">${A.icon('download')}</span><span class="grow"><span class="t" style="display:block">Descargar respaldo</span><span class="s">Un archivo con todo lo que has capturado</span></span></button>${A.cloud ? `<button class="row has-lead" data-out><span class="lead" style="--lc:var(--f-gray)">${A.icon('key')}</span><span class="t">Cerrar sesión</span></button>` : ''}<button class="row" data-reset><span class="t" style="color:var(--red)">Borrar todo y empezar en blanco</span></button></div>
+      <p class="foot-note">Aquí solo aparece lo que tú captures. Versión ${A.esc((window.AM_CONFIG || {}).version || '')}.</p>
       <div class="cap">Atajos en Mac</div><div class="group"><div class="row"><span class="t">Buscar o ir a un módulo</span><span class="v">⌘K o /</span></div><div class="row"><span class="t">Cambiar de módulo</span><span class="v">1 – 9, 0</span></div><div class="row"><span class="t">Nuevo elemento</span><span class="v">N</span></div></div>`,
-      onOpen(el, close) { el.addEventListener('click', (e) => { const b = e.target.closest('[data-seg] button'); if (b) { if (b.parentNode.dataset.seg === 'mov') { A.movimiento(b.dataset.v); close(); setTimeout(() => { A.motion && A.motion(document.getElementById('view'), true); A.toast('Movimiento: ' + b.textContent); }, 350); return; } A.theme(b.dataset.v); b.parentNode.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); } if (e.target.closest('[data-reset]')) { close(); A.reset(); } }); } });
+      onOpen(el, close) { el.addEventListener('click', (e) => { const b = e.target.closest('[data-seg] button'); if (b) { if (b.parentNode.dataset.seg === 'mod') { A.modulos(b.dataset.v); A.navPaint(); close(); A.render(); A.toast(b.dataset.v === 'todos' ? 'Se muestran todos los módulos' : 'Se muestra solo lo esencial'); return; } if (b.parentNode.dataset.seg === 'mov') { A.movimiento(b.dataset.v); close(); setTimeout(() => { A.motion && A.motion(document.getElementById('view'), true); A.toast('Movimiento: ' + b.textContent); }, 350); return; } A.theme(b.dataset.v); b.parentNode.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); } if (e.target.closest('[data-reset]')) { close(); A.reset(); } if (e.target.closest('[data-bak]')) { close(); A.respaldo(); } if (e.target.closest('[data-out]')) { if (window.confirm('¿Cerrar sesión en este equipo? Tus datos siguen guardados en tu cuenta.')) A.salir(); } }); } });
+  };
+  // Entregar un archivo: en el teléfono por la hoja de compartir (así se puede guardar en Archivos o abrir en Calendario); en Mac, descarga.
+  A.archivo = async function (nombre, texto, mime) {
+    try { const f = new File([texto], nombre, { type: mime }); if (A.phone() && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: nombre }); return true; } } catch (e) { if (e && e.name === 'AbortError') return false; }
+    const u = URL.createObjectURL(new Blob([texto], { type: mime })), a = document.createElement('a'); a.href = u; a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); return true;
+  };
+  A.respaldo = async function () {
+    let pros = []; try { if (A.cloud) pros = await A.cloud.list('prospectos'); else if (A.prosp && A.prosp.ready()) pros = A.prosp.lista('todos'); } catch (e) {}
+    const ok = await A.archivo('am-os-respaldo-' + A.today() + '.json', JSON.stringify({ app: 'AM OS', fecha: new Date().toISOString(), v: window.AIDEN_SEED_VERSION, data: A.data, prospectos: pros }, null, 1), 'application/json');
+    if (ok) A.toast('Respaldo listo: ' + A.data.proyectos.length + ' proyectos, ' + A.data.clientes.length + ' clientes y ' + pros.length + ' prospectos.');
+  };
+  A.salir = function () { try { localStorage.removeItem(KEY); localStorage.removeItem('am-os-prospectos'); } catch (e) {} if (A.cloud) A.cloud.signOut(); else location.reload(); };
+  // Recordatorios: archivo de calendario (.ics) con una alerta a las 9 de la mañana de cada fecha. El mismo pendiente no se duplica al volver a agregarlo.
+  A.calendario = async function (evs, nombre) {
+    evs = evs.filter((e) => e && e.fecha); if (!evs.length) { A.toast('No hay pendientes con fecha para agregar.'); return; }
+    const d8 = (s) => s.replace(/-/g, ''), x = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n'), now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AM OS//Recordatorios//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'].concat(evs.flatMap((e) => ['BEGIN:VEVENT', 'UID:' + e.id + '@am-os', 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(e.fecha), 'DTEND;VALUE=DATE:' + d8(A.addDays(e.fecha, 1)), 'SUMMARY:' + x(e.titulo), 'DESCRIPTION:' + x(e.nota), 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + x(e.titulo), 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT']), ['END:VCALENDAR']).join('\r\n');
+    const ok = await A.archivo((nombre || 'am-os-pendientes') + '.ics', ics, 'text/calendar');
+    if (ok) A.toast(A.phone() ? 'Elige Calendario para agregar ' + (evs.length === 1 ? 'el recordatorio' : 'los ' + evs.length + ' recordatorios') + '.' : 'Abre el archivo descargado para agregarlo a tu calendario.');
+  };
+  // Todos los pendientes con fecha: pasos de proyectos, cobros que faltan y prospectos a los que toca dar seguimiento.
+  A.pendientes = function () {
+    const out = [], hoy = A.today();
+    A.data.tareas.filter((t) => t.estado !== 'Hecha' && t.limite).forEach((t) => { const p = A.get.proyecto(t.proyectoId); out.push({ id: t.id, fecha: t.limite < hoy ? hoy : t.limite, titulo: t.nombre + (p ? ' · ' + A.name.cliente(p.clienteId) : ''), nota: A.porquePaso(t) }); });
+    A.data.proyectos.filter((p) => A.calc.proyDebe(p) > 0 && A.calc.proyActivo(p)).forEach((p) => out.push({ id: 'cobro-' + p.id, fecha: p.entrega < hoy ? hoy : p.entrega, titulo: 'Cobrar ' + A.fmt.money(A.calc.proyDebe(p)) + ' a ' + A.name.cliente(p.clienteId), nota: 'Lo que falta de ' + p.nombre + '.' }));
+    if (A.prosp && A.prosp.ready()) A.prosp.lista('esperando').concat(A.prosp.lista('seguir')).forEach((q) => { if (out.some((e) => e.id === 'seg-' + q.id)) return; const f = q.seguimiento ? String(q.seguimiento).slice(0, 10) : A.addDays(hoy, 3); out.push({ id: 'seg-' + q.id, fecha: f < hoy ? hoy : f, titulo: 'Dar seguimiento a ' + (q.negocio || 'prospecto'), nota: 'Pasaron 3 días sin respuesta. Escríbele otra vez por WhatsApp' + (q.telefono ? ': ' + q.telefono : '') + '.' }); });
+    return out;
   };
   A.moreSheet = function () {
-    const rest = NAV.flatMap((g) => g[1]).filter((n) => !TABS.includes(n) && A.views[n]);
+    const rest = navs().flatMap((g) => g[1]).filter((n) => !TABS.includes(n) && A.views[n]);
     A.sheet({ title: 'Más', html: `<div class="group">${rest.map((n) => `<button class="row has-lead" data-n="${n}"><span class="lead ${n === 'intelligence' ? 'ai' : ''}" style="--lc:${A.color(n)}">${A.icon(A.views[n].icon)}</span><span class="t">${A.esc(A.views[n].title)}</span>${A.icon('chev', 'chev')}</button>`).join('')}</div><div class="cap"> </div><div class="group"><button class="row has-lead" data-set><span class="lead gray">${A.icon('gear')}</span><span class="t">Ajustes</span>${A.icon('chev', 'chev')}</button></div>`,
       onOpen(el, close) { el.addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { close(); A.go(b.dataset.n); } if (e.target.closest('[data-set]')) { close(); A.settings(); } }); } });
   };
@@ -416,7 +486,8 @@
   A.start = function () {
     A.theme(); A.material(); A.load();
     const link = (n, tab) => { const v = A.views[n]; if (!v) return ''; return `<a href="#${n}" data-nav="${n}" title="${A.esc(v.title)}">${tab ? A.icon(v.icon) : A.nico(n)}<span>${A.esc(tab ? v.short || v.title : v.title)}</span>${!tab && ['tareas', 'proyectos', 'pipeline'].includes(n) ? `<span class="cnt" data-cnt="${n}"></span>` : ''}</a>`; };
-    document.getElementById('side').innerHTML = `<div class="brand"><button class="logo" data-side aria-label="Contraer o expandir el menú" title="Contraer o expandir el menú">${A.logo}</button><div><b>AM OS</b><span>Business Operating System</span></div></div><nav class="nav">${NAV.map(([sec, names]) => (sec ? `<div class="nav-sec">${sec}</div>` : '') + names.map((n) => link(n)).join('')).join('')}</nav><div class="side-foot nav"><a href="#" data-settings>${A.icon('gear')}<span>Ajustes</span></a></div>`;
+    A.navPaint = () => { document.documentElement.classList.toggle('es', A.esencial()); if (A.views.finanzas) { A.views.finanzas.title = A.esencial() ? 'Dinero' : 'Finanzas'; A.views.finanzas.icon = A.esencial() ? 'dollar' : 'chart'; }
+    document.getElementById('side').innerHTML = `<div class="brand"><button class="logo" data-side aria-label="Contraer o expandir el menú" title="Contraer o expandir el menú">${A.logo}</button><div><b>AM OS</b><span>Business Operating System</span></div></div><nav class="nav">${navs().map(([sec, names]) => (sec ? `<div class="nav-sec">${sec}</div>` : '') + names.map((n) => link(n)).join('')).join('')}</nav><div class="side-foot nav"><a href="#" data-settings>${A.icon('gear')}<span>Ajustes</span></a></div>`; }; A.navPaint();
     document.getElementById('tabs').innerHTML = TABS.map((n) => link(n, true)).join('') + `<a href="#" data-nav="mas" data-more>${A.icon('more')}<span>Más</span></a>`;
     document.getElementById('bar').innerHTML = `<button class="back" aria-label="Atrás">${A.icon('back')}<span></span></button><span class="ttl"></span><span class="grow"></span><button class="search-btn" data-search aria-label="Buscar">${A.icon('search')}<span>Buscar</span><kbd>⌘K</kbd></button><button class="ibtn solid" data-add aria-label="Nuevo">${A.icon('plus')}</button>`;
     document.addEventListener('click', (e) => {
@@ -431,7 +502,7 @@
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); A.palette_open(); return; }
       if (e.target.closest('input,textarea,select,[contenteditable]') || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('.scrim')) return;
       if (e.key === '/') { e.preventDefault(); A.palette_open(); }
-      else if (/^[0-9]$/.test(e.key)) { const all = NAV.flatMap((g) => g[1]); const n = all[e.key === '0' ? 9 : +e.key - 1]; if (n && A.views[n]) A.go(n); }
+      else if (/^[0-9]$/.test(e.key)) { const all = navs().flatMap((g) => g[1]); const n = all[e.key === '0' ? 9 : +e.key - 1]; if (n && A.views[n]) A.go(n); }
       else if (e.key.toLowerCase() === 'n') { const r = A.route(); if (A.views[r.name].add) { e.preventDefault(); A.views[r.name].add(r.param); } }
     });
     window.addEventListener('hashchange', A.navigate);
