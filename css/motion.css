@@ -32,3 +32,42 @@ body::before{animation:mv-amb 26s ease-in-out infinite alternate}
 #tabs .ind{position:absolute;left:0;top:5px;bottom:5px;border-radius:99px;background:light-dark(rgb(120 120 128/.16),rgb(255 255 255/.14));transition:transform .5s var(--spring),width .3s var(--ease),opacity .2s;pointer-events:none;z-index:0}
 #tabs a{position:relative;z-index:1}
 #tabs:has(.ind) a.on{background:none!important}
+
+/* ---------- 3D Touch: inclinación al presionar y vista previa (peek) ---------- */
+.wc.is-press,.rm.is-press,.smc.is-press,.hc.is-press,.pd-hero.is-press,.pr-row.is-press,.card.is-press{transform:perspective(700px) rotateX(calc(var(--rx,0)*7deg)) rotateY(calc(var(--ry,0)*9deg)) scale(.955)!important;filter:brightness(.97)}
+html.mo-sutil .is-press{transform:scale(.985)!important}
+html.peeking #app,html.peeking #tabs{transition:transform .45s var(--spring),filter .3s,border-radius .3s}
+html.peeking #app{transform:scale(.93);filter:blur(3px) brightness(.9);border-radius:28px;overflow:hidden}
+html.peeking #tabs{transform:scale(.93) translateY(12px);filter:blur(3px)}
+#app{transition:transform .4s var(--ease),filter .3s}
+.cx-peek{overflow:visible!important;background:none!important;box-shadow:none!important;pointer-events:auto!important;transform:translate(var(--fx,0),var(--fy,0)) scale(var(--fs,.5));opacity:0;transition:transform .5s var(--spring),opacity .18s!important;cursor:pointer}
+.cx.in .cx-peek{transform:none!important;opacity:1;box-shadow:none!important}
+.cx.out .cx-peek{transform:translate(var(--fx,0),var(--fy,0)) scale(var(--fs,.5))!important;opacity:0}
+.pk{padding:18px 20px 14px;border-radius:26px;background:var(--surface);box-shadow:0 30px 80px rgb(0 0 0/.38),inset 0 0 0 .5px light-dark(rgb(0 0 0/.06),rgb(255 255 255/.12));color:var(--ink)}
+.pk-k{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:650;color:var(--lc)}.pk-k svg{width:16px;height:16px;stroke-width:2.2}
+.pk-n{font-size:23px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:6px 0 3px;text-wrap:balance}
+.pk-s{font-size:14.5px;color:var(--ink2);line-height:1.35}
+.pk-big{display:flex;align-items:baseline;gap:6px;margin-top:12px;font-size:13.5px;color:var(--ink2)}.pk-big b{font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}.pk-big b.r{margin-left:auto}
+.pk-bar{height:6px;border-radius:3px;background:var(--fill);margin-top:8px;overflow:hidden}.pk-bar i{display:block;height:100%;border-radius:3px;background:var(--f-indigo);animation:mv-fill .9s var(--ease) .2s both;transform-origin:left}
+.pk-box{display:flex;flex-direction:column;gap:2px;margin-top:12px;padding:11px 13px;border-radius:16px;background:light-dark(rgb(120 120 128/.1),rgb(255 255 255/.08));font-size:14px;line-height:1.38;color:var(--ink2)}
+.pk-box i{font-style:normal;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3)}.pk-box b{color:var(--ink);font-size:15.5px}
+.pk-hint{margin-top:10px;text-align:center;font-size:12.5px;color:var(--ink3)}
+/* ---------- niveles de movimiento ---------- */
+html.mo-sutil .mv-in{animation:mv-fade .3s ease both!important}
+@keyframes mv-fade{from{opacity:0}to{opacity:1}}
+html.mo-sutil .rsm .wc::before,html.mo-sutil .wc::after,html.mo-sutil .rm::after,html.mo-sutil .smc::after{display:none}
+html.mo-sutil body::before{animation:none}
+html.mo-sutil .rm.mv-in .ic,html.mo-sutil .smc.mv-in .ic{animation:none}
+@media (prefers-reduced-motion:no-preference){
+html.mo-max #view{perspective:1100px;perspective-origin:50% 30%}
+html.mo-max .mv-in{animation:mv-flip .78s var(--spring) var(--d,0ms) both;transform-origin:50% 0}
+html.mo-max .rm.mv-in,html.mo-max .smc.mv-in{animation:mv-flipy .8s var(--spring) var(--d,0ms) both;transform-origin:50% 50%}
+@keyframes mv-flip{from{opacity:0;transform:translateY(34px) rotateX(-38deg) scale(.94)}to{opacity:1;transform:none}}
+@keyframes mv-flipy{from{opacity:0;transform:rotateY(-70deg) scale(.8)}to{opacity:1;transform:none}}
+html.mo-max .tilt{transform:perspective(700px) rotateX(calc(var(--rx,0)*9deg)) rotateY(calc(var(--ry,0)*11deg)) scale(1.015)!important;transition:transform .12s linear!important;box-shadow:calc(var(--ry,0)*-14px) calc(var(--rx,0)*14px + 18px) 40px rgb(0 0 0/.2)}
+html.mo-max .rsm .wv,html.mo-max .rm .v{transform:translateZ(30px);text-shadow:0 6px 18px rgb(0 0 0/.25)}
+html.mo-max .rsm .wc,html.mo-max .rm,html.mo-max .smc{transform-style:preserve-3d}
+html.mo-max .rsm .wc::before{animation-duration:9s}
+html.mo-max #tabs a.on svg{animation:mv-jump .6s var(--spring)}
+@keyframes mv-jump{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-7px) scale(1.15)}100%{transform:none}}
+}

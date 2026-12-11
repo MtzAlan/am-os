@@ -211,11 +211,16 @@
 
   if (A.ctx) A.ctx.add('.v-prospectos .pr-row', (el) => {
     const p = S.items.find((x) => x.id === el.dataset.id); if (!p) return null; const e = enviado(p);
-    return [wa(p) && { t: 'Abrir WhatsApp', ic: 'send', href: wa(p) },
+    const its = [wa(p) && { t: 'Abrir WhatsApp', ic: 'send', href: wa(p) },
       { t: e ? 'Marcar como no enviado' : 'Marcar como enviado', ic: 'check', run: () => marcarEnviado(p, !e).then(repaint) },
       waM(p) && { t: 'Enviar muestra', ic: 'globe', href: waM(p) },
       { t: 'Ver ficha', ic: 'doc', sep: true, run: () => ficha(p) },
       p.etapa !== 'descartado' && { t: 'Descartar', ic: 'trash', danger: true, sep: true, run: () => save(p.id, { etapa: 'descartado' }, 'Etapa: Descartado').then(() => { repaint(); A.toast('Se descartó ' + (p.negocio || 'el prospecto') + '.'); }) }];
+    const [et, ec] = EST[estado(p)], m = msg(p);
+    its.peek = `<div class="pk-k" style="--lc:var(--f-${ec})">${A.icon('target')}${esc(et)}${p.paquete ? ' · ' + esc(paqOf(p.paquete)[1]) : ''}</div><div class="pk-n">${esc(p.negocio || 'Prospecto')}</div><div class="pk-s">${esc([p.giro, tel(p.telefono)].filter(Boolean).join(' · '))}</div>
+      ${p.direccion ? `<div class="pk-s">${esc(p.direccion)}</div>` : ''}${p.precio ? `<div class="pk-big"><b class="num">${esc(p.precio)}</b><span>cotizado</span></div>` : ''}
+      <div class="pk-box"><i>${p.notas ? 'Notas' : 'Mensaje listo'}</i><span>${esc((p.notas || m).slice(0, 170))}${(p.notas || m).length > 170 ? '…' : ''}</span></div><div class="pk-hint">Toca la tarjeta para abrir la ficha</div>`;
+    its.pop = () => ficha(p); return its;
   });
 
   A.view('prospectos', { title: 'Prospectos', icon: 'target',

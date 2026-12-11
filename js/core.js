@@ -396,16 +396,15 @@
     s.addEventListener('mousedown', (e) => { if (e.target === s) close(); });
     document.body.appendChild(s); build(); inp.focus();
   };
-  // Material de la interfaz: 'solido' (tarjetas blancas) o 'cristal' (Liquid Glass en todo).
-  A.material = (m) => { const k = KEY + '-material'; if (m) { try { localStorage.setItem(k, m); } catch (e) {} } let s = 'solido'; try { s = new URLSearchParams(location.search).get('material') || localStorage.getItem(k) || 'solido'; } catch (e) {} if (m) s = m; document.documentElement.classList.toggle('lg', s === 'cristal'); return s; };
+  A.material = () => { try { localStorage.removeItem(KEY + '-material'); } catch (e) {} return 'solido'; };
   A.settings = function () {
     const cur = A.theme();
     A.sheet({ title: 'Ajustes', html: `<div class="cap">Apariencia</div><div style="text-align:center;margin-bottom:6px">${A.seg('theme', [['auto', 'Automática'], ['light', 'Clara'], ['dark', 'Oscura']], cur)}</div>
-      <div class="cap">Material</div><div style="text-align:center;margin-bottom:6px">${A.seg('mat', [['solido', 'Sólido'], ['cristal', 'Liquid Glass']], A.material())}</div>
+      <div class="cap">Movimiento</div><div style="text-align:center;margin-bottom:6px">${A.seg('mov', [['sutil', 'Sutil'], ['dinamico', 'Dinámico'], ['maximo', 'Máximo 3D']], A.movimiento ? A.movimiento() : 'dinamico')}</div><p class="foot-note" style="margin-top:0">Sutil: solo aparece. Dinámico: cascada y resortes. Máximo 3D: las tarjetas giran al entrar y se inclinan con el dedo.</p>
       <div class="cap">Datos</div><div class="group"><button class="row" data-reset><span class="t" style="color:var(--red)">Borrar todo y empezar en blanco</span></button></div>
       <p class="foot-note">Aquí solo aparece lo que tú captures.</p>
       <div class="cap">Atajos en Mac</div><div class="group"><div class="row"><span class="t">Buscar o ir a un módulo</span><span class="v">⌘K o /</span></div><div class="row"><span class="t">Cambiar de módulo</span><span class="v">1 – 9, 0</span></div><div class="row"><span class="t">Nuevo elemento</span><span class="v">N</span></div></div>`,
-      onOpen(el, close) { el.addEventListener('click', (e) => { const b = e.target.closest('[data-seg] button'); if (b) { if (b.parentNode.dataset.seg === 'mat') A.material(b.dataset.v); else A.theme(b.dataset.v); b.parentNode.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); } if (e.target.closest('[data-reset]')) { close(); A.reset(); } }); } });
+      onOpen(el, close) { el.addEventListener('click', (e) => { const b = e.target.closest('[data-seg] button'); if (b) { if (b.parentNode.dataset.seg === 'mov') { A.movimiento(b.dataset.v); close(); setTimeout(() => { A.motion && A.motion(document.getElementById('view'), true); A.toast('Movimiento: ' + b.textContent); }, 350); return; } A.theme(b.dataset.v); b.parentNode.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); } if (e.target.closest('[data-reset]')) { close(); A.reset(); } }); } });
   };
   A.moreSheet = function () {
     const rest = NAV.flatMap((g) => g[1]).filter((n) => !TABS.includes(n) && A.views[n]);
