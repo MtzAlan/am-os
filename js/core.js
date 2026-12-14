@@ -3,7 +3,9 @@
 (function () {
   'use strict';
   const A = (window.A = { views: {}, ui: {}, data: null });
-  const KEY = 'aiden-os-v1';
+  const DEMO = !!window.AM_DEMO; // demo/: datos de ejemplo, sin nube, guardados aparte
+  const KEY = DEMO ? 'am-os-demo' : 'aiden-os-v1';
+  const SEED = () => (DEMO ? window.AIDEN_SEED_DEMO() : window.AIDEN_SEED());
 
   /* ---------- utilidades ---------- */
   A.esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -211,7 +213,7 @@
   /* ---------- datos: carga, guardado, consultas, cálculos ---------- */
   A.load = function () {
     let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-    A.data = saved && saved.v === window.AIDEN_SEED_VERSION ? saved.data : window.AIDEN_SEED();
+    A.data = saved && saved.v === window.AIDEN_SEED_VERSION ? saved.data : SEED();
   };
   A.persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ v: window.AIDEN_SEED_VERSION, data: A.data })); } catch (e) {} };
   // Tras modificar A.data: A.commit('texto para actividad', {tipo, clienteId, proyectoId}) guarda y vuelve a pintar la vista.
@@ -219,7 +221,7 @@
     if (activity) A.data.actividad.unshift(Object.assign({ id: A.id('a'), fecha: A.today(), texto: activity, tipo: 'nota' }, meta || {}));
     A.persist(); A.render();
   };
-  A.reset = () => { if (!window.confirm('¿Borrar clientes, proyectos, tareas y finanzas y empezar en blanco? Los prospectos no se tocan.')) return; A.data = window.AIDEN_SEED(); A.persist(); A.render(); A.toast('Datos borrados'); };
+  A.reset = () => { if (!window.confirm('¿Borrar clientes, proyectos, tareas y finanzas y empezar en blanco? Los prospectos no se tocan.')) return; A.data = SEED(); A.persist(); A.render(); A.toast(DEMO ? 'Demo restablecida' : 'Datos borrados'); };
   const by = (k) => (id) => A.data[k].find((x) => x.id === id);
   A.get = { cliente: by('clientes'), proyecto: by('proyectos'), persona: by('equipo'), oportunidad: by('oportunidades'), tarea: by('tareas'), factura: by('facturas'), documento: by('documentos') };
   A.name = { cliente: (id) => A.get.cliente(id)?.nombre || '—', persona: (id) => A.get.persona(id)?.nombre || 'Sin asignar', proyecto: (id) => A.get.proyecto(id)?.nombre || '—' };
@@ -243,7 +245,7 @@
   A.solo = () => (A.data.equipo || []).length <= 1;
   // Modo esencial: trabajando solo se esconden los módulos de empresa con equipo. Se puede cambiar en Ajustes.
   const HIDE = ['intelligence', 'pipeline', 'recursos', 'portal'];
-  A.modulos = (v) => { if (v) { try { localStorage.setItem(KEY + '-modulos', v); } catch (e) {} } let s = ''; try { s = localStorage.getItem(KEY + '-modulos') || ''; } catch (e) {} return s === 'todos' ? 'todos' : 'esencial'; };
+  A.modulos = (v) => { if (v) { try { localStorage.setItem(KEY + '-modulos', v); } catch (e) {} } let s = ''; try { s = localStorage.getItem(KEY + '-modulos') || ''; } catch (e) {} return s === 'todos' || (DEMO && !s) ? 'todos' : 'esencial'; };
   A.esencial = () => A.solo() && A.modulos() === 'esencial';
   const recalc = (p) => { const ts = A.data.tareas.filter((x) => x.proyectoId === p.id); p.avance = ts.length ? ts.filter((x) => x.estado === 'Hecha').length / ts.length : p.avance; };
   // Marcar un paso como hecho (o deshacerlo). Si el paso es de cobro, abre la hoja para anotar cuánto pagó el cliente.
@@ -466,7 +468,7 @@
     const ok = await A.archivo('am-os-respaldo-' + A.today() + '.json', JSON.stringify({ app: 'AM OS', fecha: new Date().toISOString(), v: window.AIDEN_SEED_VERSION, data: A.data, prospectos: pros }, null, 1), 'application/json');
     if (ok) A.toast('Respaldo listo: ' + A.data.proyectos.length + ' proyectos, ' + A.data.clientes.length + ' clientes y ' + pros.length + ' prospectos.');
   };
-  A.salir = function () { try { localStorage.removeItem(KEY); localStorage.removeItem('am-os-prospectos'); } catch (e) {} if (A.cloud) A.cloud.signOut(); else location.reload(); };
+  A.salir = function () { try { localStorage.removeItem(KEY); localStorage.removeItem(DEMO ? 'am-os-demo-prospectos' : 'am-os-prospectos'); } catch (e) {} if (A.cloud) A.cloud.signOut(); else location.reload(); };
   // Recordatorios: archivo de calendario (.ics) con una alerta a las 9 de la mañana de cada fecha. El mismo pendiente no se duplica al volver a agregarlo.
   A.calendario = async function (evs, nombre) {
     evs = evs.filter((e) => e && e.fecha); if (!evs.length) { A.toast('No hay pendientes con fecha para agregar.'); return; }

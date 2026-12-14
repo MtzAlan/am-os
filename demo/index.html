@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AM OS · Demostración</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="AM OS es un sistema operativo de negocio para una agencia de software: centro de control, clientes, pipeline comercial, proyectos con Gantt y control de alcance, tareas, recursos, finanzas, documentos y portal de cliente. Se navega con una barra lateral en escritorio y una barra inferior en el teléfono, con un diseño limpio de estilo nativo. Parecido a un CRM con gestión de proyectos y un tablero ejecutivo.">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AM OS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../css/app.css?v=21">
+<link rel="stylesheet" href="../css/views/inicio.css?v=21">
+<link rel="stylesheet" href="../css/views/intelligence.css?v=21">
+<link rel="stylesheet" href="../css/views/clientes.css?v=21">
+<link rel="stylesheet" href="../css/views/pipeline.css?v=21">
+<link rel="stylesheet" href="../css/views/proyectos.css?v=21">
+<link rel="stylesheet" href="../css/views/tareas.css?v=21">
+<link rel="stylesheet" href="../css/views/recursos.css?v=21">
+<link rel="stylesheet" href="../css/views/finanzas.css?v=21">
+<link rel="stylesheet" href="../css/views/documentos.css?v=21">
+<link rel="stylesheet" href="../css/views/portal.css?v=21">
+<link rel="stylesheet" href="../css/views/prospectos.css?v=21">
+<link rel="stylesheet" href="../css/formal.css?v=21">
+<link rel="stylesheet" href="../css/touch.css?v=21">
+<link rel="stylesheet" href="../css/motion.css?v=21">
+</head>
+<body>
+<div id="app">
+  <aside id="side" aria-label="Módulos"></aside>
+  <div id="main">
+    <header id="bar"></header>
+    <main id="view"></main>
+  </div>
+</div>
+<nav id="tabs" aria-label="Navegación principal"></nav>
+<script>
+/* Demostración: sin contraseña, sin nube y con datos de ejemplo. Nada de aquí es real y no toca la cuenta de nadie. */
+window.AM_DEMO = true;
+window.AM_PROSPECTOS_DEMO = (function () {
+  const pad = (n) => String(n).padStart(2, '0'), D = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  const P = (i, negocio, giro, direccion, etapa, extra) => Object.assign({ id: 'demo' + i, negocio, giro, direccion, telefono: '33555001' + pad(i + 10), whatsapp: 'Sí', fuente: 'Google Maps', paquete: '', etapa, lote: D(i < 5 ? 0 : i < 9 ? -1 : -3) }, extra || {});
+  return [
+    P(1, 'Taquería Los Arcos', 'Restaurante', 'Av. Patria 1200, Zapopan', 'nuevo', { paquete: 'menu' }),
+    P(2, 'Barbería Don Chuy', 'Barbería', 'Calle Hidalgo 45, Tlaquepaque', 'nuevo', { paquete: 'citas' }),
+    P(3, 'Consultorio Dra. Ramos', 'Consultorio', 'Av. Américas 900, Guadalajara', 'nuevo', { paquete: 'citas' }),
+    P(4, 'Taller Mecánico El Güero', 'Taller', 'Carr. a Chapala 3300, El Salto', 'nuevo', { paquete: 'arranque' }),
+    P(5, 'Estética Bella Luna', 'Estética', 'Av. Vallarta 5100, Zapopan', 'contactado', { paquete: 'citas', seguimiento: D(0) }),
+    P(6, 'Mariscos La Ola', 'Restaurante', 'Av. Colón 2500, Guadalajara', 'contactado', { paquete: 'menu' }),
+    P(7, 'Refaccionaria Ruta 23', 'Refaccionaria', 'Periférico Sur 4400, Tlaquepaque', 'respondio', { paquete: 'negocio', seguimiento: D(0), notas: 'Quiere ver precios con catálogo.' }),
+    P(8, 'Pastelería Dulce Hogar', 'Pastelería', 'Calle Juárez 77, Tlajomulco', 'respondio', { paquete: 'menu', notas: 'Pidió muestra con sus pasteles.' }),
+    P(9, 'Gimnasio Fuerza Total', 'Gimnasio', 'Av. López Mateos 3000, Zapopan', 'propuesta', { paquete: 'mensual', notas: 'Propuesta enviada, contesta el viernes.' }),
+    P(10, 'Lavandería Burbujas', 'Lavandería', 'Calle Morelos 210, Guadalajara', 'ganado', { paquete: 'arranque' }),
+    P(11, 'Florería Jardín Real', 'Florería', 'Av. Guadalupe 1500, Zapopan', 'contactado', { respondio: 'no', paquete: 'menu' }),
+    P(12, 'Ópticas Visión Clara', 'Óptica', 'Av. Revolución 800, Guadalajara', 'descartado')
+  ];
+})();
+window.AM_CONFIG = { version: 'demo' };
+</script>
+<script src="../js/data.js?v=21"></script>
+<script src="../js/core.js?v=21"></script>
+<script src="../js/touch.js?v=21"></script>
+<script src="../js/views/inicio.js?v=21"></script>
+<script src="../js/views/intelligence.js?v=21"></script>
+<script src="../js/views/clientes.js?v=21"></script>
+<script src="../js/views/pipeline.js?v=21"></script>
+<script src="../js/views/proyectos.js?v=21"></script>
+<script src="../js/views/tareas.js?v=21"></script>
+<script src="../js/views/recursos.js?v=21"></script>
+<script src="../js/views/finanzas.js?v=21"></script>
+<script src="../js/views/documentos.js?v=21"></script>
+<script src="../js/views/portal.js?v=21"></script>
+<script src="../js/views/prospectos.js?v=21"></script>
+<script src="../js/cloud.js?v=21"></script>
+<script>A.start(); setTimeout(() => A.toast('Demostración: todos los datos son de ejemplo'), 900);</script>
+</body>
+</html>

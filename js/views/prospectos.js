@@ -35,7 +35,7 @@
 
   /* ---------- almacén ---------- */
   const S = { items: [], ready: false, mode: '', err: '', started: false };
-  const LS = 'am-os-prospectos';
+  const LS = window.AM_DEMO ? 'am-os-demo-prospectos' : 'am-os-prospectos';
   const repaint = () => { if (['prospectos', 'inicio'].includes(A.route().name) && !document.querySelector('.scrim')) A.render(); };
   // Resumen para la pantalla de Inicio.
   A.prosp = { ready: () => S.ready, start: () => init(), cnt: (k) => (k === 'seguir' ? S.items.filter(toca).length : S.items.filter((p) => estado(p) === k).length), lista: (k) => S.items.filter((p) => (k === 'todos' ? true : k === 'seguir' ? toca(p) : estado(p) === k)) };
@@ -131,7 +131,7 @@
       <h1 class="lt">Prospectos</h1><p class="lt-sub">${esc(sub)}</p>
       <div class="smart">${SMART.map(([k, l, i, c]) => `<button class="smc ${u.f === k ? 'on' : ''}" style="--lc:var(--f-${c})" data-f="${k}" aria-pressed="${u.f === k}"><span class="ic">${A.icon(i)}</span><span class="v num">${cnt(k)}</span><span class="l">${l}</span></button>`).join('')}</div>
       <div class="pr-tools"><label class="pr-q">${A.icon('search')}<input type="search" placeholder="Buscar negocio, giro o zona" value="${esc(u.q || '')}" data-q aria-label="Buscar"></label>${u.f === 'todos' ? `<button class="chip ${u.desc ? 'on' : ''}" data-desc>${u.desc ? 'Ocultar' : 'Mostrar'} descartados</button>` : ''}</div>
-      ${S.mode === 'local' ? '<p class="foot-note">Vista previa: abre AM OS con tu sesión de Claude para ver y guardar tus prospectos reales.</p>' : ''}
+      ${S.mode === 'local' && !window.AM_DEMO ? '<p class="foot-note">Vista previa: abre AM OS con tu sesión de Claude para ver y guardar tus prospectos reales.</p>' : ''}
       ${!S.ready ? `<div class="group">${A.empty('clock', 'Cargando', 'Un momento.')}</div>` : !list.length ? `<div class="group">${A.empty('tick', u.q ? 'Sin resultados' : 'Nada en esta lista', u.q ? 'Prueba con otra búsqueda.' : 'Cambia de mosaico para ver el resto.')}</div>` : lotes.map((l, gi) => {
         const g = list.filter((p) => (p.lote || p.alta || '') === l), ge = g.filter(enviado).length, shut = u.col[l];
         return `<section class="pr-g" style="--gc:${A.palette[gi % 7]}"><button class="pr-gh" data-col="${esc(l)}" aria-expanded="${!shut}"><i class="car ${shut ? '' : 'open'}">${A.icon('chev')}</i><b>${l ? 'Lote del ' + esc(A.fmt.date(l)) : 'Sin lote'}</b><span class="c">${g.length}</span><span class="grow"></span><span class="pr-pg"><i style="width:${g.length ? Math.round((ge / g.length) * 100) : 0}%"></i></span><span class="small muted num">${ge} de ${g.length} enviados</span></button>
