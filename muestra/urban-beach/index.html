@@ -5,91 +5,87 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Menú Urban Beach</title>
-<meta name="claude:search" content="Muestra de menú digital para Urban Beach, alitas y mariscos. Se eligen platillos, tamaños y bebidas, y el pedido se arma para enviarlo por WhatsApp. Comida sobre fondo claro de playa y bebidas sobre azul de noche.">
-<meta name="theme-color" content="#bfeaff">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,500;0,700;1,800&display=swap">
+<meta name="claude:search" content="Muestra de menú digital para Urban Beach, alitas y mariscos. Se eligen platillos, tamaños y bebidas, y el pedido se arma para enviarlo por WhatsApp. Tarjetas de vidrio sobre fondo claro, con los platillos flotando.">
+<meta name="theme-color" content="#cfeef3">
 <style>
-:root{color-scheme:light;--ink:#0b1f4b;--mut:#51618a;--or:#d94800;--orb:#ff6a13;--sky:#bfeaff;--card:#fff;--line:#dbe6f2;--pic:linear-gradient(#e2f5ff,#c5eaff);--bg:#f7fbff}
-.noche{--ink:#f4f8ff;--mut:#b3c3e6;--or:#ff9a57;--card:#142d63;--line:#29447f;--pic:linear-gradient(#1d3d80,#11285a);--bg:#0a1a40;background:var(--bg);color:var(--ink)}
-*{box-sizing:border-box;margin:0;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:78px}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+:root{color-scheme:light;--ink:#1d1611;--mut:#66605a;--a:#0a7c96;--g1:#cfeef3;--g2:#bfe1f0;--g3:#e7f3d3;--glass:rgba(255,255,255,.62);--edge:rgba(255,255,255,.85);--segc:rgba(214,240,245,.85)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%;background:#f3f8f6;scroll-padding-top:74px}
+body{font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 60% at 100% 0%,var(--g1),transparent 60%),radial-gradient(90% 50% at 0% 35%,var(--g2),transparent 65%),radial-gradient(110% 60% at 100% 100%,var(--g3),transparent 60%),#f6faf8}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--orb);outline-offset:2px}
-h1,h2,.pr{font-family:Kanit,"Arial Narrow",sans-serif}
-.w{max-width:1080px;margin:0 auto;padding:0 16px}
-.demo{background:#0b1f4b;color:#fff;font-size:14px}
-.demo .w{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:8px}
-.demo a{flex:none;color:#0b1f4b;background:#fff;border-radius:99px;padding:9px 15px;font-weight:700;text-decoration:none}
-header{background:linear-gradient(#bfeaff,#e4f6ff 75%,var(--bg));overflow:hidden}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:8px;padding-top:20px}
-.hero .logo{width:min(250px,100%);display:block}
-h1{font-size:clamp(25px,6.6vw,50px);font-style:italic;font-weight:800;line-height:1.05;margin:14px 0 18px;text-wrap:balance}
-.hero>img{width:100%;max-height:390px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 18px 16px rgba(11,31,75,.28))}
-.dir{color:var(--mut);padding:14px 0 0;display:flex;gap:6px 18px;flex-wrap:wrap}.dir a{color:var(--ink);font-weight:600;padding:6px 0}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 12px;padding:4px;border-radius:99px;background:#dcecf9;max-width:480px}
-.seg button{padding:11px 4px;border-radius:99px;font-weight:600}
-.seg [aria-pressed=true]{background:#fff;box-shadow:0 3px 10px -4px rgba(11,31,75,.4)}
-nav{position:sticky;top:0;z-index:6;background:rgba(247,251,255,.94);border-bottom:1px solid #dbe6f2}
-nav div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;position:relative}
-nav div::-webkit-scrollbar{display:none}
-nav a{flex:none;color:#0b1f4b;text-decoration:none;font-weight:600;font-size:15px;padding:11px 15px;border-radius:99px}
-nav a.on{background:#0b1f4b;color:#fff}
-section{padding-top:30px}
-h2{font-size:30px;font-style:italic;font-weight:800;line-height:1.1}
-.nota{color:var(--mut);margin-top:3px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-top:14px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-align:left;display:flex;flex-direction:column;position:relative;padding:0}
-.c .p{height:156px;background:var(--pic);display:block;padding:12px 10px 0;width:100%}
-.c .p img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 6px 6px rgba(11,31,75,.25))}
-.c.f{grid-column:1/-1}.c.f .p{padding:0;height:auto;aspect-ratio:2/1;max-height:340px}.c.f .p img{object-fit:cover;object-position:center;filter:none}
-.c.u{grid-column:1/-1;flex-direction:row;max-width:520px}.c.u .p{width:46%;flex:none;height:150px}.c.u .b{justify-content:center}.c.u .pr{margin-top:0}
-.c .b{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1;width:100%}
-.c b,.r b{font-weight:650;font-size:17px;line-height:1.2;display:block}
+a{color:inherit}:focus-visible{outline:3px solid var(--a);outline-offset:3px;border-radius:12px}
+.w{max-width:560px;margin:0 auto;padding:0 18px}
+.vid,.c,.l{background:var(--glass);border:1px solid var(--edge);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 22px 40px -26px rgba(10,60,80,.4)}
+.demo{display:flex;align-items:center;gap:10px;margin-top:12px;padding:9px 9px 9px 14px;border-radius:18px;font-size:14px;line-height:1.3;color:var(--mut)}
+.demo span{flex:1}.demo a{flex:none;background:var(--ink);color:#fff;font-weight:600;padding:10px 14px;border-radius:99px;text-decoration:none}
+header{padding-top:22px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.logo{width:min(200px,58vw);display:block}
+.acts{display:flex;gap:4px;padding:6px;border-radius:99px;background:var(--segc);flex:none}
+.acts a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.acts svg{width:22px;height:22px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dir{color:var(--mut);font-size:15px;margin-top:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;padding:5px;border-radius:99px;background:var(--segc);border:1px solid var(--edge)}
+.seg button{padding:12px 4px;font-weight:600;font-size:16px;border-radius:99px;transition:background .25s}
+.seg [aria-pressed=true]{background:#fff;box-shadow:0 6px 16px -8px rgba(10,60,80,.45)}
+nav{position:sticky;top:0;z-index:6;margin-top:14px;background:rgba(232,246,248,.82);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.7)}
+nav div.w{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:10px;position:relative}nav div::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;padding:11px 15px;border-radius:99px;font-size:15px;font-weight:600;background:rgba(255,255,255,.6);border:1px solid var(--edge)}
+nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{padding-top:28px}
+h2{font-size:29px;letter-spacing:-.025em;font-weight:800;line-height:1.1;padding:0 4px}
+.nota{color:var(--mut);padding:2px 4px 0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:62px 14px;margin-top:58px}
+.c{position:relative;border-radius:30px;padding:104px 16px 16px;text-align:left;min-height:206px;display:flex;flex-direction:column}
+.c .p{position:absolute;left:6%;right:6%;top:-46px;height:142px;pointer-events:none}
+.c .p img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 14px 12px rgba(20,40,50,.3)) drop-shadow(0 3px 3px rgba(20,40,50,.16));transition:transform .5s cubic-bezier(.25,1.4,.5,1)}
+.p img:is([src*=caguama],[src*=tiburon],[src*=botana],[src*=michelada],[src*=ostiones],[src*=tostada]){-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+.c:hover .p img{transform:translateY(-4px) rotate(-3deg)}
+.c .b{display:flex;flex-direction:column;flex:1}.c .pr{margin-top:auto;padding-top:8px}
+.c.u,.c.g3{grid-column:1/-1;min-height:128px;padding:20px 18px 20px 172px}.c.u .p,.c.g3 .p{left:12px;right:auto;width:148px;top:-22px;height:calc(100% + 30px)}.c.u .b,.c.g3 .b{justify-content:center}.c.u .pr,.c.g3 .pr{margin-top:0}
+.g:has(.u){margin-top:38px}
+.c.f{grid-column:1/-1;padding:0;overflow:hidden}.g:has(.f){margin-top:14px}
+.c.f .p{position:static;height:auto;aspect-ratio:2/1;display:block}.c.f .p img{object-fit:cover;filter:none}.c.f:hover .p img{transform:none}.c.f .b{padding:14px 18px 18px}
+.c b,.r b{font-weight:700;font-size:18px;letter-spacing:-.015em;line-height:1.18;display:block}
+.r b{font-size:17px;font-weight:600}
 small{font-size:14px;color:var(--mut);display:block;line-height:1.3;margin-top:3px}
-.pr{font-weight:700;font-size:19px;color:var(--or);white-space:nowrap}
-.c .pr{margin-top:auto;padding-top:8px}
-.q{background:var(--orb);color:#0b1f4b;font-weight:800;border-radius:99px;min-width:28px;height:28px;display:grid;place-items:center;padding:0 8px}
-.q:empty{display:none}.c .q{position:absolute;top:10px;right:10px}
-.l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:36px;margin-top:8px}
-.r{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 0;min-height:56px;border-bottom:1px solid var(--line);width:100%}
-.r>span:first-child{flex:1}
-.ola{display:block;width:100%;height:46px;margin-top:44px;background:var(--bg)}
-.noche{padding-bottom:140px}
-footer{color:var(--mut);padding-top:40px;font-size:14px}footer a{color:var(--ink)}
-.dock{position:fixed;inset:auto 0 0;z-index:9;padding:0 14px calc(14px + env(safe-area-inset-bottom));transform:translateY(130%);visibility:hidden;transition:transform .3s,visibility .3s}
+.pr{font-size:17px;font-weight:600;color:var(--a);white-space:nowrap;font-variant-numeric:tabular-nums}
+.q{min-width:30px;height:30px;padding:0 9px;border-radius:99px;background:var(--a);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}.q:empty{display:none}
+.c .q{position:absolute;top:12px;right:12px}
+.l{margin-top:16px;border-radius:26px;padding:4px 18px}
+.r{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 0;min-height:56px;width:100%;border-top:1px solid rgba(10,60,80,.1)}.r:first-child{border:0}.r>span:first-child{flex:1}
+footer{text-align:center;font-size:14px;color:var(--mut);padding:36px 10px 130px}
+.dock{position:fixed;inset:auto 0 0;z-index:9;padding:0 14px calc(14px + env(safe-area-inset-bottom));transform:translateY(140%);visibility:hidden;transition:transform .5s cubic-bezier(.25,1.3,.5,1),visibility .4s}
 .dock.on{transform:none;visibility:visible}
-.dock button,.go{width:100%;background:var(--orb);color:#0b1f4b;border-radius:99px;padding:16px 22px;font-weight:750;font-size:17px;display:flex;justify-content:space-between;text-decoration:none}
-.dock button{max-width:520px;margin:auto;box-shadow:0 12px 26px -8px rgba(0,0,0,.5)}
-dialog{border:0;padding:0;margin:auto auto 0;width:min(540px,100%);max-width:100%;max-height:90dvh;border-radius:28px 28px 0 0;background:#fff;color:var(--ink);overflow:auto}
-dialog::backdrop{background:rgba(5,14,38,.6)}
-.s{padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
-.s .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
-.x{flex:none;width:44px;height:44px;border-radius:50%;background:#eaf3fb;font-size:22px;line-height:1}
-fieldset{border:0;padding:0;margin-top:18px}legend{font-weight:700;margin-bottom:4px}
-.o{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #dbe6f2;cursor:pointer}
-.o input{width:22px;height:22px;accent-color:#d94800;flex:none}.o span{flex:1}
-.st,.st button{flex:none}.st{display:flex;align-items:center;gap:4px}.st button{width:44px;height:44px;border-radius:50%;background:#eaf3fb;font-size:22px}.st em{font-style:normal;font-weight:700;min-width:26px;text-align:center}
+.dock button,.go{width:100%;background:var(--a);color:#fff;border-radius:99px;padding:17px 22px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;text-decoration:none;box-shadow:0 12px 24px -12px var(--a)}
+.dock button{max-width:520px;margin:auto}
+dialog{border:0;margin:auto auto 0;width:min(540px,100%);max-width:100%;max-height:90dvh;border-radius:32px 32px 0 0;background:#f8fcfc;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(5,35,45,.4)}
+.s{padding:22px 20px calc(20px + env(safe-area-inset-bottom))}.s h2,.s .nota{padding-inline:0}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.x,.st button{flex:none;width:44px;height:44px;border-radius:50%;background:#e2f1f4;font-size:22px;line-height:1}
+fieldset{border:0;margin-top:18px}legend{font-weight:700;margin-bottom:4px}
+.o{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(10,60,80,.1);cursor:pointer}.o input{width:22px;height:22px;accent-color:var(--a);flex:none}.o span{flex:1}
+.st{display:flex;align-items:center;gap:4px;flex:none}.st em{font-style:normal;font-weight:700;min-width:26px;text-align:center}
 .pie{display:flex;gap:12px;align-items:center;margin-top:20px}
-.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #dbe6f2}.li>div:first-child{flex:1}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(10,60,80,.1)}.li>div:first-child{flex:1}
 .tot{display:flex;justify-content:space-between;padding:16px 0;font-weight:800;font-size:21px}
-label.t{display:block;font-weight:600;margin:12px 0 5px}
-.t+input,.t+textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #b9c9dd;border-radius:14px;background:#fff;color:inherit}
-.wa{background:#1fa855;color:#06220f;justify-content:center;margin-top:18px}
-@media(min-width:760px){.g{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.c .p{height:200px}.c.u .p{height:170px}.c.f{grid-column:span 2}.hero{grid-template-columns:1fr 1fr}dialog{margin:auto;border-radius:28px}}
+label.t{display:block;font-size:15px;font-weight:600;color:var(--mut);margin:12px 0 6px}
+.t+input,.t+textarea{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1px solid rgba(0,0,0,.12);border-radius:18px;background:#fff;color:inherit}
+.wa{background:#137a3b;justify-content:center;margin-top:18px;box-shadow:none}
+@media(min-width:760px){dialog{margin:auto;border-radius:32px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="demo"><div class="w"><span>Muestra del menú digital para Urban Beach</span><a id="quiero" target="_blank" rel="noopener">La quiero</a></div></div>
-<header><div class="w hero"><div><img class="logo" src="img/logo.webp" alt="Urban Beach, alitas y mariscos"><h1>De día lo mejor del mar, de noche las mejores vibras</h1></div><img src="img/tostada.webp" alt="Tostada Urban con camarón, pulpo y aguacate"></div></header>
-<div class="w"><p class="dir"><span>Plaza Al Viento, Tesistán, Jal. Frente al Coto Al Viento 2</span><a href="https://www.google.com/maps/search/?api=1&query=Urban%20Beach%20Plaza%20Al%20Viento%20Tesist%C3%A1n%20Jalisco" target="_blank" rel="noopener">Cómo llegar</a><a href="tel:+525664125586">56 6412 5586</a></p>
+<div class="w"><div class="demo vid"><span>Muestra del menú digital para Urban Beach</span><a id="quiero" target="_blank" rel="noopener">La quiero</a></div>
+<header><div><h1>Urban Beach</h1><img class="logo" src="img/logo.webp" alt="Urban Beach, alitas y mariscos"></div><div class="acts"><a href="https://www.google.com/maps/search/?api=1&query=Urban%20Beach%20Plaza%20Al%20Viento%20Tesist%C3%A1n%20Jalisco" target="_blank" rel="noopener" aria-label="Cómo llegar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a><a href="tel:+525664125586" aria-label="Llamar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></a></div></header>
+<p class="dir">Plaza Al Viento, Tesistán, Jal. Frente al Coto Al Viento 2</p>
 <div class="seg" role="group" aria-label="Cómo quieres tu pedido"><button aria-pressed="true">Aquí</button><button aria-pressed="false">Para llevar</button><button aria-pressed="false">Domicilio</button></div></div>
 <nav aria-label="Secciones del menú"><div class="w" id="nav"></div></nav>
 <main><div class="w" id="dia"></div>
-<svg class="ola" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16C150-6 300-4 450 14s300 22 450 4 200-20 300-8V46H0Z" fill="#1fb4ee"/><path d="M0 28C150 8 300 8 450 26s300 20 450 4 200-16 300-6V46H0Z" fill="#0a1a40"/></svg>
-<div class="noche"><div class="w"><div id="noche"></div><footer>Urban Beach, alitas y mariscos. Plaza Al Viento, Tesistán, Jal. Servicio a domicilio por WhatsApp: <a href="https://wa.me/525664125586" target="_blank" rel="noopener">56 6412 5586</a></footer></div></div></main>
+<div class="w"><div id="noche"></div><footer>Urban Beach, alitas y mariscos. Plaza Al Viento, Tesistán, Jal. Servicio a domicilio por WhatsApp: <a href="https://wa.me/525664125586" target="_blank" rel="noopener">56 6412 5586</a></footer></div></main>
 <div class="dock" id="dock"><button><span id="dn"></span><span id="dt"></span></button></div>
 <dialog id="op" aria-labelledby="oh"><form class="s" method="dialog"><div class="top"><div><h2 id="oh"></h2><p class="nota" id="od"></p></div><button class="x" value="no" formnovalidate aria-label="Cerrar">×</button></div><div id="of"></div><div class="pie"><div class="st"><button type="button" data-n="-1" aria-label="Quitar uno">−</button><em id="on">1</em><button type="button" data-n="1" aria-label="Agregar uno">+</button></div><button class="go" type="button" id="add"><span>Agregar</span><span id="ot"></span></button></div></form></dialog>
 <dialog id="pe" aria-labelledby="ph"><div class="s"><div class="top"><div><h2 id="ph">Tu pedido</h2><p class="nota" id="pm"></p></div><button class="x" id="px" aria-label="Cerrar">×</button></div><div id="pl"></div><p class="tot"><span>Total</span><span id="pt"></span></p>
@@ -140,7 +136,7 @@ const precio=x=>x.a?'<small>Pregunta por WhatsApp</small>':`<span class="pr">${x
 const pinta=(L,k)=>L.map(([c,t,xs],s)=>{xs.forEach(x=>{x.id=IT.push(x)-1;x.cat=c});
  const tag=x=>x.a?`a href="https://wa.me/525664125586?text=${encodeURIComponent('Hola, ¿tienen '+x.n.toLowerCase()+' hoy? ¿Qué precio tiene?')}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"`:`button data-id="${x.id}"`,fin=x=>x.a?'a':'button',tx=x=>`<b>${esc(x.n)}</b>${x.d?`<small>${esc(x.d)}</small>`:''}`;
  const a=xs.filter(x=>x.i),b=xs.filter(x=>!x.i);
- return`<section id="${k+s}"><h2>${esc(t&&/ y |Urban|sin/.test(t)&&c!=='Zarandeados'?t:c)}</h2>${t&&!(/ y |Urban|sin/.test(t)&&c!=='Zarandeados')?`<p class="nota">${esc(t)}</p>`:''}${a.length?`<div class="g">${a.map(x=>`<button class="c${x.f?' f':a.length===1?' u':''}" data-id="${x.id}"><span class="p"><img src="img/${x.i}.webp" alt="" loading="lazy"></span><span class="b">${tx(x)}${precio(x)}</span><span class="q"></span></button>`).join('')}</div>`:''}${b.length?`<div class="l">${b.map(x=>`<${tag(x)} class="r"><span>${tx(x)}</span><span class="q"></span>${precio(x)}</${fin(x)}>`).join('')}</div>`:''}</section>`}).join('');
+ return`<section id="${k+s}"><h2>${esc(t&&/ y |Urban|sin/.test(t)&&c!=='Zarandeados'?t:c)}</h2>${t&&!(/ y |Urban|sin/.test(t)&&c!=='Zarandeados')?`<p class="nota">${esc(t)}</p>`:''}${a.length?`<div class="g">${a.map((x,i)=>`<button class="c${x.f?' f':a.length===1?' u':a.length%2&&i===a.length-1?' g3':''}" data-id="${x.id}"><span class="p"><img src="img/${x.i}.webp" alt="" loading="lazy"></span><span class="b">${tx(x)}${precio(x)}</span><span class="q"></span></button>`).join('')}</div>`:''}${b.length?`<div class="l">${b.map(x=>`<${tag(x)} class="r"><span>${tx(x)}</span><span class="q"></span>${precio(x)}</${fin(x)}>`).join('')}</div>`:''}</section>`}).join('');
 $('#dia').innerHTML=pinta(DIA,'d');$('#noche').innerHTML=pinta(NOCHE,'n');
 $('#nav').innerHTML=[[DIA,'d'],[NOCHE,'n']].flatMap(([L,k])=>L.map((c,i)=>`<a href="#${k+i}">${esc(c[0])}</a>`)).join('');
 $('#quiero').href='https://wa.me/523311483148?text='+encodeURIComponent('Hola Alan, vi la muestra del menú digital de Urban Beach y me interesa.');
