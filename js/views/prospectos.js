@@ -20,7 +20,7 @@
         ...(iva ? [] : ['Los precios no incluyen IVA.']),
         'Lo que no aparece en esta cotización no está incluido y se cotiza aparte.'] },
   };
-  const RENOVACION = 2500, ANTICIPO = 50, ENTREGA = 14, VIGENCIA = 15, RONDAS = 2;
+  const ANTICIPO = 50, ENTREGA = 14, VIGENCIA = 15, RONDAS = 2;
   const pesos = (n) => '$' + Number(n).toLocaleString('es-MX');
   const precioDe = (x) => pesos(x.p) + (x.mes ? ' + ' + pesos(x.mes) + '/mes' : '');
   const PAQ = [['', 'Por definir', 0], ...Object.keys(PROD).map((k) => [k, PROD[k].n + ' ' + precioDe(PROD[k]), PROD[k].p])];
@@ -207,7 +207,7 @@
     `Se paga ${ANTICIPO}% para empezar y ${100 - ANTICIPO}% al terminar, antes de publicar.`,
     `Se entrega en ${ENTREGA} días a partir del anticipo y de recibir su información completa: fotos, textos y precios.`,
     `Incluye ${RONDAS} rondas de cambios antes de publicar. Después, cada cambio se cobra aparte.`,
-    `El precio cubre el primer año en línea. Para seguir en línea, son ${pesos(RENOVACION)} por año${iva ? ' más IVA' : ''}.`,
+    'Es un solo precio y cubre completo lo que aparece en esta cotización.',
     ...(iva ? [] : ['El precio no incluye IVA.']),
     'Lo que no aparece en esta cotización no está incluido y se cotiza aparte.'];
   const mesDe = (x, iva) => `Mensualidad: ${pesos(x.mes)}${iva ? ' más IVA' : ''} hasta 15 personas, a partir de la entrega.`;
