@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Menú Urban Beach</title>
+<meta name="claude:search" content="Muestra de menú digital para Urban Beach, alitas y mariscos. Se eligen platillos, tamaños y bebidas, y el pedido se arma para enviarlo por WhatsApp. Comida sobre fondo claro de playa y bebidas sobre azul de noche.">
+<meta name="theme-color" content="#bfeaff">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,500;0,700;1,800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0b1f4b;--mut:#51618a;--or:#d94800;--orb:#ff6a13;--sky:#bfeaff;--card:#fff;--line:#dbe6f2;--pic:linear-gradient(#e2f5ff,#c5eaff);--bg:#f7fbff}
+.noche{--ink:#f4f8ff;--mut:#b3c3e6;--or:#ff9a57;--card:#142d63;--line:#29447f;--pic:linear-gradient(#1d3d80,#11285a);--bg:#0a1a40;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:78px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--orb);outline-offset:2px}
+h1,h2,.pr{font-family:Kanit,"Arial Narrow",sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:0 16px}
+.demo{background:#0b1f4b;color:#fff;font-size:14px}
+.demo .w{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:8px}
+.demo a{flex:none;color:#0b1f4b;background:#fff;border-radius:99px;padding:9px 15px;font-weight:700;text-decoration:none}
+header{background:linear-gradient(#bfeaff,#e4f6ff 75%,var(--bg));overflow:hidden}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:8px;padding-top:20px}
+.hero .logo{width:min(250px,100%);display:block}
+h1{font-size:clamp(25px,6.6vw,50px);font-style:italic;font-weight:800;line-height:1.05;margin:14px 0 18px;text-wrap:balance}
+.hero>img{width:100%;max-height:390px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 18px 16px rgba(11,31,75,.28))}
+.dir{color:var(--mut);padding:14px 0 0;display:flex;gap:6px 18px;flex-wrap:wrap}.dir a{color:var(--ink);font-weight:600;padding:6px 0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 12px;padding:4px;border-radius:99px;background:#dcecf9;max-width:480px}
+.seg button{padding:11px 4px;border-radius:99px;font-weight:600}
+.seg [aria-pressed=true]{background:#fff;box-shadow:0 3px 10px -4px rgba(11,31,75,.4)}
+nav{position:sticky;top:0;z-index:6;background:rgba(247,251,255,.94);border-bottom:1px solid #dbe6f2}
+nav div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;position:relative}
+nav div::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#0b1f4b;text-decoration:none;font-weight:600;font-size:15px;padding:11px 15px;border-radius:99px}
+nav a.on{background:#0b1f4b;color:#fff}
+section{padding-top:30px}
+h2{font-size:30px;font-style:italic;font-weight:800;line-height:1.1}
+.nota{color:var(--mut);margin-top:3px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-top:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-align:left;display:flex;flex-direction:column;position:relative;padding:0}
+.c .p{height:156px;background:var(--pic);display:block;padding:12px 10px 0;width:100%}
+.c .p img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 6px 6px rgba(11,31,75,.25))}
+.c.f{grid-column:1/-1}.c.f .p{padding:0;height:auto;aspect-ratio:2/1;max-height:340px}.c.f .p img{object-fit:cover;object-position:center;filter:none}
+.c.u{grid-column:1/-1;flex-direction:row;max-width:520px}.c.u .p{width:46%;flex:none;height:150px}.c.u .b{justify-content:center}.c.u .pr{margin-top:0}
+.c .b{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1;width:100%}
+.c b,.r b{font-weight:650;font-size:17px;line-height:1.2;display:block}
+small{font-size:14px;color:var(--mut);display:block;line-height:1.3;margin-top:3px}
+.pr{font-weight:700;font-size:19px;color:var(--or);white-space:nowrap}
+.c .pr{margin-top:auto;padding-top:8px}
+.q{background:var(--orb);color:#0b1f4b;font-weight:800;border-radius:99px;min-width:28px;height:28px;display:grid;place-items:center;padding:0 8px}
+.q:empty{display:none}.c .q{position:absolute;top:10px;right:10px}
+.l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:36px;margin-top:8px}
+.r{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 0;min-height:56px;border-bottom:1px solid var(--line);width:100%}
+.r>span:first-child{flex:1}
+.ola{display:block;width:100%;height:46px;margin-top:44px;background:var(--bg)}
+.noche{padding-bottom:140px}
+footer{color:var(--mut);padding-top:40px;font-size:14px}footer a{color:var(--ink)}
+.dock{position:fixed;inset:auto 0 0;z-index:9;padding:0 14px calc(14px + env(safe-area-inset-bottom));transform:translateY(130%);visibility:hidden;transition:transform .3s,visibility .3s}
+.dock.on{transform:none;visibility:visible}
+.dock button,.go{width:100%;background:var(--orb);color:#0b1f4b;border-radius:99px;padding:16px 22px;font-weight:750;font-size:17px;display:flex;justify-content:space-between;text-decoration:none}
+.dock button{max-width:520px;margin:auto;box-shadow:0 12px 26px -8px rgba(0,0,0,.5)}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(540px,100%);max-width:100%;max-height:90dvh;border-radius:28px 28px 0 0;background:#fff;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(5,14,38,.6)}
+.s{padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
+.s .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.x{flex:none;width:44px;height:44px;border-radius:50%;background:#eaf3fb;font-size:22px;line-height:1}
+fieldset{border:0;padding:0;margin-top:18px}legend{font-weight:700;margin-bottom:4px}
+.o{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #dbe6f2;cursor:pointer}
+.o input{width:22px;height:22px;accent-color:#d94800;flex:none}.o span{flex:1}
+.st,.st button{flex:none}.st{display:flex;align-items:center;gap:4px}.st button{width:44px;height:44px;border-radius:50%;background:#eaf3fb;font-size:22px}.st em{font-style:normal;font-weight:700;min-width:26px;text-align:center}
+.pie{display:flex;gap:12px;align-items:center;margin-top:20px}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #dbe6f2}.li>div:first-child{flex:1}
+.tot{display:flex;justify-content:space-between;padding:16px 0;font-weight:800;font-size:21px}
+label.t{display:block;font-weight:600;margin:12px 0 5px}
+.t+input,.t+textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #b9c9dd;border-radius:14px;background:#fff;color:inherit}
+.wa{background:#1fa855;color:#06220f;justify-content:center;margin-top:18px}
+@media(min-width:760px){.g{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.c .p{height:200px}.c.u .p{height:170px}.c.f{grid-column:span 2}.hero{grid-template-columns:1fr 1fr}dialog{margin:auto;border-radius:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="w"><span>Muestra del menú digital para Urban Beach</span><a id="quiero" target="_blank" rel="noopener">La quiero</a></div></div>
+<header><div class="w hero"><div><img class="logo" src="img/logo.webp" alt="Urban Beach, alitas y mariscos"><h1>De día lo mejor del mar, de noche las mejores vibras</h1></div><img src="img/tostada.webp" alt="Tostada Urban con camarón, pulpo y aguacate"></div></header>
+<div class="w"><p class="dir"><span>Plaza Al Viento, Tesistán, Jal. Frente al Coto Al Viento 2</span><a href="https://www.google.com/maps/search/?api=1&query=Urban%20Beach%20Plaza%20Al%20Viento%20Tesist%C3%A1n%20Jalisco" target="_blank" rel="noopener">Cómo llegar</a><a href="tel:+525664125586">56 6412 5586</a></p>
+<div class="seg" role="group" aria-label="Cómo quieres tu pedido"><button aria-pressed="true">Aquí</button><button aria-pressed="false">Para llevar</button><button aria-pressed="false">Domicilio</button></div></div>
+<nav aria-label="Secciones del menú"><div class="w" id="nav"></div></nav>
+<main><div class="w" id="dia"></div>
+<svg class="ola" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16C150-6 300-4 450 14s300 22 450 4 200-20 300-8V46H0Z" fill="#1fb4ee"/><path d="M0 28C150 8 300 8 450 26s300 20 450 4 200-16 300-6V46H0Z" fill="#0a1a40"/></svg>
+<div class="noche"><div class="w"><div id="noche"></div><footer>Urban Beach, alitas y mariscos. Plaza Al Viento, Tesistán, Jal. Servicio a domicilio por WhatsApp: <a href="https://wa.me/525664125586" target="_blank" rel="noopener">56 6412 5586</a></footer></div></div></main>
+<div class="dock" id="dock"><button><span id="dn"></span><span id="dt"></span></button></div>
+<dialog id="op" aria-labelledby="oh"><form class="s" method="dialog"><div class="top"><div><h2 id="oh"></h2><p class="nota" id="od"></p></div><button class="x" value="no" formnovalidate aria-label="Cerrar">×</button></div><div id="of"></div><div class="pie"><div class="st"><button type="button" data-n="-1" aria-label="Quitar uno">−</button><em id="on">1</em><button type="button" data-n="1" aria-label="Agregar uno">+</button></div><button class="go" type="button" id="add"><span>Agregar</span><span id="ot"></span></button></div></form></dialog>
+<dialog id="pe" aria-labelledby="ph"><div class="s"><div class="top"><div><h2 id="ph">Tu pedido</h2><p class="nota" id="pm"></p></div><button class="x" id="px" aria-label="Cerrar">×</button></div><div id="pl"></div><p class="tot"><span>Total</span><span id="pt"></span></p>
+<label class="t" for="cn">Tu nombre</label><input id="cn" autocomplete="name"><div id="dw" hidden><label class="t" for="cd">Dirección de entrega</label><input id="cd" autocomplete="street-address"></div><label class="t" for="co">Nota para la cocina</label><textarea id="co" rows="2"></textarea><a class="go wa" id="wa" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a></div></dialog>
+<script>{
+// Para cambiar un precio o platillo, edita solo esta lista.
+// {n:nombre, d:descripción, p:precio, t:tamaños [[nombre,precio]], e:elecciones [[título,[opciones]]], x:extras [[nombre,precio]], i:foto, f:foto ancha, a:sin precio}
+const TRES=['Verde','Rojo','Negro'],CUATRO=[...TRES,'Tatemado'],MED=(a,b)=>[['Media docena',a],['Docena',b]],MG=(a,b)=>[['Mediano',a],['Grande',b]];
+const XC=[['Camarones empanizados',80],['Almeja reina',99],['Ostiones (6 piezas)',90],['Cecina (50 g)',95]];
+const DIA=[
+['Charolas','Para compartir',[
+ {n:'Charola Urban',d:'De 5 a 6 personas. Ceviche de pescado, ceviche de camarón y 2 aguachiles a elegir.',i:'charola_cerveza',f:1,t:[['Sin cerveza',599],['Con 6 cervezas preparadas con camarón',799]],e:[['Primer aguachile',CUATRO],['Segundo aguachile',CUATRO]],x:XC},
+ {n:'Charola Beach',d:'De 4 a 5 personas. Aguachile a elegir, camarón cocido, pulpo, atún y fruta de temporada.',p:499,e:[['Aguachile',CUATRO]],x:XC}]],
+['Aguachiles','',[
+ {n:'Aguachile',d:'Verde, rojo, negro o tatemado',p:219,i:'aguachile',e:[['Salsa',CUATRO]]},{n:'Torre de camarón',p:249,i:'torre'}]],
+['Cócteles','Mediano o grande',[
+ {n:'Cóctel de camarón',t:MG(155,179),i:'coctel'},{n:'Cóctel de pulpo',t:MG(199,249)},{n:'Cóctel campechano',d:'Camarón, pulpo y ostión',t:MG(179,199)}]],
+['Tostadas','',[
+ {n:'Tostada Urban',p:169,i:'tostada'},{n:'Ceviche de pescado',p:45},{n:'Ceviche de camarón',p:59},{n:'Camarón cocido',p:85},{n:'Aguachile',d:'Verde, rojo o negro',p:90,e:[['Salsa',TRES]]},{n:'Atún',p:90},{n:'Camarón seco',p:119},{n:'Callo de hacha',d:'Sujeto a disponibilidad',a:1}]],
+['Ostiones','Ostiones y conchas',[
+ {n:'Ostiones naturales',t:MED(90,160),i:'ostiones'},{n:'Ostiones zarandeados',t:MED(110,190)},{n:'Pata de mula',d:'Media docena',p:75},{n:'Almeja reina',p:110}]],
+['Zarandeados','Con arroz, ensalada y tortillas',[
+ {n:'Pulpo zarandeado',d:'Orden',p:320,i:'pulpo'},{n:'Pescado zarandeado',t:[['½ kg',225],['1 kg',395]]},{n:'Camarones zarandeados',t:[['Orden',250],['½ kg',300],['1 kg',520]]}]],
+['Camarones','Camarones y filete',[
+ {n:'Camarones al gusto',d:'A la diabla, mojo de ajo, mantequilla, ajillo o empanizados',p:195,i:'camarones',e:[['Preparación',['A la diabla','Al mojo de ajo','A la mantequilla','Al ajillo','Empanizados']]]},{n:'Camarones al coco',p:270},{n:'Camarones Urban',d:'Rellenos de queso Philadelphia y envueltos en tocino',p:270},{n:'Filete de pescado',d:'A la plancha, empanizado o al ajillo',p:189,e:[['Preparación',['A la plancha','Empanizado','Al ajillo']]]}]],
+['Tacos','',[
+ {n:'Taco Gobernador',p:55,i:'taco'},{n:'Quesitaco de camarón',p:110},{n:'Taco de camarón capeado',p:55},{n:'Taco de pescado capeado',p:45},{n:'Taco paseado',d:'De frijoles',t:[['Sin queso',25],['Con queso',30]]}]],
+['Botanas','',[
+ {n:'Chicharrón de pescado',p:99,i:'botana'},{n:'Balazos',p:35,i:'balazos'},{n:'Tostitos con aguachile',d:'Verde, rojo o negro, 250 g',p:220,e:[['Salsa',TRES]]},{n:'Tostitos con ceviche de camarón',d:'250 g',p:220},{n:'Tostitos con ceviche de pescado',d:'250 g',p:195},{n:'Cecina',p:150},{n:'Camarón cocido, aguachile curtido y pulpo',p:250}]],
+['Kids','Urban Kids',[
+ {n:'Mini hamburguesita',d:'Con papas a la francesa',p:105,i:'kids'},{n:'Nuggets de pollo',d:'8 piezas, con arroz',p:109}]],
+['Postres','',[
+ {n:'Cheesecake',d:'De frutos rojos',p:85,i:'cheesecake'},{n:'Churros con lechera',p:85,i:'churros'},{n:'Helados Le Cascarie',p:115,i:'helado'}]],
+['Extras','',[{n:'Orden de arroz',p:35},{n:'Orden de guacamole',p:55}]]];
+const NOCHE=[
+['Micheladas','Micheladas y cantaritos',[
+ {n:'Michelada Urban Beach',p:130,i:'michelada'},{n:'Caguama Miller preparada',d:'Escarchada, con 2 camarones y preparada de michelada',p:120,i:'caguama'},{n:'Cantarito',p:119,i:'cantarito'},{n:'Tiburón',p:65,i:'tiburon'},{n:'Michelada',p:95},{n:'Vaso michelado',p:20},{n:'Rusa',p:95}]],
+['Cubetas','',[
+ {n:'Cubeta de cuartitos',d:'10 Tecate',p:269,i:'cubeta'},{n:'Cubeta',d:'10 cervezas Tecate, Corona o nacional',p:329},{n:'Media cubeta de cuartitos',d:'5 cervezas Tecate, Corona o nacional',p:145},{n:'Media cubeta',d:'5 cervezas Tecate, Corona o nacional',p:199}]],
+['Cervezas','',[...[['Tecate Roja',45],['Tecate Light',45],['Tecate Negra',45],['Tecate cuartito',28],['Indio',45],['Miller',45],['Carta Blanca',45],['XX Lager',45],['Heineken',55],['Heineken 0',55],['Amstel Ultra',49],['Modelo lata',45],['Corona media',49],['Corona cuartito',28],['Sol Clamato',45]].map(([n,p])=>({n,p})),{n:'Cerveza de barril',t:[['Tarro chico (355 ml)',39],['Tarro de 1 litro',89]]}]],
+['Coctelería','Coctelería y shots',[
+ {n:'Piña colada',p:119,i:'pina'},{n:'Carajillo',p:130},{n:'Aperol Spritz',p:130},{n:'Azulito',d:'1 litro',p:129},{n:'Mezcalitas',p:110},{n:'Shot de tequila Centenario',p:60},{n:'Shot de tequila Herradura Reposado',p:95}]],
+['Sin alcohol','Bebidas sin alcohol',[
+ {n:'Limonada',t:[['Natural',59],['Mineral',69]]},{n:'Naranjada',t:[['Natural',59],['Mineral',69]]},{n:'Aguas frescas',p:40},{n:'Refrescos',p:45},{n:'Boing',p:35},{n:'Agua natural',d:'Botella',p:25}]]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],M=n=>'$'+n.toLocaleString('es-MX'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IT=[],MODOS=['Para comer aquí','Para llevar','A domicilio'];let modo=0,cart=[],cur,cant=1;
+const precio=x=>x.a?'<small>Pregunta por WhatsApp</small>':`<span class="pr">${x.t?'Desde ':''}${M(x.t?Math.min(...x.t.map(t=>t[1])):x.p)}</span>`;
+const pinta=(L,k)=>L.map(([c,t,xs],s)=>{xs.forEach(x=>{x.id=IT.push(x)-1;x.cat=c});
+ const tag=x=>x.a?`a href="https://wa.me/525664125586?text=${encodeURIComponent('Hola, ¿tienen '+x.n.toLowerCase()+' hoy? ¿Qué precio tiene?')}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"`:`button data-id="${x.id}"`,fin=x=>x.a?'a':'button',tx=x=>`<b>${esc(x.n)}</b>${x.d?`<small>${esc(x.d)}</small>`:''}`;
+ const a=xs.filter(x=>x.i),b=xs.filter(x=>!x.i);
+ return`<section id="${k+s}"><h2>${esc(t&&/ y |Urban|sin/.test(t)&&c!=='Zarandeados'?t:c)}</h2>${t&&!(/ y |Urban|sin/.test(t)&&c!=='Zarandeados')?`<p class="nota">${esc(t)}</p>`:''}${a.length?`<div class="g">${a.map(x=>`<button class="c${x.f?' f':a.length===1?' u':''}" data-id="${x.id}"><span class="p"><img src="img/${x.i}.webp" alt="" loading="lazy"></span><span class="b">${tx(x)}${precio(x)}</span><span class="q"></span></button>`).join('')}</div>`:''}${b.length?`<div class="l">${b.map(x=>`<${tag(x)} class="r"><span>${tx(x)}</span><span class="q"></span>${precio(x)}</${fin(x)}>`).join('')}</div>`:''}</section>`}).join('');
+$('#dia').innerHTML=pinta(DIA,'d');$('#noche').innerHTML=pinta(NOCHE,'n');
+$('#nav').innerHTML=[[DIA,'d'],[NOCHE,'n']].flatMap(([L,k])=>L.map((c,i)=>`<a href="#${k+i}">${esc(c[0])}</a>`)).join('');
+$('#quiero').href='https://wa.me/523311483148?text='+encodeURIComponent('Hola Alan, vi la muestra del menú digital de Urban Beach y me interesa.');
+const total=()=>cart.reduce((a,l)=>a+l.p*l.q,0),piezas=()=>cart.reduce((a,l)=>a+l.q,0);
+function mete(x,det,p,q){const y=cart.find(l=>l.id===x.id&&l.det===det);y?y.q+=q:cart.push({id:x.id,n:(x.cat==='Tostadas'&&!/^Tostada/.test(x.n)?'Tostada: ':'')+x.n,det,p,q});ver()}
+function ver(){const n=piezas();$$('[data-id]').forEach(b=>b.querySelector('.q').textContent=cart.filter(l=>l.id==b.dataset.id).reduce((a,l)=>a+l.q,0)||'');
+ $('#dock').classList.toggle('on',n>0);$('#dn').textContent=`Ver pedido (${n})`;$('#dt').textContent=$('#pt').textContent=M(total());$('#pm').textContent=MODOS[modo];$('#dw').hidden=modo!==2;
+ $('#pl').innerHTML=cart.map((l,i)=>`<div class="li"><div><b>${esc(l.n)}</b>${l.det?`<small>${esc(l.det)}</small>`:''}<small>${M(l.p*l.q)}</small></div><div class="st"><button data-l="${i}" data-s="-1" aria-label="Quitar uno">−</button><em>${l.q}</em><button data-l="${i}" data-s="1" aria-label="Agregar uno">+</button></div></div>`).join('');
+ const v=id=>$(id).value.trim();let m=`Hola, Urban Beach. Quiero hacer un pedido:\n\n${cart.map(l=>`• ${l.q} × ${l.n}${l.det?` (${l.det})`:''}: ${M(l.p*l.q)}`).join('\n')}\n\nTotal: ${M(total())}\n${MODOS[modo]}`;
+ if(modo===2&&v('#cd'))m+='\nEntregar en: '+v('#cd');if(v('#cn'))m+='\nA nombre de: '+v('#cn');if(v('#co'))m+='\nNota: '+v('#co');$('#wa').href='https://wa.me/525664125586?text='+encodeURIComponent(m)}
+const elige=()=>{const f=[...$('#of').querySelectorAll('input:checked')];const t=cur.t?+f.find(i=>i.name==='t').dataset.p:cur.p;return{p:t+f.filter(i=>i.name==='x').reduce((a,i)=>a+ +i.dataset.p,0),det:f.map(i=>(i.dataset.g||'')+i.value).join(', ')}};
+const calc=()=>{$('#on').textContent=cant;$('#ot').textContent=M(elige().p*cant)};
+function abre(x){cur=x;cant=1;$('#oh').textContent=x.n;$('#od').textContent=x.d||'';
+ const o=(ty,nm,v,p,k,g,s)=>`<label class="o"><input type="${ty}" name="${nm}" value="${esc(v)}" data-p="${p||0}" data-g="${g||''}"${k?' checked':''}><span>${esc(v)}</span>${p?`<span class="pr" style="flex:none">${s||''}${M(p)}</span>`:''}</label>`;
+ $('#of').innerHTML=(x.t?`<fieldset><legend>Opción</legend>${x.t.map((t,i)=>o('radio','t',t[0],t[1],!i)).join('')}</fieldset>`:'')+(x.e||[]).map(([t,os],j)=>`<fieldset><legend>${t}</legend>${os.map((v,i)=>o('radio','e'+j,v,0,!i,x.e.length>1?t+': ':'')).join('')}</fieldset>`).join('')+(x.x?`<fieldset><legend>Extras</legend>${x.x.map(v=>o('checkbox','x',v[0],v[1],0,'extra: ','+')).join('')}<small>Callo de hacha: sujeto a disponibilidad, pregunta por WhatsApp.</small></fieldset>`:'');
+ calc();$('#op').showModal();$('#op').scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id],[data-n],[data-l]');if(!b){if(e.target.matches('dialog'))e.target.close();return}
+ if(b.dataset.n){cant=Math.max(1,cant+ +b.dataset.n);calc()}
+ else if(b.dataset.l){const l=cart[b.dataset.l];l.q+= +b.dataset.s;if(l.q<1)cart.splice(b.dataset.l,1);ver();if(!cart.length)$('#pe').close()}
+ else{const x=IT[b.dataset.id];x.t||x.e||x.x?abre(x):mete(x,'',x.p,1)}});
+$('#of').addEventListener('change',calc);$('#add').onclick=()=>{const r=elige();mete(cur,r.det,r.p,cant);$('#op').close()};
+$('#dock button').onclick=()=>{ver();$('#pe').showModal()};$('#px').onclick=()=>$('#pe').close();$$('#cn,#cd,#co').forEach(i=>i.addEventListener('input',ver));
+$$('.seg button').forEach((b,i,a)=>b.onclick=()=>{modo=i;a.forEach(y=>y.setAttribute('aria-pressed',y===b));ver()});
+const ls=$$('#nav a'),nv=$('#nav');const io=new IntersectionObserver(es=>es.forEach(n=>{if(!n.isIntersecting)return;ls.forEach(l=>l.classList.toggle('on',l.hash==='#'+n.target.id));const on=$('#nav .on');nv.scrollTo({left:on.offsetLeft-nv.clientWidth/2+on.clientWidth/2})}),{rootMargin:'-25% 0px -70% 0px'});$$('section').forEach(s=>io.observe(s));ls[0].classList.add('on');
+ver();
+}</script>
+</body>
+</html>
