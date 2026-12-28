@@ -3,7 +3,7 @@
    el lote diario se carga ahí y los checks de Alan se guardan ahí. Sin base (vista previa local) se usa localStorage. */
 (function () {
   const esc = A.esc, hoy = () => A.today();
-  const PAQ = [['', 'Por definir', 0], ['menu', 'Menú Digital $2,500', 2500], ['arranque', 'Arranque $3,900', 3900], ['negocio', 'Negocio $8,200', 8200], ['citas', 'Web + Citas $13,000 + $650/mes', 13000], ['mensual', 'Mensual $749 × 12', 8988], ['sistema', 'Sistema CRM/ERP (por cotizar)', 0]];
+  const PAQ = [['', 'Por definir', 0], ['menu', 'Menú Digital $3,000', 3000], ['arranque', 'Arranque $3,900', 3900], ['negocio', 'Negocio $8,200', 8200], ['citas', 'Web + Citas $13,000 + $650/mes', 13000], ['mensual', 'Mensual $749 × 12', 8988], ['sistema', 'Sistema CRM/ERP $9,900 + $1,900/mes', 9900]];
   const ETAPAS = [['nuevo', 'Por enviar'], ['contactado', 'Enviado'], ['respondio', 'Respondió'], ['propuesta', 'Propuesta'], ['ganado', 'Ganado'], ['descartado', 'Descartado']];
   // estado visible: [clave, texto, color]
   const EST = { porenviar: ['Por enviar', 'gray'], esperando: ['Esperando respuesta', 'blue'], respondio: ['Respondió', 'green'], sinresp: ['Sin respuesta', 'orange'], propuesta: ['Propuesta', 'purple'], ganado: ['Ganado', 'mint'], descartado: ['Descartado', 'red'] };
@@ -18,7 +18,7 @@
 
   function mensajeBase(p) {
     const n = p.negocio || 'su negocio', g = (p.giro || '').toLowerCase();
-    if (/restaur|marisc|comida|fonda|taquer|cafe/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y le puedo armar gratis una muestra con su menú digital y un código QR para las mesas, usando sus propias fotos. Si le gusta, la publicamos por $2,500, y si no, no pasa nada. ¿Se la mando?`;
+    if (/restaur|marisc|comida|fonda|taquer|cafe/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y le puedo armar gratis una muestra con su menú digital y un código QR para las mesas, usando sus propias fotos. Si le gusta, la publicamos por $3,000, y si no, no pasa nada. ¿Se la mando?`;
     if (/taller|mec[aá]n|auto/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y noté que no tiene página web. Hoy mucha gente busca "taller cerca de mí" y elige al que tiene servicios y precios a la vista. Le preparo gratis una muestra con sus servicios, reseñas y un botón para cotizar por WhatsApp. Si le convence, desde $749 al mes. ¿Le interesa verla?`;
     if (/lavador|refri|l[ií]nea blanca|electrodom/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de Guadalajara. Vi ${n} y noté que no tiene página propia. Cuando a alguien se le descompone la lavadora o el refri busca "reparación cerca de mí" y le habla al primero que muestra servicios y precios. Le preparo gratis una muestra de su página con sus servicios y un botón para cotizar por WhatsApp. Si le gusta, desde $3,900. ¿Se la mando?`;
     if (/consult|dent|m[eé]dic|doctor|cl[ií]nica/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web y sistemas de citas para consultorios. Vi ${n} y no encontré una página donde los pacientes puedan agendar. Le puedo mostrar gratis una muestra con agenda en línea y recordatorios por WhatsApp, que ayudan a que no le fallen citas. ¿Le mando la muestra?`;
@@ -190,14 +190,15 @@
     '': ['Página web', '', 'Página web a la medida', ''],
   };
   const condBase = (iva) => ['Precios en pesos mexicanos (MXN). ' + (iva ? 'El total ya incluye IVA.' : 'No incluyen IVA; si requiere factura se agrega el 16%.'), 'Forma de pago: anticipo para iniciar y el resto contra entrega.', 'El tiempo de entrega corre a partir del anticipo y de recibir fotos, textos y logotipo.', 'Incluye dominio y hosting del primer año. Renovación: $2,500 al año o $300 al mes.', 'Incluye 2 rondas de cambios. Cambios adicionales o secciones nuevas se cotizan aparte.', 'El contenido (fotos, textos y precios) lo proporciona el cliente.'].join('\n');
+  const condSis = (iva) => [condBase(iva).split('\n')[0], 'Forma de pago: anticipo para iniciar y el resto al entregar el sistema funcionando.', 'El tiempo de entrega corre a partir del anticipo y de recibir su lista de precios, clientes y personal.', 'La mensualidad cubre hasta 15 personas e incluye alojamiento, respaldos, soporte y mejoras. De 16 a 40 personas: $2,900 al mes.', 'Sin plazo forzoso: puede cancelar cualquier mes y se le entregan sus datos en Excel.', 'Las funciones nuevas a la medida se cotizan aparte.'].join('\n');
   const cotUrl = (q) => COT_BASE + '?d=' + btoa(unescape(encodeURIComponent(JSON.stringify(q)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const cotMsg = (p) => `Hola, buen día. Le comparto la cotización ${p.cot.f} para ${p.negocio || 'su negocio'}: ${cotUrl(p.cot)}\nQuedo atento a cualquier duda.`;
   const waCot = (p) => { const t = digits(p.telefono); return t.length === 10 ? `https://wa.me/52${t}?text=${encodeURIComponent(cotMsg(p))}` : ''; };
   function cotizar(p) {
-    const emp = A.data.empresa || (A.data.empresa = {}), k = p.cot, pq = COT_PAQ[p.paquete || ''] || COT_PAQ[''], base = monto(p) || 0, mens = p.paquete === 'mensual';
-    const it = k ? k.it : [[pq[2], pq[3], mens ? 12 : 1, mens ? 749 : base], ['Dominio y hosting del primer año', '', 1, 0]];
+    const emp = A.data.empresa || (A.data.empresa = {}), k = p.cot, pq = COT_PAQ[p.paquete || ''] || COT_PAQ[''], cBase = p.paquete === 'sistema' ? condSis : condBase, base = monto(p) || 0, mens = p.paquete === 'mensual';
+    const it = k ? k.it : [[pq[2], pq[3], mens ? 12 : 1, mens ? 749 : base], [p.paquete === 'sistema' ? 'Carga de precios y clientes, y capacitación del equipo' : 'Dominio y hosting del primer año', '', 1, 0]];
     const v = { cliente: (k && k.c) || p.negocio || '', servicio: (k && k.s) || pq[0], c1: it[0] ? it[0][0] : '', d1: it[0] ? it[0][1] : '', n1: it[0] ? it[0][2] : 1, p1: it[0] ? it[0][3] : 0, c2: it[1] ? it[1][0] : '', p2: it[1] ? it[1][3] : 0, c3: it[2] ? it[2][0] : '', p3: it[2] ? it[2][3] : 0,
-      iva: k ? (k.iva ? '1' : '') : '', ant: k ? k.ant : 50, ent: k ? k.ent : 14, vig: k ? k.v : 15, nombre: (k && k.n) || emp.cotNombre || (A.data.equipo[0] || {}).nombre || 'Alan Martínez', tel: (k && k.tel) || emp.cotTel || '', mail: (k && k.mail) || emp.cotMail || '', cond: k ? k.cond.join('\n') : condBase(false) };
+      iva: k ? (k.iva ? '1' : '') : '', ant: k ? k.ant : 50, ent: k ? k.ent : 14, vig: k ? k.v : 15, nombre: (k && k.n) || emp.cotNombre || (A.data.equipo[0] || {}).nombre || 'Alan Martínez', tel: (k && k.tel) || emp.cotTel || '', mail: (k && k.mail) || emp.cotMail || '', cond: k ? k.cond.join('\n') : cBase(false) };
     A.sheet({ title: k ? 'Cotización ' + k.f : 'Nueva cotización', ok: 'Crear y ver', wide: true,
       html: `<div class="v-prospectos-f">${A.form([{ name: 'cliente', label: 'Para', placeholder: 'Nombre del negocio' }, { name: 'servicio', label: 'Servicio', placeholder: 'Paquete Negocio' }, '—',
         { name: 'c1', label: 'Concepto 1', placeholder: 'Qué le vas a hacer' }, { name: 'd1', label: 'Detalle', placeholder: 'Qué incluye' }, { name: 'n1', label: 'Cantidad', type: 'number' }, { name: 'p1', label: 'Precio', type: 'money' }, '—',
@@ -210,10 +211,11 @@
         const items = [[f.c1, f.d1, Math.max(1, f.n1 || 1), f.p1 || 0]]; if (f.c2) items.push([f.c2, '', 1, f.p2 || 0]); if (f.c3) items.push([f.c3, '', 1, f.p3 || 0]);
         let folio = k && k.f; if (!folio) { emp.cotN = (emp.cotN || 0) + 1; folio = 'COT-' + new Date().getFullYear() + '-' + String(emp.cotN).padStart(4, '0'); }
         Object.assign(emp, { cotNombre: f.nombre, cotTel: f.tel, cotMail: f.mail });
-        let cond = f.cond.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 12); if (!k && f.iva) cond = condBase(true).split('\n');
-        if (f.ent) cond = cond.map((c) => (/^El tiempo de entrega corre/.test(c) ? `Entrega estimada: ${f.ent} días naturales a partir del anticipo y de recibir fotos, textos y logotipo.` : c));
+        let cond = f.cond.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 12); if (!k && f.iva) cond = cBase(true).split('\n');
+        if (f.ent) cond = cond.map((c) => (/^El tiempo de entrega corre/.test(c) ? `Entrega estimada: ${f.ent} días naturales a partir del anticipo y de recibir ${p.paquete === 'sistema' ? 'su lista de precios, clientes y personal' : 'fotos, textos y logotipo'}.` : c));
         const q = { c: f.cliente, f: folio, d: (k && k.d) || hoy(), v: f.vig || 15, n: f.nombre, s: f.servicio, ss: (COT_PAQ[p.paquete || ''] || [])[1] || '', it: items, iva: f.iva ? 1 : 0, ant: f.ant || 0, ent: f.ent || 0, tel: f.tel, mail: f.mail, cond };
         if (p.paquete === 'citas') q.mes = 'Servicio mensual de agenda y recordatorios: $650 al mes a partir de la publicación.';
+        if (p.paquete === 'sistema') q.mes = 'Mensualidad: $1,900' + (f.iva ? ' más IVA' : '') + ' hasta 15 personas, a partir de la entrega.';
         window.open(cotUrl(q), '_blank', 'noopener');
         const tot = items.reduce((s, r) => s + r[2] * r[3], 0);
         A.commit('');
@@ -226,7 +228,7 @@
     { name: 'negocio', label: 'Negocio', placeholder: 'Nombre del negocio' }, { name: 'giro', label: 'Giro', placeholder: 'Restaurante, taller, estética…' },
     { name: 'telefono', label: 'WhatsApp', placeholder: '10 dígitos' }, { name: 'direccion', label: 'Dirección', placeholder: 'Calle, colonia, municipio' }, '—',
     { name: 'etapa', label: 'Etapa', type: 'select', options: ETAPAS }, { name: 'paquete', label: 'Paquete', type: 'select', options: PAQ.map((x) => [x[0], x[1]]) },
-    { name: 'precio', label: 'Precio cotizado', placeholder: 'Lo que le propusiste, ej. $4,200' },
+    { name: 'precio', label: 'Precio cotizado', placeholder: 'Lo que le propusiste, ej. $3,000' },
     { name: 'seguimiento', label: 'Seguimiento', type: 'date' }, '—',
     { name: 'notas', label: 'Notas', type: 'textarea', placeholder: 'Lo que te dijo, horarios, con quién hablar…' },
     { name: 'mensaje', label: 'Mensaje', type: 'textarea', placeholder: p ? mensajeBase(p) : 'Si lo dejas vacío se arma uno según el giro.' },
