@@ -233,7 +233,7 @@
   A.ESTADOS_TAREA = ['Pendiente', 'En curso', 'Bloqueada', 'Hecha'];
   // Pasos sugeridos de un proyecto: [nombre, día de inicio, día límite, prioridad, por qué]
   A.PASOS = [
-    ['Cobrar anticipo', 0, 2, 'Alta', 'Cobra antes de empezar: el cliente queda comprometido y cubres tus gastos, como el dominio.'],
+    ['Cobrar anticipo', 0, 2, 'Alta', 'Cobra antes de empezar: el cliente queda comprometido.'],
     ['Pedir fotos, precios, logo y redes al cliente', 0, 3, 'Alta', 'Sin su contenido la página no avanza. Pídelo desde el primer día para no atrasarte.'],
     ['Armar la página con su contenido', 3, 9, 'Media', 'Es el trabajo en sí. Usa lo que te mandó el cliente y pega el enlace arriba cuando tengas algo que enseñar.'],
     ['Revisión con el cliente y ajustes', 9, 12, 'Media', 'Enséñasela antes de publicar. Así los cambios son pocos y no se alarga la entrega.'],

@@ -208,6 +208,7 @@
     `Se entrega en ${ENTREGA} días a partir del anticipo y de recibir su información completa: fotos, textos y precios.`,
     `Incluye ${RONDAS} rondas de cambios antes de publicar. Después, cada cambio se cobra aparte.`,
     'Es un solo precio y cubre completo lo que aparece en esta cotización.',
+    'El dominio (la dirección de su página en internet) lo paga usted aparte.',
     ...(iva ? [] : ['El precio no incluye IVA.']),
     'Lo que no aparece en esta cotización no está incluido y se cotiza aparte.'];
   const mesDe = (x, iva) => `Mensualidad: ${pesos(x.mes)}${iva ? ' más IVA' : ''} hasta 15 personas, a partir de la entrega.`;
