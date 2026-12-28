@@ -3,7 +3,7 @@
    el lote diario se carga ahí y los checks de Alan se guardan ahí. Sin base (vista previa local) se usa localStorage. */
 (function () {
   const esc = A.esc, hoy = () => A.today();
-  const PAQ = [['', 'Por definir', 0], ['menu', 'Menú Digital $4,200', 4200], ['arranque', 'Arranque $3,900', 3900], ['negocio', 'Negocio $8,200', 8200], ['citas', 'Web + Citas $13,000 + $650/mes', 13000], ['mensual', 'Mensual $749 × 12', 8988], ['sistema', 'Sistema CRM/ERP (por cotizar)', 0]];
+  const PAQ = [['', 'Por definir', 0], ['menu', 'Menú Digital $2,500', 2500], ['arranque', 'Arranque $3,900', 3900], ['negocio', 'Negocio $8,200', 8200], ['citas', 'Web + Citas $13,000 + $650/mes', 13000], ['mensual', 'Mensual $749 × 12', 8988], ['sistema', 'Sistema CRM/ERP (por cotizar)', 0]];
   const ETAPAS = [['nuevo', 'Por enviar'], ['contactado', 'Enviado'], ['respondio', 'Respondió'], ['propuesta', 'Propuesta'], ['ganado', 'Ganado'], ['descartado', 'Descartado']];
   // estado visible: [clave, texto, color]
   const EST = { porenviar: ['Por enviar', 'gray'], esperando: ['Esperando respuesta', 'blue'], respondio: ['Respondió', 'green'], sinresp: ['Sin respuesta', 'orange'], propuesta: ['Propuesta', 'purple'], ganado: ['Ganado', 'mint'], descartado: ['Descartado', 'red'] };
@@ -18,7 +18,7 @@
 
   function mensajeBase(p) {
     const n = p.negocio || 'su negocio', g = (p.giro || '').toLowerCase();
-    if (/restaur|marisc|comida|fonda|taquer|cafe/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y no encontré su página ni un menú en línea. Le puedo armar gratis una muestra con su menú digital y un código QR para las mesas, usando sus propias fotos. Si le gusta, la publicamos por $4,200, y si no, no pasa nada. ¿Se la mando?`;
+    if (/restaur|marisc|comida|fonda|taquer|cafe/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y le puedo armar gratis una muestra con su menú digital y un código QR para las mesas, usando sus propias fotos. Si le gusta, la publicamos por $2,500, y si no, no pasa nada. ¿Se la mando?`;
     if (/taller|mec[aá]n|auto/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y noté que no tiene página web. Hoy mucha gente busca "taller cerca de mí" y elige al que tiene servicios y precios a la vista. Le preparo gratis una muestra con sus servicios, reseñas y un botón para cotizar por WhatsApp. Si le convence, desde $749 al mes. ¿Le interesa verla?`;
     if (/lavador|refri|l[ií]nea blanca|electrodom/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de Guadalajara. Vi ${n} y noté que no tiene página propia. Cuando a alguien se le descompone la lavadora o el refri busca "reparación cerca de mí" y le habla al primero que muestra servicios y precios. Le preparo gratis una muestra de su página con sus servicios y un botón para cotizar por WhatsApp. Si le gusta, desde $3,900. ¿Se la mando?`;
     if (/consult|dent|m[eé]dic|doctor|cl[ií]nica/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web y sistemas de citas para consultorios. Vi ${n} y no encontré una página donde los pacientes puedan agendar. Le puedo mostrar gratis una muestra con agenda en línea y recordatorios por WhatsApp, que ayudan a que no le fallen citas. ¿Le mando la muestra?`;
