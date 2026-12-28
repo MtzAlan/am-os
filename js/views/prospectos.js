@@ -10,10 +10,20 @@
     arranque: { n: 'Página web', p: 3900, sub: 'Una sola página', inc: ['Presentación del negocio y sus servicios', 'Hasta 10 fotos', 'Botón de WhatsApp', 'Horario y ubicación'], no: 'fotografía, tienda ni cobro en línea' },
     negocio: { n: 'Página web completa', p: 6900, sub: 'Hasta 5 secciones', inc: ['Hasta 5 secciones, por ejemplo: inicio, servicios, galería, nosotros y contacto', 'Hasta 30 fotos', 'Formulario de contacto y botón de WhatsApp', 'Horario y ubicación'], no: 'fotografía, tienda ni cobro en línea' },
     catalogo: { n: 'Catálogo digital', p: 4200, sub: 'Para negocios que venden productos', inc: ['Hasta 60 productos con foto y precio', 'Categorías y buscador', 'Pedidos directo a su WhatsApp', 'Horario y ubicación'], no: 'fotografía, inventario ni cobro en línea' },
+    // "mes" = mensualidad (hasta 15 personas); "cond" = condiciones propias en lugar de las de página web
+    sistema: { n: 'Sistema de gestión', p: 9900, mes: 1900, sub: 'CRM y ERP para empresas de obra e instalación', inc: ['Clientes y seguimiento de ventas', 'Cotizaciones con su lista de precios', 'Trabajos y entregas', 'Asistencia del equipo', 'Carga inicial de sus precios y clientes', 'Capacitación de su equipo'], no: 'equipo de cómputo, facturación electrónica ni funciones nuevas',
+      cond: (iva) => [
+        `Se paga ${ANTICIPO}% para empezar y ${100 - ANTICIPO}% al entregar el sistema funcionando.`,
+        `Se entrega en ${ENTREGA} días a partir del anticipo y de recibir su información completa: lista de precios, clientes y personal.`,
+        `La mensualidad cubre hasta 15 personas, con respaldos y soporte. De 16 a 40 personas son ${pesos(2900)} al mes${iva ? ' más IVA' : ''}.`,
+        'Sin plazo forzoso: puede cancelar cualquier mes y se le entregan sus datos en Excel.',
+        ...(iva ? [] : ['Los precios no incluyen IVA.']),
+        'Lo que no aparece en esta cotización no está incluido y se cotiza aparte.'] },
   };
   const RENOVACION = 2500, ANTICIPO = 50, ENTREGA = 14, VIGENCIA = 15, RONDAS = 2;
   const pesos = (n) => '$' + Number(n).toLocaleString('es-MX');
-  const PAQ = [['', 'Por definir', 0], ...Object.keys(PROD).map((k) => [k, PROD[k].n + ' ' + pesos(PROD[k].p), PROD[k].p])];
+  const precioDe = (x) => pesos(x.p) + (x.mes ? ' + ' + pesos(x.mes) + '/mes' : '');
+  const PAQ = [['', 'Por definir', 0], ...Object.keys(PROD).map((k) => [k, PROD[k].n + ' ' + precioDe(PROD[k]), PROD[k].p])];
   // paquetes que ya no se ofrecen: solo se muestran en quien ya los tenía
   const PAQ_ANT = [['citas', 'Web + Citas $13,000 + $650/mes', 13000], ['mensual', 'Mensual $749 × 12', 8988]];
   const paqOpc = (k) => PAQ.concat(PAQ_ANT.filter((x) => x[0] === k)).map((x) => [x[0], x[1]]);
@@ -43,7 +53,9 @@
   const giroM = (g) => { g = String(g || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); if (/comput|laptop/.test(g)) return 'computadoras'; if (/celular|telefon/.test(g)) return 'celulares'; if (/lavador|refri|linea blanca|electrodom|secador/.test(g)) return 'lineablanca'; if (/cafe/.test(g)) return 'cafe'; if (/restaur|marisc|comida|fonda|taquer/.test(g)) return 'restaurante'; if (/estetic|barber|una|salon|belleza/.test(g)) return 'estetica'; if (/taller|mecan|auto/.test(g)) return 'taller'; return 'celulares'; };
   const muestra = (p) => `https://mtzalan.github.io/am-os/muestra/?g=${giroM(p.giro)}&n=${encodeURIComponent(p.negocio || '')}&tel=${digits(p.telefono)}&dir=${encodeURIComponent(p.direccion || '')}`;
   const msgM = (p) => `Hola, buen día. Soy Alan, hago páginas web para negocios de Guadalajara. Le preparé una muestra gratis de cómo se vería la página de ${p.negocio || 'su negocio'}: ${muestra(p)} Si le gusta, la dejamos lista con sus fotos y precios reales. ¿Qué le parece?`;
-  const waM = (p) => { const t = digits(p.telefono); return t.length === 10 ? `https://wa.me/52${t}?text=${encodeURIComponent(msgM(p))}` : ''; };
+  // los prospectos de sistema (CRM/ERP) no llevan muestra de página web
+  const conMuestra = (p) => p.paquete !== 'sistema';
+  const waM = (p) => { const t = digits(p.telefono); return conMuestra(p) && t.length === 10 ? `https://wa.me/52${t}?text=${encodeURIComponent(msgM(p))}` : ''; };
   const tel = (t) => { const d = digits(t); return d.length === 10 ? `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}` : t || ''; };
 
   /* ---------- almacén ---------- */
@@ -116,7 +128,7 @@
     return `<div class="pr-row ${p.etapa === 'descartado' ? 'off' : ''}" data-id="${esc(p.id)}">
       <button class="pr-chk" data-env aria-pressed="${e}" aria-label="${e ? 'Marcar como no enviado' : 'Marcar mensaje enviado'}" title="Mensaje enviado"><span class="check ${e ? 'on' : ''}"></span></button>
       <button class="pr-main" data-open><b class="clip">${esc(p.negocio || 'Sin nombre')}</b><span class="clip">${esc([p.giro, (p.direccion || '').split(',').slice(-1)[0].trim()].filter(Boolean).join(' · '))}</span></button>
-      <span class="pr-c pr-wa">${w ? `<a class="pr-wab" href="${esc(w)}" target="_blank" rel="noopener" data-wa title="Abrir WhatsApp con el mensaje listo">${A.icon('send')}<span>WhatsApp</span></a><a class="pr-wab pr-mb" href="${esc(waM(p))}" target="_blank" rel="noopener" data-wa title="Enviar por WhatsApp la muestra de su página">${A.icon('globe')}<span>Muestra</span></a>` : `<span class="faint small">${p.whatsapp === 'No' ? 'Sin WhatsApp' : 'Sin teléfono'}</span>`}</span>
+      <span class="pr-c pr-wa">${w ? `<a class="pr-wab" href="${esc(w)}" target="_blank" rel="noopener" data-wa title="Abrir WhatsApp con el mensaje listo">${A.icon('send')}<span>WhatsApp</span></a>${waM(p) ? `<a class="pr-wab pr-mb" href="${esc(waM(p))}" target="_blank" rel="noopener" data-wa title="Enviar por WhatsApp la muestra de su página">${A.icon('globe')}<span>Muestra</span></a>` : ''}` : `<span class="faint small">${p.whatsapp === 'No' ? 'Sin WhatsApp' : 'Sin teléfono'}</span>`}</span>
       <span class="pr-c pr-r">${segResp(p)}</span>
       <span class="pr-c pr-e">${pillE(p)}</span>
       <span class="pr-c pr-s small muted">${seg}</span>
@@ -198,6 +210,7 @@
     `El precio cubre el primer año en línea. Para seguir en línea, son ${pesos(RENOVACION)} por año${iva ? ' más IVA' : ''}.`,
     ...(iva ? [] : ['El precio no incluye IVA.']),
     'Lo que no aparece en esta cotización no está incluido y se cotiza aparte.'];
+  const mesDe = (x, iva) => `Mensualidad: ${pesos(x.mes)}${iva ? ' más IVA' : ''} hasta 15 personas, a partir de la entrega.`;
   const cotUrl = (q) => COT_BASE + '?d=' + btoa(unescape(encodeURIComponent(JSON.stringify(q)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const cotMsg = (p) => `Hola, buen día. Le comparto la cotización ${p.cot.f} para ${p.negocio || 'su negocio'}: ${cotUrl(p.cot)}\nQuedo atento a cualquier duda.`;
   const waCot = (p) => { const t = digits(p.telefono); return t.length === 10 ? `https://wa.me/52${t}?text=${encodeURIComponent(cotMsg(p))}` : ''; };
@@ -206,15 +219,16 @@
     const emp = A.data.empresa || (A.data.empresa = {}), k = p.cot;
     const ini = [k && k.k, p.paquete].find((x) => PROD[x]) || (/restaur|marisc|comida|fonda|taquer|cafe/i.test(p.giro || '') ? 'menu' : 'arranque');
     const resumen = (f) => { const x = PROD[f.prod], iva = f.iva ? x.p * 0.16 : 0;
-      return `<div class="cot-tot"><b class="num">${pesos(x.p + iva)}</b><span>${iva ? `${pesos(x.p)} + ${pesos(iva)} de IVA` : 'Precio cerrado'}</span></div><ul>${x.inc.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p>No incluye ${esc(x.no)}.</p>`; };
+      return `<div class="cot-tot"><b class="num">${pesos(x.p + iva)}</b><span>${iva ? `${pesos(x.p)} + ${pesos(iva)} de IVA` : 'Precio cerrado'}</span></div><ul>${x.inc.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${x.mes ? `<p>${esc(mesDe(x, f.iva))}</p>` : ''}<p>No incluye ${esc(x.no)}.</p>`; };
     A.sheet({ title: k ? 'Cambiar cotización ' + k.f : 'Cotizar', ok: 'Crear y ver', wide: true,
-      html: `<div class="v-prospectos-f">${A.form([{ name: 'cliente', label: 'Para', placeholder: 'Nombre del negocio' }, { name: 'prod', label: 'Qué le cotizas', type: 'select', options: Object.keys(PROD).map((x) => [x, PROD[x].n + ' · ' + pesos(PROD[x].p)]) }, { name: 'iva', label: 'Factura', type: 'select', options: [['', 'Sin factura'], ['1', 'Con factura (+16% IVA)']] }], { cliente: (k && k.c) || p.negocio || '', prod: ini, iva: k && k.iva ? '1' : '' })}
+      html: `<div class="v-prospectos-f">${A.form([{ name: 'cliente', label: 'Para', placeholder: 'Nombre del negocio' }, { name: 'prod', label: 'Qué le cotizas', type: 'select', options: Object.keys(PROD).map((x) => [x, PROD[x].n + ' · ' + precioDe(PROD[x])]) }, { name: 'iva', label: 'Factura', type: 'select', options: [['', 'Sin factura'], ['1', 'Con factura (+16% IVA)']] }], { cliente: (k && k.c) || p.negocio || '', prod: ini, iva: k && k.iva ? '1' : '' })}
         <div class="cot-res" data-res aria-live="polite">${resumen({ prod: ini, iva: k && k.iva })}</div></div>`,
       onOpen(el) { const r = el.querySelector('[data-res]'); el.querySelectorAll('select').forEach((x) => x.addEventListener('change', () => { r.innerHTML = resumen(A.readForm(el)); })); },
       onOk(el) {
         const f = A.readForm(el), x = PROD[f.prod]; if (!f.cliente) { A.toast('Escribe para quién es.'); return false; }
         let folio = k && k.f; if (!folio) { emp.cotN = (emp.cotN || 0) + 1; folio = 'COT-' + new Date().getFullYear() + '-' + String(emp.cotN).padStart(4, '0'); }
-        const q = { k: f.prod, c: f.cliente, f: folio, d: hoy(), v: VIGENCIA, n: emp.cotNombre || 'Alan Martínez', s: x.n, ss: x.sub, it: [[x.n, x.sub, 1, x.p]], inc: x.inc, no: x.no, iva: f.iva ? 1 : 0, ant: ANTICIPO, ent: ENTREGA, tel: emp.cotTel || '', mail: emp.cotMail || '', cond: condDe(!!f.iva) };
+        const q = { k: f.prod, c: f.cliente, f: folio, d: hoy(), v: VIGENCIA, n: emp.cotNombre || 'Alan Martínez', s: x.n, ss: x.sub, it: [[x.n, x.sub, 1, x.p]], inc: x.inc, no: x.no, iva: f.iva ? 1 : 0, ant: ANTICIPO, ent: ENTREGA, tel: emp.cotTel || '', mail: emp.cotMail || '', cond: (x.cond || condDe)(!!f.iva) };
+        if (x.mes) q.mes = mesDe(x, f.iva);
         window.open(cotUrl(q), '_blank', 'noopener');
         A.commit('');
         save(p.id, { cot: q, paquete: f.prod, precio: pesos(x.p), etapa: ['nuevo', 'contactado', 'respondio'].includes(p.etapa || 'nuevo') ? 'propuesta' : p.etapa, enviado: true, respondio: p.respondio || 'si' }, 'Cotización ' + folio + ': ' + x.n + ' por ' + A.fmt.money(x.p * (q.iva ? 1.16 : 1))).then(() => { repaint(); A.toast('Cotización ' + folio + ' lista. Envíala desde la ficha.'); });
@@ -242,7 +256,7 @@
         <p style="margin-top:18px"><button class="btn plain danger" data-del>${A.icon('trash')}Eliminar prospecto</button></p></div>`,
       onOpen(el, close) {
         const copyM = async () => { try { if (navigator.share) await navigator.share({ title: 'Muestra para ' + (p.negocio || ''), url: muestra(p) }); else { await navigator.clipboard.writeText(muestra(p)); A.toast('Enlace de la muestra copiado.'); } } catch (e) { try { await navigator.clipboard.writeText(muestra(p)); A.toast('Enlace de la muestra copiado.'); } catch (x) {} } };
-        el.querySelector('[data-mas]').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); A.ctx.open({ el: e.currentTarget, plain: true, items: [{ t: 'Copiar mensaje', ic: 'doc', run: copyMsg }, { t: 'Ver la muestra', ic: 'eye', href: muestra(p) }, { t: 'Compartir enlace de la muestra', ic: 'link', run: copyM }, wa(p) && { t: 'Llamar', ic: 'phone', href: 'tel:+52' + digits(p.telefono) }].filter(Boolean) }, r.left + r.width / 2, r.bottom); };
+        el.querySelector('[data-mas]').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); A.ctx.open({ el: e.currentTarget, plain: true, items: [{ t: 'Copiar mensaje', ic: 'doc', run: copyMsg }, conMuestra(p) && { t: 'Ver la muestra', ic: 'eye', href: muestra(p) }, conMuestra(p) && { t: 'Compartir enlace de la muestra', ic: 'link', run: copyM }, wa(p) && { t: 'Llamar', ic: 'phone', href: 'tel:+52' + digits(p.telefono) }].filter(Boolean) }, r.left + r.width / 2, r.bottom); };
         const copyMsg = async () => { try { await navigator.clipboard.writeText(el.querySelector('[name=mensaje]').value.trim() || mensajeBase(p)); A.toast('Mensaje copiado.'); } catch (e) { A.toast('No se pudo copiar.'); } };
         el.querySelector('[data-cot]').onclick = (e) => { if (!p.cot) { close(); return setTimeout(() => cotizar(p), 320); } const r = e.currentTarget.getBoundingClientRect();
           A.ctx.open({ el: e.currentTarget, plain: true, items: [waCot(p) && { t: 'Enviar por WhatsApp', ic: 'send', href: waCot(p) }, { t: 'Ver cotización ' + p.cot.f, ic: 'eye', href: cotUrl(p.cot) }, { t: 'Copiar enlace', ic: 'link', run: () => navigator.clipboard.writeText(cotUrl(p.cot)).then(() => A.toast('Enlace de la cotización copiado.'), () => A.toast('No se pudo copiar.')) }, { t: 'Cambiar cotización', ic: 'edit', sep: true, run: () => { close(); setTimeout(() => cotizar(S.items.find((x) => x.id === p.id) || p), 320); } }].filter(Boolean) }, r.left + r.width / 2, r.bottom); };
