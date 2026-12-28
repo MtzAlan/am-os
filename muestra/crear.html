@@ -1,37 +1,189 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crear muestra · AFM</title><meta name="robots" content="noindex">
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F6F5F1">
+<title>Crear muestra · Alan Martínez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:#f2f2f7;color:#0f172a}
-main{max-width:560px;margin:0 auto;padding:28px 18px}h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}p{color:#64748b;margin:0 0 20px}
-form{background:#fff;border-radius:20px;padding:20px;display:grid;gap:14px;box-shadow:0 10px 30px -20px rgba(0,0,0,.3)}
-label{font-size:13px;font-weight:600;color:#64748b;display:grid;gap:6px}input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:12px;width:100%}
-.out{margin-top:18px;background:#fff;border-radius:20px;padding:20px;display:none;gap:12px}.out.on{display:grid}
-.link{word-break:break-all;font-size:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px}
-.btns{display:flex;gap:10px;flex-wrap:wrap}button,a.b{flex:1;font:inherit;font-weight:600;font-size:15px;padding:13px 16px;border-radius:999px;border:0;cursor:pointer;text-align:center;text-decoration:none}
-.p{background:#0f172a;color:#fff}.g{background:#25d366;color:#fff}.s{background:#e2e8f0;color:#0f172a}
-</style></head><body><main>
-<h1>Crear muestra</h1><p>Llena los datos del negocio y comparte el enlace de su página de muestra.</p>
-<form id="f">
-<label>Nombre del negocio<input name="n" required placeholder="Ej. Calpa Cel"></label>
-<label>Giro<select name="g"><option value="celulares">Reparación de celulares</option><option value="computadoras">Reparación de computadoras</option><option value="lineablanca">Reparación de línea blanca</option><option value="taller">Taller mecánico</option><option value="estetica">Estética, barbería o uñas</option><option value="restaurante">Restaurante o fonda</option><option value="cafe">Cafetería</option></select></label>
-<label>WhatsApp del negocio (10 dígitos)<input name="tel" inputmode="numeric" placeholder="3312345678"></label>
-<label>Dirección<input name="dir" placeholder="Calle y número, colonia, municipio"></label>
-<button class="p" type="submit">Generar enlace</button>
+:root{--papel:#F6F5F1;--hoja:#fff;--tinta:#111827;--tinta2:#565D6B;--linea:rgba(17,24,39,.12);--borde:rgba(17,24,39,.28);--acento:#1D4ED8;--wa:#0E7A3F;--error:#B42318;
+  --texto:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--rotulo:"Bricolage Grotesque","Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.45 var(--texto);-webkit-font-smoothing:antialiased}
+main{max-width:520px;margin:0 auto;padding:20px 20px 40px}
+.marca{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--tinta2);margin:0}
+.marca svg{width:28px;height:auto;color:var(--tinta)}
+h1{font:700 30px/1.05 var(--rotulo);margin:14px 0 4px}
+.lead{color:var(--tinta2);margin:0 0 18px;font-size:15px}
+h2{font:700 22px/1.15 var(--rotulo);margin:0 0 4px}
+form{display:grid;gap:14px}
+.campo{display:grid;gap:6px}
+label,.et{font-size:14px;font-weight:600;color:var(--tinta)}
+label small{font-weight:400;color:var(--tinta2);font-size:13.5px}
+input,select,textarea{font:400 16px/1.35 var(--texto);color:var(--tinta);background:var(--hoja);border:1px solid var(--borde);border-radius:12px;width:100%;min-height:52px;padding:13px 14px;margin:0}
+select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111827' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:22px;text-overflow:ellipsis}
+textarea{resize:none;overflow:hidden;min-height:168px;line-height:1.45}
+input::placeholder{color:#6B7280;opacity:1}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acento);box-shadow:0 0 0 .5px var(--acento),0 0 0 4px rgba(29,78,216,.18)}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--error)}
+select.vacio{color:#6B7280}
+select option,select optgroup{color:var(--tinta)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.aviso{font-size:13.5px;color:var(--error);margin:0;font-weight:500}
+.aviso:empty{display:none}
+.pista{font-size:13.5px;color:var(--tinta2);margin:0}
+.pista:empty{display:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 18px;border-radius:12px;border:0;font:600 16px/1.2 var(--texto);text-decoration:none;cursor:pointer;text-align:center;width:100%;transition:transform .12s cubic-bezier(.2,.8,.2,1)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.pri{background:var(--acento);color:#fff}
+.btn.sec{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.btn.wa{background:var(--wa);color:#fff}
+.ico{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.out{display:none;gap:14px;margin-top:32px;padding-top:28px;border-top:1.5px solid var(--tinta)}
+.out.on{display:grid}
+.out .lead{margin:0}
+.link{display:flex;font-size:14.5px;line-height:1.45;background:var(--hoja);border:1px solid var(--linea);border-radius:12px;padding:12px 14px;color:var(--tinta);margin:0;min-width:0;white-space:nowrap;-webkit-user-select:all;user-select:all}
+.link span:first-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.link span:last-child{flex:none}
+.vacia{display:none}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos .btn{padding:10px 8px;gap:8px;white-space:nowrap}
+.nota{font-size:13.5px;color:var(--tinta2);margin:-6px 0 0}
+@media(max-width:359px){.dos{grid-template-columns:1fr}}
+@media(min-width:900px){
+  main{max-width:1040px;padding:48px 32px 64px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:0 64px;align-items:start}
+  .cab{grid-column:1/-1;margin-bottom:12px}
+  h1{font-size:40px;margin-top:18px}
+  .lead{font-size:16px}
+  .out,.vacia{margin-top:0;padding-top:0;border-top:0;padding-left:64px;border-left:1.5px solid var(--linea);min-height:100%}
+  .out.on{display:grid}
+  .vacia{display:block}
+  .out.on~.vacia{display:none}
+  .vacia h2{color:rgba(17,24,39,.42)}
+  .vacia p{color:var(--tinta2);margin:0;font-size:16px;max-width:34ch}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="cab">
+<p class="marca"><svg viewBox="-12 -12 257.2 124" aria-hidden="true"><path d="M0 100 L64 0 L128 100 Z M42 100 L86 100 L64 65.62 Z M75 0 L117 0 L154.12 58 L191.24 0 L233.24 0 L233.24 100 L139 100 Z" fill="currentColor" fill-rule="evenodd"/></svg>Alan Martínez · uso interno</p>
+<h1>Crear muestra</h1>
+<p class="lead">Datos del negocio y sale el enlace de su muestra, listo para enviar.</p>
+</div>
+<form id="f" novalidate>
+<div class="campo"><label for="n">Nombre del negocio</label><input id="n" name="n" required maxlength="60" autocomplete="off" autocapitalize="words" placeholder="Ej. Mariscos El Güero" aria-describedby="en pn"><p class="aviso" id="en" role="alert"></p><p class="pista" id="pn"></p></div>
+<div class="campo"><label for="g">Giro</label><select id="g" name="g" required aria-describedby="eg">
+<option value="">Elige el giro</option>
+<optgroup label="Menú digital">
+<option value="mariscos">Mariscos</option>
+<option value="tacos">Taquería</option>
+<option value="fonda">Restaurante o fonda</option>
+<option value="pizza">Pizzería</option>
+<option value="cafe">Cafetería</option>
+</optgroup>
+<optgroup label="Página web">
+<option value="celulares">Reparación de celulares</option>
+<option value="computadoras">Reparación de computadoras</option>
+<option value="lineablanca">Reparación de línea blanca</option>
+<option value="taller">Taller mecánico</option>
+<option value="estetica">Estética, barbería o uñas</option>
+</optgroup>
+</select><p class="aviso" id="eg" role="alert"></p></div>
+<div class="campo"><label for="tel">WhatsApp del negocio <small>(10 dígitos, opcional)</small></label><input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="off" placeholder="33 1234 5678" aria-describedby="et"><p class="aviso" id="et" role="alert"></p></div>
+<div class="campo"><label for="dir">Dirección <small>(opcional)</small></label><input id="dir" name="dir" maxlength="140" autocomplete="off" placeholder="Calle y número, colonia, municipio"></div>
+<button class="btn pri" type="submit">Generar enlace</button>
 </form>
-<div class="out" id="o"><div class="link" id="l"></div>
-<div class="btns"><a class="b s" id="v" target="_blank">Ver muestra</a><button class="s" id="c" type="button">Copiar enlace</button></div>
-<label>Mensaje para el negocio<textarea id="m" rows="6"></textarea></label>
-<div class="btns"><a class="b g" id="w" target="_blank">Enviar por WhatsApp</a></div></div>
-</main><script>
+<section class="out" id="o" aria-labelledby="ot" tabindex="-1">
+<div><h2 id="ot">Enlace listo</h2><p class="lead" id="od"></p></div>
+<p class="link" id="l"><span id="l1"></span><span id="l2"></span></p>
+<div class="dos"><a class="btn sec" id="v" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10.5 13.5"/><path d="M18 14v4a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 18V7.5A1.5 1.5 0 0 1 6.5 6H10"/></svg>Ver muestra</a>
+<button class="btn sec" id="c" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><span id="ct" aria-live="polite">Copiar</span></button></div>
+<div class="campo"><label for="m">Mensaje para el negocio</label><textarea id="m" rows="7"></textarea></div>
+<a class="btn wa" id="w" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.87 9.87 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg><span id="wt">Enviar por WhatsApp</span></a>
+<p class="nota" id="wn"></p>
+</section>
+<aside class="vacia" aria-hidden="true"><h2>Enlace listo</h2><p>Aquí aparecen el enlace y el mensaje para enviar.</p></aside>
+</main>
+<script>
+(function(){
 const f=document.getElementById('f'),$=i=>document.getElementById(i);
-const qs=new URLSearchParams(location.search);['n','g','tel','dir'].forEach(k=>{if(qs.get(k))f.elements[k].value=qs.get(k)});
-function gen(e){e&&e.preventDefault();const d=Object.fromEntries(new FormData(f));d.tel=(d.tel||'').replace(/\D/g,'').slice(-10);
-const u=new URL('./',location.href);Object.entries(d).forEach(([k,v])=>v&&u.searchParams.set(k,v));const link=u.toString();
-$('l').textContent=link;$('v').href=link;
-const m=`Hola, buen día. Soy Alan, hago páginas web para negocios de Guadalajara. Le preparé una muestra gratis de cómo se vería la página de ${d.n}:\n\n${link}\n\nSi le gusta, la dejamos lista con sus fotos y precios reales. ¿Qué le parece?`;
-$('m').value=m;$('w').href=d.tel?`https://wa.me/52${d.tel}?text=${encodeURIComponent(m)}`:`https://wa.me/?text=${encodeURIComponent(m)}`;$('o').classList.add('on')}
-f.addEventListener('submit',gen);$('m').addEventListener('input',()=>{const d=new FormData(f);const t=(d.get('tel')||'').replace(/\D/g,'').slice(-10);$('w').href=t?`https://wa.me/52${t}?text=${encodeURIComponent($('m').value)}`:'#'});
-$('c').onclick=()=>navigator.clipboard.writeText($('l').textContent).then(()=>{$('c').textContent='¡Copiado!';setTimeout(()=>$('c').textContent='Copiar enlace',1500)});
-if(qs.get('n'))gen();
-</script></body></html>
+const MENU=['mariscos','tacos','fonda','pizza','cafe'];
+const NOMBRE={mariscos:'Menú digital de mariscos',tacos:'Menú digital de taquería',fonda:'Menú digital de restaurante o fonda',pizza:'Menú digital de pizzería',cafe:'Menú digital de cafetería',celulares:'Página web de reparación de celulares',computadoras:'Página web de reparación de computadoras',lineablanca:'Página web de reparación de línea blanca',taller:'Página web de taller mecánico',estetica:'Página web de estética'};
+/* mismos alias que aceptan las muestras, para que el prellenado con ?g= siga funcionando */
+const ALIAS={comida:'fonda',cenaduria:'fonda',tortas:'fonda',marisqueria:'mariscos',taqueria:'tacos',cafeteria:'cafe',pizzeria:'pizza',celular:'celulares','reparacion de celulares':'celulares',computadora:'computadoras','reparacion de computadoras':'computadoras',talleres:'taller',auto:'taller',esteticas:'estetica',salon:'estetica',barberia:'estetica',lavadoras:'lineablanca',refrigeradores:'lineablanca','linea blanca':'lineablanca',electrodomesticos:'lineablanca'};
+const adivina=n=>/marisc|ceviche|camar|ostion/i.test(n)?'mariscos':/pizz/i.test(n)?'pizza':/taco|taquer|birri/i.test(n)?'tacos':/caf[eé]|coffee|cafeter/i.test(n)?'cafe':'fonda';
+/* propuesta de giro a partir del nombre; vacío si el nombre no lo dice */
+const propone=n=>{n=plano(n);return /marisc|ceviche|camar|ostion/.test(n)?'mariscos':/pizz/.test(n)?'pizza':/taco|taquer|birri/.test(n)?'tacos':/\bcafe|coffee/.test(n)?'cafe':/fonda|restauran|cenadur|cocina|lonch|torta|antojit|pozol/.test(n)?'fonda':/celular|cell|iphone|movil/.test(n)?'celulares':/comput|laptop|\bpc\b/.test(n)?'computadoras':/lavadora|refri|linea blanca|electrodom/.test(n)?'lineablanca':/taller|mecanic|automotriz|llantera|\bauto/.test(n)?'taller':/estetica|barber|salon|unas|\bnails|belleza/.test(n)?'estetica':''};
+const plano=s=>String(s||'').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const digitos=s=>String(s||'').replace(/\D/g,'');
+/* deja 10 dígitos: quita 52, 521, 01, 044 y 045 de los formatos que se copian de WhatsApp o de una tarjeta */
+const diez=s=>{let d=digitos(s);if(d.length===13&&d.startsWith('521'))d=d.slice(3);else if(d.length===13&&/^04[45]/.test(d))d=d.slice(3);else if(d.length===12&&(d.startsWith('52')||d.startsWith('01')))d=d.slice(2);return d};
+const bonito=t=>`${t.slice(0,2)} ${t.slice(2,6)} ${t.slice(6)}`;
+
+const qs=new URLSearchParams(location.search);
+['n','tel','dir'].forEach(k=>{const v=qs.get(k);if(v)f.elements[k].value=v});
+/* lo que se ve en el campo es lo que se envía: el nombre se corta a 60 en la última palabra completa */
+(()=>{let v=(qs.get('n')||'').trim();if(v.length<=60)return;v=v.slice(0,61);const i=v.lastIndexOf(' ');v=(i>20?v.slice(0,i):v.slice(0,60)).trim();f.elements.n.value=v;$('pn').textContent='El nombre venía más largo y se recortó a 60 letras. Revísalo antes de enviar.'})();
+let g0=plano(qs.get('g'));
+if(g0){if(g0==='restaurante'||g0==='restaurantes')g0=adivina(qs.get('n')||'');else if(!NOMBRE[g0])g0=ALIAS[g0]||'celulares';f.elements.g.value=g0}
+else if(qs.get('n'))f.elements.g.value=propone(qs.get('n'));
+const pinta=()=>f.elements.g.classList.toggle('vacio',!f.elements.g.value);pinta();
+
+let tel='',link='';
+function waHref(){const t=encodeURIComponent($('m').value);return tel?`https://wa.me/52${tel}?text=${t}`:`https://wa.me/?text=${t}`}
+function crece(){const m=$('m');m.style.height='auto';m.style.height=(m.scrollHeight+2)+'px'}
+function valida(){
+  const n=f.elements.n.value.trim(),g=f.elements.g.value,raw=digitos(f.elements.tel.value),d=diez(raw);let ok=true;
+  $('en').textContent=n?'':'Escribe el nombre del negocio.';f.elements.n.setAttribute('aria-invalid',n?'false':'true');
+  $('eg').textContent=g?'':'Elige el giro del negocio.';f.elements.g.setAttribute('aria-invalid',g?'false':'true');
+  const telMal=raw.length>0&&d.length!==10;
+  $('et').textContent=telMal?`Deben ser 10 dígitos; van ${d.length}.`:'';f.elements.tel.setAttribute('aria-invalid',telMal?'true':'false');
+  if(!n){f.elements.n.focus();ok=false}else if(!g){f.elements.g.focus();ok=false}else if(telMal){f.elements.tel.focus();ok=false}
+  return ok}
+function gen(e,quieto){
+  if(e)e.preventDefault();
+  if(!valida()){$('o').classList.remove('on');return}
+  const d={n:f.elements.n.value.trim().slice(0,60).trim(),g:f.elements.g.value,tel:diez(f.elements.tel.value),dir:f.elements.dir.value.trim().slice(0,140)};
+  tel=d.tel;const esMenu=MENU.includes(d.g);
+  const u=new URL(esMenu?'./menu/':'./',location.href);u.search='';u.hash='';
+  ['g','n','tel','dir'].forEach(k=>{if(d[k])u.searchParams.set(k,d[k])});
+  link=u.toString();
+  /* un renglón con elipsis en medio; al seleccionar o copiar sale completo */
+  const corto=link.replace(/^https?:\/\//,''),cola=Math.min(16,Math.floor(corto.length/3));
+  $('l1').textContent=link.slice(0,link.length-cola);$('l2').textContent=link.slice(-cola);$('l').title=link;
+  $('v').href=link;$('od').textContent=NOMBRE[d.g]+' · '+d.n;
+  $('m').value=esMenu
+    ?`Hola, buen día. Soy Alan, hago menús digitales y páginas web para negocios de aquí de Guadalajara. Le armé una muestra de cómo se vería el menú de ${d.n} en el celular:\n\n${link}\n\nLas fotos y los precios son de ejemplo; con los suyos queda listo. Ábrala y me dice qué le cambiaría.`
+    :`Hola, buen día. Soy Alan, hago páginas web y menús digitales para negocios de aquí de Guadalajara. Le armé una muestra de cómo se vería la página de ${d.n} en el celular:\n\n${link}\n\nLas fotos y los textos son de ejemplo; con los suyos queda lista. Ábrala y me dice qué le cambiaría.`;
+  $('w').href=waHref();
+  $('wn').textContent=tel?`Se abre el chat con el ${bonito(tel)}.`:'Sin número: WhatsApp te deja elegir el contacto.';
+  $('o').classList.add('on');crece();
+  if(!quieto&&window.matchMedia('(max-width:899px)').matches){const rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;$('o').scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});$('o').focus({preventScroll:true})}
+}
+f.addEventListener('submit',gen);
+$('m').addEventListener('input',()=>{$('w').href=waHref();crece()});
+window.addEventListener('resize',()=>{if($('o').classList.contains('on'))crece()});
+/* si cambia cualquier dato, el enlace anterior ya no corresponde: se oculta hasta volver a generar */
+const AV={n:'en',g:'eg',tel:'et'};
+['n','g','tel','dir'].forEach(k=>{const el=f.elements[k],h=()=>{$('o').classList.remove('on');if(AV[k]){$(AV[k]).textContent='';el.removeAttribute('aria-invalid')}if(k==='n')$('pn').textContent='';if(k==='g')pinta()};el.addEventListener('input',h);el.addEventListener('change',h)});
+/* al terminar de escribir el nombre se propone el giro, solo si aún no se eligió */
+f.elements.n.addEventListener('change',()=>{if(!f.elements.g.value){const p=propone(f.elements.n.value);if(p){f.elements.g.value=p;pinta();$('eg').textContent='';f.elements.g.removeAttribute('aria-invalid')}}});
+function copiado(){$('ct').textContent='Copiado';setTimeout(()=>{$('ct').textContent='Copiar'},1600)}
+$('c').addEventListener('click',()=>{
+  const respaldo=()=>{const r=document.createRange();r.selectNodeContents($('l'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))copiado()}catch(_){}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(copiado,respaldo);else respaldo();
+});
+/* solo se genera sola cuando el enlace ya trae nombre y giro */
+if(qs.get('n')&&g0)gen(null,true);
+})();
+</script>
+</body>
+</html>
