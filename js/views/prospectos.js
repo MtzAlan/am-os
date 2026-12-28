@@ -3,13 +3,26 @@
    el lote diario se carga ahí y los checks de Alan se guardan ahí. Sin base (vista previa local) se usa localStorage. */
 (function () {
   const esc = A.esc, hoy = () => A.today();
-  const PAQ = [['', 'Por definir', 0], ['menu', 'Menú Digital $4,200', 4200], ['arranque', 'Arranque $3,900', 3900], ['negocio', 'Negocio $8,200', 8200], ['citas', 'Web + Citas $13,000 + $650/mes', 13000], ['mensual', 'Mensual $749 × 12', 8988]];
+  /* Lista de precios: única fuente para la ficha, la cotización y el proyecto. Cada producto tiene precio cerrado,
+     lo que incluye (contado) y lo que no. "sub" se lee en la cotización; no se prometen servicios técnicos ni resultados. */
+  const PROD = {
+    menu: { n: 'Menú digital', p: 3000, sub: 'Para restaurantes y cafés', inc: ['Menú con hasta 60 platillos y sus precios', 'Código QR para las mesas, listo para imprimir', 'Pedidos directo a su WhatsApp', 'Horario y ubicación'], no: 'fotografía, impresiones ni cobro en línea' },
+    arranque: { n: 'Página web', p: 3900, sub: 'Una sola página', inc: ['Presentación del negocio y sus servicios', 'Hasta 10 fotos', 'Botón de WhatsApp', 'Horario y ubicación'], no: 'fotografía, tienda ni cobro en línea' },
+    negocio: { n: 'Página web completa', p: 6900, sub: 'Hasta 5 secciones', inc: ['Hasta 5 secciones, por ejemplo: inicio, servicios, galería, nosotros y contacto', 'Hasta 30 fotos', 'Formulario de contacto y botón de WhatsApp', 'Horario y ubicación'], no: 'fotografía, tienda ni cobro en línea' },
+    catalogo: { n: 'Catálogo digital', p: 4200, sub: 'Para negocios que venden productos', inc: ['Hasta 60 productos con foto y precio', 'Categorías y buscador', 'Pedidos directo a su WhatsApp', 'Horario y ubicación'], no: 'fotografía, inventario ni cobro en línea' },
+  };
+  const RENOVACION = 2500, ANTICIPO = 50, ENTREGA = 14, VIGENCIA = 15, RONDAS = 2;
+  const pesos = (n) => '$' + Number(n).toLocaleString('es-MX');
+  const PAQ = [['', 'Por definir', 0], ...Object.keys(PROD).map((k) => [k, PROD[k].n + ' ' + pesos(PROD[k].p), PROD[k].p])];
+  // paquetes que ya no se ofrecen: solo se muestran en quien ya los tenía
+  const PAQ_ANT = [['citas', 'Web + Citas $13,000 + $650/mes', 13000], ['mensual', 'Mensual $749 × 12', 8988]];
+  const paqOpc = (k) => PAQ.concat(PAQ_ANT.filter((x) => x[0] === k)).map((x) => [x[0], x[1]]);
   const ETAPAS = [['nuevo', 'Por enviar'], ['contactado', 'Enviado'], ['respondio', 'Respondió'], ['propuesta', 'Propuesta'], ['ganado', 'Ganado'], ['descartado', 'Descartado']];
   // estado visible: [clave, texto, color]
   const EST = { porenviar: ['Por enviar', 'gray'], esperando: ['Esperando respuesta', 'blue'], respondio: ['Respondió', 'green'], sinresp: ['Sin respuesta', 'orange'], propuesta: ['Propuesta', 'purple'], ganado: ['Ganado', 'mint'], descartado: ['Descartado', 'red'] };
   const SMART = [['porenviar', 'Por enviar', 'send', 'blue'], ['esperando', 'Esperando', 'clock', 'orange'], ['respondio', 'Respondieron', 'tick', 'green'], ['sinresp', 'Sin respuesta', 'alert', 'red'], ['seguir', 'Seguimiento hoy', 'bell', 'purple'], ['todos', 'Todos', 'list', 'gray']];
   const digits = (s) => String(s || '').replace(/\D/g, '').slice(-10);
-  const paqOf = (k) => PAQ.find((p) => p[0] === k) || PAQ[0];
+  const paqOf = (k) => PAQ.concat(PAQ_ANT).find((p) => p[0] === k) || PAQ[0];
   const enviado = (p) => p.enviado === true || (p.enviado == null && ['contactado', 'respondio', 'propuesta', 'ganado'].includes(p.etapa));
   const resp = (p) => p.respondio || (p.etapa === 'respondio' || p.etapa === 'propuesta' || p.etapa === 'ganado' ? 'si' : '');
   const estado = (p) => (p.etapa === 'descartado' ? 'descartado' : p.etapa === 'ganado' ? 'ganado' : p.etapa === 'propuesta' ? 'propuesta' : resp(p) === 'si' ? 'respondio' : resp(p) === 'no' ? 'sinresp' : enviado(p) ? 'esperando' : 'porenviar');
@@ -18,11 +31,11 @@
 
   function mensajeBase(p) {
     const n = p.negocio || 'su negocio', g = (p.giro || '').toLowerCase();
-    if (/restaur|marisc|comida|fonda|taquer|cafe/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y no encontré su página ni un menú en línea. Le puedo armar gratis una muestra con su menú digital y un código QR para las mesas, usando sus propias fotos. Si le gusta, la publicamos por $4,200, y si no, no pasa nada. ¿Se la mando?`;
-    if (/taller|mec[aá]n|auto/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y noté que no tiene página web. Hoy mucha gente busca "taller cerca de mí" y elige al que tiene servicios y precios a la vista. Le preparo gratis una muestra con sus servicios, reseñas y un botón para cotizar por WhatsApp. Si le convence, desde $749 al mes. ¿Le interesa verla?`;
-    if (/lavador|refri|l[ií]nea blanca|electrodom/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de Guadalajara. Vi ${n} y noté que no tiene página propia. Cuando a alguien se le descompone la lavadora o el refri busca "reparación cerca de mí" y le habla al primero que muestra servicios y precios. Le preparo gratis una muestra de su página con sus servicios y un botón para cotizar por WhatsApp. Si le gusta, desde $3,900. ¿Se la mando?`;
+    if (/restaur|marisc|comida|fonda|taquer|cafe/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y no encontré su página ni un menú en línea. Le puedo armar gratis una muestra con su menú digital y un código QR para las mesas, usando sus propias fotos. Si le gusta, la publicamos por ${pesos(PROD.menu.p)}, y si no, no pasa nada. ¿Se la mando?`;
+    if (/taller|mec[aá]n|auto/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y noté que no tiene página web. Hoy mucha gente busca "taller cerca de mí" y elige al que tiene servicios y precios a la vista. Le preparo gratis una muestra con sus servicios, reseñas y un botón para cotizar por WhatsApp. Si le convence, desde ${pesos(PROD.arranque.p)}. ¿Le interesa verla?`;
+    if (/lavador|refri|l[ií]nea blanca|electrodom/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web para negocios de Guadalajara. Vi ${n} y noté que no tiene página propia. Cuando a alguien se le descompone la lavadora o el refri busca "reparación cerca de mí" y le habla al primero que muestra servicios y precios. Le preparo gratis una muestra de su página con sus servicios y un botón para cotizar por WhatsApp. Si le gusta, desde ${pesos(PROD.arranque.p)}. ¿Se la mando?`;
     if (/consult|dent|m[eé]dic|doctor|cl[ií]nica/.test(g)) return `Hola, buen día. Soy Alan, hago páginas web y sistemas de citas para consultorios. Vi ${n} y no encontré una página donde los pacientes puedan agendar. Le puedo mostrar gratis una muestra con agenda en línea y recordatorios por WhatsApp, que ayudan a que no le fallen citas. ¿Le mando la muestra?`;
-    return `¡Hola! Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y no encontré una página con sus servicios y precios. Le preparo gratis una muestra con su catálogo, galería de trabajos y botón para agendar por WhatsApp. Si le gusta, la publicamos desde $3,900. ¿Se la comparto?`;
+    return `¡Hola! Soy Alan, hago páginas web para negocios de la zona. Vi ${n} y no encontré una página con sus servicios y precios. Le preparo gratis una muestra con su catálogo, galería de trabajos y botón para agendar por WhatsApp. Si le gusta, la publicamos desde ${pesos(PROD.arranque.p)}. ¿Se la comparto?`;
   }
   const msg = (p) => p.mensaje || mensajeBase(p);
   const wa = (p) => { const t = digits(p.telefono); return t.length === 10 ? `https://wa.me/52${t}?text=${encodeURIComponent(msg(p))}` : ''; };
@@ -166,7 +179,7 @@
     const nom = (paqOf(p.paquete)[1] || '').replace(/\s*\$.*$/, ''), q = p.cot && p.cot.it && p.cot.it.length ? p.cot : null;
     const m = q ? q.it.reduce((s, r) => s + (+r[2] || 0) * (+r[3] || 0), 0) : monto(p), dias = q && q.ent > 0 ? +q.ent : 14;
     const pr = { id: A.id('p'), codigo: 'AM-' + n, nombre: (p.paquete ? nom : 'Página web') + ' · ' + c.nombre, clienteId: c.id, servicio: (A.SERVICIOS || []).includes('Página web') ? 'Página web' : (A.SERVICIOS || [''])[0], responsableId: e, equipo: e ? [e] : [], inicio: t, entrega: A.addDays(t, dias), iva: q && q.iva ? '16' : '', anticipoPct: q && q.ant ? +q.ant : 50, cotFolio: q ? q.f : '', presupuesto: m, presupuestoCosto: 0, avance: 0, prioridad: 'Media', estado: 'Planeación',
-      alcance: { vendido: q ? (q.s || nom) : p.paquete ? nom : '', incluye: q ? q.it.map((r) => r[0] + (r[1] ? ': ' + r[1] : '')) : [], noIncluye: [], modulos: 0, unidad: 'módulos', funcionalidades: [], revisiones: { incluidas: 2, usadas: 0 }, hitos: [] },
+      alcance: { vendido: q ? (q.s || nom) : p.paquete ? nom : '', incluye: q ? (q.inc || q.it.map((r) => r[0] + (r[1] ? ': ' + r[1] : ''))) : [], noIncluye: q && q.no ? [q.no] : [], modulos: 0, unidad: 'módulos', funcionalidades: [], revisiones: { incluidas: 2, usadas: 0 }, hitos: [] },
       entregables: [], riesgos: [], dependencias: [], historial: [{ fecha: t, t: q ? 'Proyecto creado desde la cotización ' + q.f + ' aceptada' : 'Proyecto creado desde el prospecto ganado' }] };
     D.proyectos.push(pr);
     A.crearPasos(pr, dias);
@@ -178,43 +191,33 @@
 
   /* ---------- cotización: documento limpio que se abre con un enlace ---------- */
   const COT_BASE = 'https://mtzalan.github.io/am-os/cotizacion/';
-  const COT_PAQ = {
-    menu: ['Menú Digital', 'página con menú y código QR', 'Página web de una sección con menú digital', 'Menú con fotos, código QR para las mesas, pedidos por WhatsApp, mapa y ficha de Google Maps'],
-    arranque: ['Paquete Arranque', 'página web de una sección', 'Página web de una sección', 'Botón de WhatsApp, mapa, horarios y fotos del negocio'],
-    negocio: ['Paquete Negocio', 'página web de hasta 5 secciones', 'Página web de hasta 5 secciones', 'Galería, formulario de contacto, SEO local y ficha de Google Maps'],
-    citas: ['Web + Citas', 'página web con agenda en línea', 'Página web con agenda en línea', 'Agenda de citas, base de clientes y recordatorios automáticos por WhatsApp'],
-    mensual: ['Paquete Negocio sin pago inicial', '12 mensualidades', 'Página web de hasta 5 secciones (mensualidad)', 'Galería, formulario de contacto, SEO local y ficha de Google Maps'],
-    '': ['Página web', '', 'Página web a la medida', ''],
-  };
-  const condBase = (iva) => ['Precios en pesos mexicanos (MXN). ' + (iva ? 'El total ya incluye IVA.' : 'No incluyen IVA; si requiere factura se agrega el 16%.'), 'Forma de pago: anticipo para iniciar y el resto contra entrega.', 'El tiempo de entrega corre a partir del anticipo y de recibir fotos, textos y logotipo.', 'Incluye dominio y hosting del primer año. Renovación: $2,500 al año o $300 al mes.', 'Incluye 2 rondas de cambios. Cambios adicionales o secciones nuevas se cotizan aparte.', 'El contenido (fotos, textos y precios) lo proporciona el cliente.'].join('\n');
+  const condDe = (iva) => [
+    `Se paga ${ANTICIPO}% para empezar y ${100 - ANTICIPO}% al terminar, antes de publicar.`,
+    `Se entrega en ${ENTREGA} días a partir del anticipo y de recibir su información completa: fotos, textos y precios.`,
+    `Incluye ${RONDAS} rondas de cambios antes de publicar. Después, cada cambio se cobra aparte.`,
+    `El precio cubre el primer año en línea. Para seguir en línea, son ${pesos(RENOVACION)} por año${iva ? ' más IVA' : ''}.`,
+    ...(iva ? [] : ['El precio no incluye IVA.']),
+    'Lo que no aparece en esta cotización no está incluido y se cotiza aparte.'];
   const cotUrl = (q) => COT_BASE + '?d=' + btoa(unescape(encodeURIComponent(JSON.stringify(q)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const cotMsg = (p) => `Hola, buen día. Le comparto la cotización ${p.cot.f} para ${p.negocio || 'su negocio'}: ${cotUrl(p.cot)}\nQuedo atento a cualquier duda.`;
   const waCot = (p) => { const t = digits(p.telefono); return t.length === 10 ? `https://wa.me/52${t}?text=${encodeURIComponent(cotMsg(p))}` : ''; };
+  /* Cotizar = elegir producto. Precio, contenido y condiciones salen de PROD; aquí no se escriben a mano. */
   function cotizar(p) {
-    const emp = A.data.empresa || (A.data.empresa = {}), k = p.cot, pq = COT_PAQ[p.paquete || ''] || COT_PAQ[''], base = monto(p) || 0, mens = p.paquete === 'mensual';
-    const it = k ? k.it : [[pq[2], pq[3], mens ? 12 : 1, mens ? 749 : base], ['Dominio y hosting del primer año', '', 1, 0]];
-    const v = { cliente: (k && k.c) || p.negocio || '', servicio: (k && k.s) || pq[0], c1: it[0] ? it[0][0] : '', d1: it[0] ? it[0][1] : '', n1: it[0] ? it[0][2] : 1, p1: it[0] ? it[0][3] : 0, c2: it[1] ? it[1][0] : '', p2: it[1] ? it[1][3] : 0, c3: it[2] ? it[2][0] : '', p3: it[2] ? it[2][3] : 0,
-      iva: k ? (k.iva ? '1' : '') : '', ant: k ? k.ant : 50, ent: k ? k.ent : 14, vig: k ? k.v : 15, nombre: (k && k.n) || emp.cotNombre || (A.data.equipo[0] || {}).nombre || 'Alan Martínez', tel: (k && k.tel) || emp.cotTel || '', mail: (k && k.mail) || emp.cotMail || '', cond: k ? k.cond.join('\n') : condBase(false) };
-    A.sheet({ title: k ? 'Cotización ' + k.f : 'Nueva cotización', ok: 'Crear y ver', wide: true,
-      html: `<div class="v-prospectos-f">${A.form([{ name: 'cliente', label: 'Para', placeholder: 'Nombre del negocio' }, { name: 'servicio', label: 'Servicio', placeholder: 'Paquete Negocio' }, '—',
-        { name: 'c1', label: 'Concepto 1', placeholder: 'Qué le vas a hacer' }, { name: 'd1', label: 'Detalle', placeholder: 'Qué incluye' }, { name: 'n1', label: 'Cantidad', type: 'number' }, { name: 'p1', label: 'Precio', type: 'money' }, '—',
-        { name: 'c2', label: 'Concepto 2', placeholder: 'Opcional' }, { name: 'p2', label: 'Precio', type: 'money' }, { name: 'c3', label: 'Concepto 3', placeholder: 'Opcional' }, { name: 'p3', label: 'Precio', type: 'money' }, '—',
-        { name: 'iva', label: 'Factura', type: 'select', options: [['', 'Sin IVA'], ['1', 'Sumar IVA 16%']] }, { name: 'ant', label: 'Anticipo %', type: 'number' }, { name: 'ent', label: 'Entrega (días)', type: 'number' }, { name: 'vig', label: 'Vigencia (días)', type: 'number' }, '—',
-        { name: 'nombre', label: 'Cotiza', placeholder: 'Tu nombre' }, { name: 'tel', label: 'Tu WhatsApp', placeholder: 'Aparece al pie' }, { name: 'mail', label: 'Tu correo', placeholder: 'Opcional' }, '—',
-        { name: 'cond', label: 'Condiciones (una por línea)', type: 'textarea' }], v)}<p class="foot-note">Un concepto con precio 0 aparece como "Incluido". Tus datos se guardan para la próxima cotización.</p></div>`,
+    const emp = A.data.empresa || (A.data.empresa = {}), k = p.cot;
+    const ini = [k && k.k, p.paquete].find((x) => PROD[x]) || (/restaur|marisc|comida|fonda|taquer|cafe/i.test(p.giro || '') ? 'menu' : 'arranque');
+    const resumen = (f) => { const x = PROD[f.prod], iva = f.iva ? x.p * 0.16 : 0;
+      return `<div class="cot-tot"><b class="num">${pesos(x.p + iva)}</b><span>${iva ? `${pesos(x.p)} + ${pesos(iva)} de IVA` : 'Precio cerrado'}</span></div><ul>${x.inc.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p>No incluye ${esc(x.no)}.</p>`; };
+    A.sheet({ title: k ? 'Cambiar cotización ' + k.f : 'Cotizar', ok: 'Crear y ver', wide: true,
+      html: `<div class="v-prospectos-f">${A.form([{ name: 'cliente', label: 'Para', placeholder: 'Nombre del negocio' }, { name: 'prod', label: 'Qué le cotizas', type: 'select', options: Object.keys(PROD).map((x) => [x, PROD[x].n + ' · ' + pesos(PROD[x].p)]) }, { name: 'iva', label: 'Factura', type: 'select', options: [['', 'Sin factura'], ['1', 'Con factura (+16% IVA)']] }], { cliente: (k && k.c) || p.negocio || '', prod: ini, iva: k && k.iva ? '1' : '' })}
+        <div class="cot-res" data-res aria-live="polite">${resumen({ prod: ini, iva: k && k.iva })}</div></div>`,
+      onOpen(el) { const r = el.querySelector('[data-res]'); el.querySelectorAll('select').forEach((x) => x.addEventListener('change', () => { r.innerHTML = resumen(A.readForm(el)); })); },
       onOk(el) {
-        const f = A.readForm(el); if (!f.cliente) { A.toast('Escribe para quién es.'); return false; } if (!f.c1) { A.toast('Escribe al menos un concepto.'); return false; }
-        const items = [[f.c1, f.d1, Math.max(1, f.n1 || 1), f.p1 || 0]]; if (f.c2) items.push([f.c2, '', 1, f.p2 || 0]); if (f.c3) items.push([f.c3, '', 1, f.p3 || 0]);
+        const f = A.readForm(el), x = PROD[f.prod]; if (!f.cliente) { A.toast('Escribe para quién es.'); return false; }
         let folio = k && k.f; if (!folio) { emp.cotN = (emp.cotN || 0) + 1; folio = 'COT-' + new Date().getFullYear() + '-' + String(emp.cotN).padStart(4, '0'); }
-        Object.assign(emp, { cotNombre: f.nombre, cotTel: f.tel, cotMail: f.mail });
-        let cond = f.cond.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 12); if (!k && f.iva) cond = condBase(true).split('\n');
-        if (f.ent) cond = cond.map((c) => (/^El tiempo de entrega corre/.test(c) ? `Entrega estimada: ${f.ent} días naturales a partir del anticipo y de recibir fotos, textos y logotipo.` : c));
-        const q = { c: f.cliente, f: folio, d: (k && k.d) || hoy(), v: f.vig || 15, n: f.nombre, s: f.servicio, ss: (COT_PAQ[p.paquete || ''] || [])[1] || '', it: items, iva: f.iva ? 1 : 0, ant: f.ant || 0, ent: f.ent || 0, tel: f.tel, mail: f.mail, cond };
-        if (p.paquete === 'citas') q.mes = 'Servicio mensual de agenda y recordatorios: $650 al mes a partir de la publicación.';
+        const q = { k: f.prod, c: f.cliente, f: folio, d: hoy(), v: VIGENCIA, n: emp.cotNombre || 'Alan Martínez', s: x.n, ss: x.sub, it: [[x.n, x.sub, 1, x.p]], inc: x.inc, no: x.no, iva: f.iva ? 1 : 0, ant: ANTICIPO, ent: ENTREGA, tel: emp.cotTel || '', mail: emp.cotMail || '', cond: condDe(!!f.iva) };
         window.open(cotUrl(q), '_blank', 'noopener');
-        const tot = items.reduce((s, r) => s + r[2] * r[3], 0);
         A.commit('');
-        save(p.id, { cot: q, precio: p.precio || String(tot), etapa: ['nuevo', 'contactado', 'respondio'].includes(p.etapa || 'nuevo') ? 'propuesta' : p.etapa, enviado: true, respondio: p.respondio || 'si' }, 'Cotización ' + folio + ' por ' + A.fmt.money(tot * (q.iva ? 1.16 : 1))).then(() => { repaint(); A.toast('Cotización ' + folio + ' lista. Envíala desde la ficha.'); });
+        save(p.id, { cot: q, paquete: f.prod, precio: pesos(x.p), etapa: ['nuevo', 'contactado', 'respondio'].includes(p.etapa || 'nuevo') ? 'propuesta' : p.etapa, enviado: true, respondio: p.respondio || 'si' }, 'Cotización ' + folio + ': ' + x.n + ' por ' + A.fmt.money(x.p * (q.iva ? 1.16 : 1))).then(() => { repaint(); A.toast('Cotización ' + folio + ' lista. Envíala desde la ficha.'); });
       } });
   }
 
@@ -222,8 +225,8 @@
   const campos = (p) => [
     { name: 'negocio', label: 'Negocio', placeholder: 'Nombre del negocio' }, { name: 'giro', label: 'Giro', placeholder: 'Restaurante, taller, estética…' },
     { name: 'telefono', label: 'WhatsApp', placeholder: '10 dígitos' }, { name: 'direccion', label: 'Dirección', placeholder: 'Calle, colonia, municipio' }, '—',
-    { name: 'etapa', label: 'Etapa', type: 'select', options: ETAPAS }, { name: 'paquete', label: 'Paquete', type: 'select', options: PAQ.map((x) => [x[0], x[1]]) },
-    { name: 'precio', label: 'Precio cotizado', placeholder: 'Lo que le propusiste, ej. $4,200' },
+    { name: 'etapa', label: 'Etapa', type: 'select', options: ETAPAS }, { name: 'paquete', label: 'Paquete', type: 'select', options: paqOpc(p && p.paquete) },
+    { name: 'precio', label: 'Precio cotizado', placeholder: 'Lo que le propusiste, ej. $3,000' },
     { name: 'seguimiento', label: 'Seguimiento', type: 'date' }, '—',
     { name: 'notas', label: 'Notas', type: 'textarea', placeholder: 'Lo que te dijo, horarios, con quién hablar…' },
     { name: 'mensaje', label: 'Mensaje', type: 'textarea', placeholder: p ? mensajeBase(p) : 'Si lo dejas vacío se arma uno según el giro.' },
@@ -242,7 +245,7 @@
         el.querySelector('[data-mas]').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); A.ctx.open({ el: e.currentTarget, plain: true, items: [{ t: 'Copiar mensaje', ic: 'doc', run: copyMsg }, { t: 'Ver la muestra', ic: 'eye', href: muestra(p) }, { t: 'Compartir enlace de la muestra', ic: 'link', run: copyM }, wa(p) && { t: 'Llamar', ic: 'phone', href: 'tel:+52' + digits(p.telefono) }].filter(Boolean) }, r.left + r.width / 2, r.bottom); };
         const copyMsg = async () => { try { await navigator.clipboard.writeText(el.querySelector('[name=mensaje]').value.trim() || mensajeBase(p)); A.toast('Mensaje copiado.'); } catch (e) { A.toast('No se pudo copiar.'); } };
         el.querySelector('[data-cot]').onclick = (e) => { if (!p.cot) { close(); return setTimeout(() => cotizar(p), 320); } const r = e.currentTarget.getBoundingClientRect();
-          A.ctx.open({ el: e.currentTarget, plain: true, items: [waCot(p) && { t: 'Enviar por WhatsApp', ic: 'send', href: waCot(p) }, { t: 'Ver cotización ' + p.cot.f, ic: 'eye', href: cotUrl(p.cot) }, { t: 'Copiar enlace', ic: 'link', run: () => navigator.clipboard.writeText(cotUrl(p.cot)).then(() => A.toast('Enlace de la cotización copiado.'), () => A.toast('No se pudo copiar.')) }, { t: 'Editar cotización', ic: 'edit', sep: true, run: () => { close(); setTimeout(() => cotizar(S.items.find((x) => x.id === p.id) || p), 320); } }].filter(Boolean) }, r.left + r.width / 2, r.bottom); };
+          A.ctx.open({ el: e.currentTarget, plain: true, items: [waCot(p) && { t: 'Enviar por WhatsApp', ic: 'send', href: waCot(p) }, { t: 'Ver cotización ' + p.cot.f, ic: 'eye', href: cotUrl(p.cot) }, { t: 'Copiar enlace', ic: 'link', run: () => navigator.clipboard.writeText(cotUrl(p.cot)).then(() => A.toast('Enlace de la cotización copiado.'), () => A.toast('No se pudo copiar.')) }, { t: 'Cambiar cotización', ic: 'edit', sep: true, run: () => { close(); setTimeout(() => cotizar(S.items.find((x) => x.id === p.id) || p), 320); } }].filter(Boolean) }, r.left + r.width / 2, r.bottom); };
         const bp = el.querySelector('[data-proy]'); if (bp) bp.onclick = () => { close(); A.go('proyectos', p.proyectoId); };
         const bc = el.querySelector('[data-conv]'); if (bc) bc.onclick = async () => { const v = A.readForm(el); v.telefono = digits(v.telefono); v.etapa = 'ganado'; await save(p.id, Object.assign(v, { enviado: true, respondio: 'si' }), p.etapa !== 'ganado' ? 'Etapa: Ganado' : ''); close(); const pr = convertir(S.items.find((x) => x.id === p.id) || p); A.go('proyectos', pr.id); };
         let armed = false; const d = el.querySelector('[data-del]');

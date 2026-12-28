@@ -82,6 +82,11 @@ tfoot td.n{padding-left:16px;text-align:right}
 tfoot tr.big td,tfoot tr.big th{border-bottom:0;border-top:1.5px solid var(--tinta);padding-top:12px;font-weight:700;font-size:18px;color:var(--tinta)}
 tfoot tr.big small{display:inline;font-weight:500;font-size:13px;color:var(--tinta2);margin:0 0 0 6px}
 tfoot tr.sola td,tfoot tr.sola th{border-top:0}
+/* cotización de precio cerrado: lista en vez de tabla */
+.inc-l{list-style:none;margin:12px 0 0;padding:0}
+.inc-l li{display:grid;grid-template-columns:28px 1fr;align-items:start;padding:11px 0;border-bottom:1px solid var(--linea);overflow-wrap:anywhere}
+.inc-l svg{width:18px;height:18px;margin-top:3px;color:var(--wa)}
+.no-inc{margin:12px 0 0;font-size:14.5px;color:var(--tinta2)}
 .nota{margin:12px 0 0;font-size:14.5px;color:var(--tinta);padding:12px 14px;background:var(--papel);border-radius:12px}
 
 /* condiciones */
@@ -181,6 +186,7 @@ noscript .err{margin:0 auto;padding:72px 24px}
   tfoot tr.big td,tfoot tr.big th{font-size:12pt;padding-top:6pt}
   tfoot tr.big small{font-size:9pt}
   .nota{background:#fff;border:1pt solid var(--linea2);border-radius:6pt;font-size:9.5pt;padding:6pt 9pt;margin-top:6pt}
+  .inc-l{margin-top:4pt}.inc-l li{padding:4pt 0}.no-inc{font-size:9.5pt;margin-top:5pt}
   .cond ol{margin-top:4pt}
   .cond li{font-size:9.5pt;line-height:1.35;padding:3.5pt 0;grid-template-columns:20px 1fr}
   .sign{display:block;margin-top:5mm;padding-top:8pt;font-size:9.5pt}
@@ -261,24 +267,31 @@ noscript .err{margin:0 auto;padding:72px 24px}
   var tfila = function (cls, lab, val) { return '<tr class="' + cls + '"><td class="i h"></td><td class="tl m">' + lab + '</td><th class="tl h" colspan="2" scope="row">' + lab + '</th><td class="n">' + val + '</td></tr>'; };
   var aceptar = function (id) { return '<a class="btn wa"' + (id ? ' id="' + id + '"' : '') + ' target="_blank" rel="noopener" href="' + esc(waHref) + '">' + icoWa + 'Aceptar por WhatsApp</a>'; };
 
+  /* precio cerrado (trae q.inc): qué incluye y qué no. Las cotizaciones anteriores conservan su tabla de conceptos */
+  var inc = Array.isArray(q.inc) ? q.inc.filter(Boolean) : [], cerrada = inc.length > 0;
+  var icoOk = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var incluye = '<section class="sec-t"><h2>Qué incluye</h2><ul class="inc-l">' + inc.map(function (t) { return '<li>' + icoOk + '<span>' + esc(t) + '</span></li>'; }).join('') + '</ul>'
+    + (q.no ? '<p class="no-inc">No incluye ' + esc(q.no) + '.</p>' : '') + '</section>';
+
   document.title = 'Cotización' + (folio ? ' ' + folio : '') + ' · ' + cliente;
   el.innerHTML = '<article class="page">'
     + '<header class="top">' + marca + '<p class="doc"><span>' + fol + '</span>' + (fec ? '<span>' + fec + '</span>' : '') + '</p></header>'
     + '<div class="head"><section class="for">' + (folio || fec ? '<p class="folio">' + fol + (fec ? ' · ' + fec : '') + '</p>' : '')
     + '<p class="kick">Preparada para</p><h1' + (cliente.length > 22 ? ' class="largo"' : '') + '>' + esc(cliente) + '</h1>'
-    + '<p class="intro">Esta es la propuesta para su negocio. Si tiene dudas, escríbame y lo vemos.</p></section>'
+    + '<p class="intro">' + (cerrada ? 'Precio cerrado por lo que aparece en esta cotización.' : 'Esta es la propuesta para su negocio. Si tiene dudas, escríbame y lo vemos.') + '</p></section>'
     + '<div class="side"><section class="sum" aria-label="Resumen"><p class="srv">' + esc(q.s || 'Página web') + (q.ss ? '<small>' + esc(mayus(q.ss)) + '</small>' : '') + '</p>'
     + '<p class="total"><b>' + money(total) + '</b><span>MXN' + (q.iva ? ' · con IVA' : '') + '</span></p><dl>'
+    + (cerrada && q.iva ? '<div><dt>Precio</dt><dd>' + money(sub) + '</dd></div><div><dt>IVA 16%</dt><dd>' + money(iva) + '</dd></div>' : '')
     + (ant ? '<div><dt>Anticipo para iniciar (' + antTxt + '%)</dt><dd>' + money(anticipo) + '</dd></div>' : '')
     + (ent ? '<div><dt>Entrega estimada</dt><dd>' + ent + (ent === 1 ? ' día' : ' días') + '</dd></div>' : '')
     + (hasta ? '<div><dt>Válida hasta</dt><dd>' + esc(corta(hasta)) + '</dd></div>' : '<div><dt>Vigencia</dt><dd>' + dias + ' días</dd></div>')
     + '</dl></section>'
     + '<div class="acts">' + aceptar('ok') + '<p class="hint">Se abre WhatsApp con el mensaje listo para enviar.</p>'
     + '<div class="links"><button class="lnk" type="button" id="pdf">' + icoPdf + '<span>Guardar en PDF</span></button><button class="lnk" type="button" id="share">' + icoShare + '<span id="sharet">Compartir</span></button></div></div></div></div>'
-    + '<section class="sec-t"><h2>Conceptos</h2><table><thead><tr><th class="i h" scope="col">#</th><th scope="col">Concepto</th><th class="n h" scope="col">Cant.</th><th class="n h" scope="col">Unitario</th><th class="n" scope="col">Importe</th></tr></thead><tbody>' + rows + '</tbody><tfoot>'
+    + (cerrada ? incluye : '<section class="sec-t"><h2>Conceptos</h2><table><thead><tr><th class="i h" scope="col">#</th><th scope="col">Concepto</th><th class="n h" scope="col">Cant.</th><th class="n h" scope="col">Unitario</th><th class="n" scope="col">Importe</th></tr></thead><tbody>' + rows + '</tbody><tfoot>'
     + (q.iva ? tfila('st', 'Subtotal', money(sub)) + tfila('st', 'IVA 16%', money(iva)) : '')
     + tfila('big' + (q.iva ? '' : ' sola'), 'Total<small>MXN' + (q.iva ? ', con IVA' : '') + '</small>', money(total)) + '</tfoot></table>'
-    + (q.mes ? '<p class="nota">' + esc(q.mes) + '</p>' : '') + '</section>'
+    + (q.mes ? '<p class="nota">' + esc(q.mes) + '</p>' : '') + '</section>')
     + (cond.length ? '<section class="sec-t cond"><h2>Condiciones</h2><ol>' + cond.map(function (c) { return '<li><span>' + esc(c) + '</span></li>'; }).join('') + '</ol></section>' : '')
     + '<section class="cierre" aria-label="Aceptar la cotización"><p class="res"><b>Total ' + money(total) + ' MXN</b>' + (ant ? 'Anticipo para iniciar: ' + money(anticipo) : (q.iva ? 'Con IVA' : '')) + '</p><div>' + aceptar('') + '</div></section>'
     + '<footer class="sign"><span>Cotizó <b>' + esc(nombre) + '</b>'

@@ -80,3 +80,12 @@
 .v-prospectos-f .qa svg{width:19px;height:19px;stroke-width:2.1}
 .v-prospectos-f .qa[data-mas]{color:var(--ink2)}
 .v-prospectos-f .pr-big{width:100%;min-height:48px;justify-content:center;margin-bottom:14px;font-size:16px}
+
+/* cotizar: resumen de lo que verá el cliente */
+.v-prospectos-f .cot-res{margin-top:14px;padding:16px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);font-size:15px}
+.v-prospectos-f .cot-tot{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.v-prospectos-f .cot-tot b{font-size:28px;letter-spacing:-.02em}
+.v-prospectos-f .cot-tot span,.v-prospectos-f .cot-res p{color:var(--ink3);font-size:13.5px}
+.v-prospectos-f .cot-res ul{margin:10px 0;padding-left:18px}
+.v-prospectos-f .cot-res li{padding:3px 0}
+.v-prospectos-f .cot-res p{margin:0}
