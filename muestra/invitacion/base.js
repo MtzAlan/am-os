@@ -30,10 +30,10 @@ $('#agenda').href = 'https://calendar.google.com/calendar/render?' + new URLSear
 /* Confirmación: arma el mensaje y abre WhatsApp */
 let n = Math.min(2, pases);
 const pinta = () => {
-  const va = $('#si').checked, nom = $('#nombre').value.trim();
+  const va = $('#si').checked, nom = $('#nombre').value.trim(), pide = $('#cancion') ? $('#cancion').value.trim() : '';
   $('#num').textContent = n; $('#menos').disabled = n <= 1; $('#mas').disabled = n >= pases;
   $('#cuantos').hidden = !va;
-  const m = va ? `Hola, confirmo mi asistencia a ${I.evento}. ${nom ? 'Soy ' + nom + '. ' : ''}${n === 1 ? 'Va 1 persona.' : 'Vamos ' + n + ' personas.'}`
+  const m = va ? `Hola, confirmo mi asistencia a ${I.evento}. ${nom ? 'Soy ' + nom + '. ' : ''}${n === 1 ? 'Va 1 persona.' : 'Vamos ' + n + ' personas.'}${pide ? ' Quiero bailar: ' + pide + '.' : ''}`
     : `Hola${nom ? ', soy ' + nom : ''}. ${I.negar}`;
   $('#previa').textContent = m;
   $('#enviar').href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(m);
@@ -44,7 +44,8 @@ document.querySelectorAll('#confirma input').forEach((e) => e.addEventListener('
 $('#confirma').addEventListener('submit', (e) => e.preventDefault());
 pinta();
 
-/* Música: vals original hecho con el navegador, sin archivos ni derechos de terceros */
+/* Música: melodía original hecho con el navegador, sin archivos ni derechos de terceros */
+const K = I.compas || 3; // tiempos por compás
 let ac, sonando = false, reloj, paso = 0, prox = 0;
 const nota = (m, t, vol, dur) => {
   const f = 440 * 2 ** ((m - 69) / 12);
@@ -57,7 +58,7 @@ const nota = (m, t, vol, dur) => {
 };
 const cola = () => {
   while (prox < ac.currentTime + .4) {
-    const c = Math.floor(paso / 3) % I.acordes.length, b = paso % 3, a = I.acordes[c];
+    const c = Math.floor(paso / K) % I.acordes.length, b = paso % K, a = I.acordes[c];
     nota(b ? a[b] : a[0], prox, b ? .035 : .06, 1.4);
     if (b) nota(a[3], prox, .025, 1.2);
     const mel = I.melodia[paso % I.melodia.length];
@@ -76,9 +77,14 @@ const musica = async (on) => {
 $('#musica').onclick = () => musica(!sonando);
 document.addEventListener('visibilitychange', () => { if (document.hidden && sonando) musica(false); });
 
-/* Apertura */
+/* Apertura: corre el video del render y al final deja la imagen fija en alta */
 $('#abrir').onclick = () => {
+  const v = $('#escena video'), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let hecho = false;
+  const fin = () => { if (hecho) return; hecho = true; R.classList.remove('cerrada'); R.classList.add('lista'); $('#abrir').remove(); $('#titulo').focus({ preventScroll: true }); };
   R.classList.add('abierta'); musica(true);
-  setTimeout(() => { R.classList.remove('cerrada'); $('#abrir').remove(); $('#titulo').focus({ preventScroll: true }); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : I.apertura);
+  if (quieto) return fin();
+  v.addEventListener('ended', fin); setTimeout(fin, 4500);
+  v.play().catch(fin);
 };
 }

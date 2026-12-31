@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XV años de Regina</title>
-<meta name="claude:search" content="Invitación digital de XV años, muestra con nombres inventados. Al tocarla se abre el vestido rojo de la quinceañera y suena un vals; trae fecha, cuenta regresiva, corte de honor, mapas, programa y confirmación por WhatsApp. Celeste y rojo cereza.">
+<meta name="claude:search" content="Invitación digital de XV años, muestra con nombres inventados. Al tocarla gira y se abre, en render 3D, el vestido rojo de la quinceañera y suena un vals; trae fecha, cuenta regresiva, corte de honor, mapas, programa y confirmación por WhatsApp. Celeste y rojo cereza.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#B9D3F5">
 <script>document.documentElement.className='cerrada'</script>
@@ -22,18 +22,18 @@ a{color:inherit}svg{display:block}
 section,footer{padding:72px 24px}.in{max-width:560px;margin:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:25px;background:var(--rojo);color:#fff;font:800 16px/1.2 Mulish,sans-serif;text-decoration:none}
 
-.porta{height:max(100svh,640px);position:relative;overflow:hidden;background:var(--cielo)}
-.vestido{position:absolute;left:50%;top:5svh;height:calc(100% - 5svh);width:calc(max(100svh,640px)*.594);transform:translateX(-50%)}
-.vestido svg{width:100%;height:100%;overflow:visible}
-.capa{transform-box:fill-box;transform-origin:50% 0;transition:transform 1.5s cubic-bezier(.2,1.25,.4,1)}
-.cerrada .capa{transform:scale(.27,.5)}.cerrada.abierta .capa{transform:none}
-.nombre{position:absolute;inset:auto 0 0;padding:0 24px 76px;color:#fff;text-align:center;transition:opacity .7s 1s}
-.cerrada .nombre{opacity:0;visibility:hidden}.cerrada.abierta .nombre{opacity:1;visibility:visible}
-h1{font-size:clamp(112px,34vw,170px);line-height:.8;margin-bottom:44px}
-.nombre p{font-size:18px;font-weight:600;line-height:1.45}
-#abrir{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer;color:var(--noche);z-index:3;display:none;align-items:flex-end;justify-content:center;padding:0 24px 5svh;font:600 17px/1.4 Mulish,sans-serif;transition:opacity .3s}
-#abrir b{display:block;font:700 44px/1 var(--t);margin-bottom:8px}
+.porta{position:relative;height:max(100svh,600px);overflow:hidden;color:#fff;text-align:center;background:var(--rojo)}
+#escena,#escena img,#escena video{position:absolute;inset:0;width:100%;height:100%}#escena img,#escena video{object-fit:cover;object-position:50% 45%}
+#escena video{transition:opacity .35s}.lista #escena video{opacity:0}
+.cerrada #escena img{visibility:hidden}.cerrada.abierta #escena img{visibility:hidden}
+.texto{position:absolute;inset:auto 0 0;padding:0 24px 72px;transition:opacity .8s 1.5s}
+.cerrada .texto{opacity:0;visibility:hidden}.cerrada.abierta .texto{opacity:1;visibility:visible}
+h1{font-size:clamp(112px,34vw,170px);line-height:.8;margin-bottom:40px;text-shadow:0 2px 18px rgba(90,0,20,.55)}
+.texto p{font-size:18px;font-weight:800;line-height:1.45;text-shadow:0 1px 10px rgba(90,0,20,.8)}
+#abrir{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer;color:var(--noche);z-index:3;display:none;align-items:flex-end;justify-content:center;padding:0 24px 4svh;font:600 17px/1.4 Mulish,sans-serif;transition:opacity .3s}
+#abrir b{display:block;font:700 44px/1 var(--t);margin-bottom:6px}
 .cerrada #abrir{display:flex}.abierta #abrir{opacity:0}
+.foto{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 
 .para{background:var(--vino);color:#fff;text-align:center}
 .para .q{font:700 clamp(48px,14vw,68px)/1 var(--t);margin:6px 0 10px;overflow-wrap:anywhere}
@@ -65,15 +65,16 @@ fieldset label:has(:checked){background:#fff;color:var(--rojo)}fieldset label:ha
 #previa{background:var(--vino);padding:14px 18px;border-radius:18px;font-size:16px}
 .conf .btn{background:#fff;color:var(--vino);width:100%}
 footer{background:var(--vino);color:#fff;text-align:center;padding:52px 24px 104px}footer .g{font:700 50px/1 var(--t);margin-bottom:20px}footer .nota{font-size:15px;color:var(--rosa)}
-#musica{position:fixed;right:16px;bottom:16px;z-index:4;min-height:46px;padding:0 18px;border:0;border-radius:23px;background:var(--noche);color:#fff;font:800 14px Mulish,sans-serif;cursor:pointer}.cerrada #musica{display:none}
-@media(min-width:760px){.lugares{display:grid;grid-template-columns:1fr 1fr;gap:32px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#musica{position:fixed;right:14px;bottom:14px;z-index:4;width:48px;height:48px;border:0;border-radius:50%;background:var(--noche);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px}#musica i{width:3px;height:16px;border-radius:2px;background:#fff;transform:scaleY(.3)}#musica[aria-pressed=true] i{animation:son .7s infinite alternate ease-in-out}#musica i:nth-of-type(2){animation-delay:-.3s!important}#musica i:nth-of-type(3){animation-delay:-.5s!important}@keyframes son{to{transform:scaleY(1)}}#musica span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cerrada #musica{display:none}
+@media(min-width:760px) and (min-aspect-ratio:1/1){.porta{display:grid;grid-template-columns:56.25svh 1fr}#escena{position:relative;inset:auto;height:100%}.texto,#abrir{position:relative!important;inset:auto!important;grid-column:2;grid-row:1;width:100%;height:100%;padding:0 40px!important;display:flex;flex-direction:column;align-items:center;justify-content:center}.porta:not(:has(#abrir)) .texto{display:flex}.porta{background:var(--rojo)}.cerrada .porta{background:var(--cielo)}h1{font-size:clamp(80px,9vw,150px)}html:not(.cerrada) #abrir{display:none}}
+@media(min-width:760px){.foto{aspect-ratio:21/9}.lugares{display:grid;grid-template-columns:1fr 1fr;gap:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="porta">
-  <div class="vestido" aria-hidden="true"><svg id="v" viewBox="0 0 500 800" preserveAspectRatio="xMidYMin slice"></svg></div>
-  <div class="nombre"><h1 id="titulo" tabindex="-1">Regina</h1><p>Mis XV años<br>Sábado 12 de junio de 2027<br>Guadalajara</p></div>
+  <div id="escena"><img src="img/xv-2.webp" alt="Quinceañera de espaldas con vestido rojo de olanes y corona"><video src="img/xv.mp4" poster="img/xv-1.webp" muted playsinline preload="auto" aria-hidden="true"></video></div>
+  <div class="texto"><h1 id="titulo" tabindex="-1">Regina</h1><p>Mis XV años<br>Sábado 12 de junio de 2027<br>Guadalajara</p></div>
   <button id="abrir"><span><b>Tienes una invitación</b>Toca el vestido para que empiece el vals</span></button>
 </header>
 <main>
@@ -102,6 +103,7 @@ footer{background:var(--vino);color:#fff;text-align:center;padding:52px 24px 104
   <ol id="noche"></ol>
   <a class="btn" id="agenda" href="#">Guardar en mi calendario</a>
 </div></section>
+<img class="foto" src="img/corona.webp" alt="Corona dorada sobre satín rojo" loading="lazy">
 <section class="det"><div class="in">
   <div><h2>Qué ponerse</h2><p>Formal. Usa el color que quieras menos el rojo, que esa noche es de Regina.</p></div>
   <div><h2>Regalos</h2><p>Habrá lluvia de sobres. Encontrarás el buzón junto a la mesa de dulces.</p></div>
@@ -117,31 +119,10 @@ footer{background:var(--vino);color:#fff;text-align:center;padding:52px 24px 104
   </form>
 </div></section>
 </main>
-<footer><p class="g">Nos vemos en la pista</p><p class="nota">Invitación de muestra. La quinceañera, el salón y los horarios son inventados.</p></footer>
-<button id="musica" aria-pressed="false"><span>Poner música</span></button>
+<footer><p class="g">Nos vemos en la pista</p><p class="nota">Invitación de muestra. La quinceañera, el salón y los horarios son inventados. Las imágenes son renders; en la tuya van tus fotos.</p></footer>
+<button id="musica" aria-pressed="false"><i></i><i></i><i></i><span>Poner música</span></button>
 <script>
 {
-/* Vestido: capas de tul con orilla ondulada, de abajo hacia arriba */
-const tonos=['#8D0F2B','#A81631','#CF1F3C','#B81935','#D93850','#C41C39','#E25266'];
-const capa=(y,h,a,b,n,c)=>{ // y inicio, h alto, a medio ancho arriba, b medio ancho abajo
-  let p=`M${250-a} ${y}Q250 ${y-10} ${250+a} ${y}Q${250+b*.86} ${y+h*.35} ${250+b} ${y+h}`;const w=2*b/n;
-  const yy=(x)=>y+h+38*(1-((x-250)/b)**2);
-  for(let i=1;i<=n;i++){const x=250+b-i*w;p+=`Q${x+w/2} ${yy(x+w/2)+30} ${x} ${yy(x)}`}
-  const pl=Array.from({length:n-1},(_,i)=>{const x=250-b+(i+1)*w;return `M${x} ${yy(x)}Q${250+(x-250)*.8} ${y+h*.5} ${250+(x-250)*a/b} ${y+4}`}).join('');
-  return `<g class="capa"><path d="${p}Q${250-b*.86} ${y+h*.35} ${250-a} ${y}Z" fill="${c}"/><path d="${pl}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.6"/></g>`};
-const L=[[262,560,40,470,17],[256,450,38,420,15],[252,345,36,350,13],[248,250,34,272,11],[244,168,32,196,9],[240,98,30,126,7],[236,44,28,72,5]];
-const flor=(x,y,s,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}">${[0,72,144,216,288].map(r=>`<ellipse cy="-6" rx="4.4" ry="6" transform="rotate(${r})"/>`).join('')}<circle r="2.6" fill="#E9B949"/></g>`;
-const piel='#C98A64',pelo='#2B1712';
-document.getElementById('v').innerHTML=`${L.map((l,i)=>capa(...l,tonos[i])).join('')}
-<g><path d="M205 132C182 150 166 178 160 206C164 224 184 236 205 243L209 233C194 224 182 214 180 206C186 188 200 172 214 160Z" fill="${piel}"/><path d="M295 132C318 150 334 178 340 206C336 224 316 236 295 243L291 233C306 224 318 214 320 206C314 188 300 172 286 160Z" fill="${piel}"/>
-<path d="M238 92H262V114Q284 119 298 134L288 172H212L202 134Q216 119 238 114Z" fill="${piel}"/>
-<path d="M208 152Q230 166 250 150Q270 166 292 152Q288 196 279 240Q250 252 221 240Q212 196 208 152Z" fill="#CF1F3C"/>
-<path d="M243 172L257 184M257 172L243 184M243 190L257 202M257 190L243 202M243 208L257 220M257 208L243 220" stroke="#FFD9DE" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M193 150Q200 136 214 146Q212 160 198 162Z M307 150Q300 136 286 146Q288 160 302 162Z" fill="#E25266"/>
-<ellipse cx="250" cy="72" rx="24" ry="30" fill="${pelo}"/><circle cx="250" cy="60" r="21" fill="${pelo}"/><path d="M236 52Q250 66 264 52M234 64Q250 78 266 64" stroke="#5A352A" stroke-width="2" fill="none"/>
-<path d="M227 88Q220 104 226 122M273 88Q280 104 274 122" stroke="${pelo}" stroke-width="3" fill="none" stroke-linecap="round"/>
-<g transform="translate(0 14)"><path d="M224 38L229 12L240 27L250 4L260 27L271 12L276 38Q250 28 224 38Z" fill="#E9B949"/><circle cx="250" cy="5" r="3.4" fill="#fff"/><circle cx="229" cy="12" r="2.8" fill="#fff"/><circle cx="271" cy="12" r="2.8" fill="#fff"/></g>
-<path d="M203 233Q218 232 228 244Q219 252 203 243ZM297 233Q282 232 272 244Q281 252 297 243Z" fill="${piel}"/>${flor(231,80,.9)}${flor(269,80,.9)}${flor(250,240,1.5)}${flor(232,238,1.1,'#FFD9DE')}${flor(268,238,1.1,'#FFD9DE')}</g>`;
 const ic={
  misa:'<path d="M20 4V14M16 8H24M8 36V22L20 14L32 22V36ZM17 36V29a3 3 0 0 1 6 0V36"/>',
  copa:'<path d="M12 6H28L26 17a6 6 0 0 1-12 0ZM20 23V34M13 34H27"/>',
@@ -150,7 +131,7 @@ const ic={
  mun:'<circle cx="20" cy="11" r="6"/><path d="M20 17L31 35H9ZM14 27H26"/>',
  disco:'<circle cx="20" cy="22" r="13"/><path d="M20 9V3M8 18H32M8 27H32M20 9C13 17 13 27 20 35C27 27 27 17 20 9"/>'};
 document.getElementById('noche').innerHTML=[['misa','6:00','Misa'],['copa','8:00','Recepción y brindis'],['vals','9:00','Vals con chambelanes y con papá'],['zap','9:30','Cambio de zapatillas'],['mun','9:45','Última muñeca'],['disco','10:00','Cena y pista abierta']].map(([i,h,t])=>`<li><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><b>${h}</b>${t}</li>`).join('');
-window.INV={inicio:'2027-06-12T18:00:00-06:00',fin:'2027-06-13T02:00:00-06:00',titulo:'XV años de Regina',evento:'los XV años de Regina',negar:'No podré ir a los XV años de Regina. Le mando un abrazo.',lugar:'Templo Expiatorio, Guadalajara, Jalisco',apertura:1900,pulso:.32,onda:'sine',timbre:[[1,1],[3,.22],[5.4,.07]],
+window.INV={inicio:'2027-06-12T18:00:00-06:00',fin:'2027-06-13T02:00:00-06:00',titulo:'XV años de Regina',evento:'los XV años de Regina',negar:'No podré ir a los XV años de Regina. Le mando un abrazo.',lugar:'Templo Expiatorio, Guadalajara, Jalisco',pulso:.32,onda:'sine',timbre:[[1,1],[3,.22],[5.4,.07]],
  acordes:[[53,65,69,72],[53,65,69,72],[50,65,69,74],[50,65,69,74],[55,65,70,74],[55,65,70,74],[48,64,70,72],[48,64,70,72]],
  melodia:[81,0,84, 89,0,88, 86,0,81, 81,0,0, 82,0,86, 91,0,89, 88,0,84, 84,0,0, 81,0,84, 89,0,93, 91,0,89, 86,0,0, 82,86,89, 94,0,91, 88,91,88, 89,0,0]};
 }
