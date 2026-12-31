@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boda de Valeria y Andrés</title>
+<meta name="claude:search" content="Invitación digital de boda formal, muestra con nombres inventados. Un sobre con sello de lacre, en render 3D, se abre y sale la tarjeta. Verde botella, papel marfil, oro y guinda.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#173627">
+<script>document.documentElement.className='cerrada'</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Gilda+Display&display=swap">
+<link rel="stylesheet" href="forma.css">
+<style>
+:root{--fondo:#173627;--tinta:#1B2B22;--papel:#FBF3E2;--oro:#D9B36A;--guinda:#7A1027;--t:"Pinyon Script","Snell Roundhand",cursive;--c:"Gilda Display",Georgia,serif;--r:0px;--foco:#D9B36A;--btn:var(--guinda);--btnt:#fff;--sel:#FBF3E2;--selt:#173627;--previa:#0E2419;--boton:#7A1027}
+.porta{color:var(--papel)}
+.texto{padding-top:63.5svh}.texto h1{font-size:clamp(50px,14.5vw,74px);line-height:.98;margin-bottom:14px}.texto p{font-size:19px;line-height:1.45}
+#abrir{padding-top:68svh}#abrir b{font-size:44px}
+h2{font-size:clamp(50px,14vw,72px);line-height:1}
+main{text-align:center}
+.carta{background:var(--fondo);color:var(--papel);padding:24px}
+.hoja{background:var(--papel);color:var(--tinta);max-width:640px;margin:auto;padding:64px 24px;box-shadow:inset 0 0 0 10px var(--papel),inset 0 0 0 11.5px #B98B3C}
+.hoja .padres{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 30px;line-height:1.4}
+.hoja .q{font-size:clamp(44px,12.5vw,62px);line-height:1;color:var(--guinda);margin:8px 0}
+.hoja .msg{max-width:30ch;margin:0 auto 34px;font-size:20px}
+.reloj{background:var(--guinda);color:#fff}
+.donde{background:var(--papel)}.donde h2,.prog h2{color:var(--guinda)}
+.lugar{margin-top:44px}.lugar h3{font:400 28px/1.2 var(--c)}.lugar .hora{font-size:20px;color:#7A5A1C;margin-bottom:4px}.lugar p+a{margin-top:18px}
+.prog{background:var(--papel);padding-top:0}
+.prog li{padding:16px 0}.prog li b{display:block;font:400 34px/1.1 var(--c);color:var(--fondo);font-variant-numeric:lining-nums}
+.prog .btn{margin-top:26px}
+.det{background:var(--fondo);color:var(--papel)}.det h2{color:var(--oro)}.det div+div{margin-top:52px}.det p{margin:14px auto 0;max-width:36ch}
+.conf{background:var(--fondo);color:var(--papel);padding-top:20px}.conf h2{color:var(--oro);margin-bottom:10px}
+footer{background:var(--guinda);color:#fff}footer .g{font-size:46px}
+@media(min-width:760px){.lugares{display:grid;grid-template-columns:1fr 1fr;gap:40px}}
+</style>
+</head>
+<body>
+<header class="porta">
+  <div id="escena"><img src="img/sobre-2.webp" alt="Tarjeta marfil con iniciales doradas V y A saliendo de un sobre, entre rosas de papel y eucalipto"><video src="img/sobre.mp4" poster="img/sobre-1.webp" muted playsinline preload="auto" aria-hidden="true"></video></div>
+  <div class="texto"><h1 id="titulo" tabindex="-1">Valeria y Andrés</h1><p>Sábado 6 de noviembre de 2027<br>Guadalajara, Jalisco</p></div>
+  <button id="abrir"><b>Tiene una invitación</b>Toque el sello para abrirla</button>
+</header>
+<main>
+<section class="carta"><div class="hoja">
+  <p>Con la bendición de nuestros padres</p>
+  <div class="padres"><p>Elena Cárdenas<br>Jorge Villaseñor</p><p>Patricia Robles<br>Andrés Montaño</p></div>
+  <p class="msg">tenemos el honor de invitarle a nuestra boda y a la cena que ofreceremos después de la ceremonia.</p>
+  <p>Para</p><p class="q" id="para">Familia Ruiz Ortega</p><p id="pases"></p>
+</div></section>
+<section class="reloj"><div class="in"><div id="cuenta" aria-label="Tiempo que falta"></div></div></section>
+<section class="donde"><div class="in">
+  <h2>La cita</h2>
+  <div class="lugares">
+  <div class="lugar"><p class="hora">6:00 de la tarde</p><h3>Ceremonia religiosa</h3><p>Templo de San José de Gracia, centro de Guadalajara.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Templo+San+Jos%C3%A9+de+Gracia+Guadalajara+Jalisco">Ver mapa del templo</a></div>
+  <div class="lugar"><p class="hora">8:00 de la noche</p><h3>Recepción</h3><p>Casa Magnolia, colonia Lafayette. Valet parking en la entrada.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Colonia+Lafayette+Guadalajara+Jalisco">Ver mapa del salón</a></div>
+  </div></div></section>
+<section class="prog"><div class="in">
+  <h2>La velada</h2>
+  <ol><li><b>6:00</b>Ceremonia</li><li><b>8:00</b>Coctel con cuarteto de cuerdas</li><li><b>9:00</b>Cena y brindis</li><li><b>10:30</b>Primer baile</li><li><b>11:00</b>Orquesta</li></ol>
+  <a class="btn" id="agenda" href="#">Guardar en mi calendario</a>
+</div></section>
+<section class="det"><div class="in">
+  <div><h2>Etiqueta</h2><p>Traje oscuro y vestido largo. El blanco queda reservado para la novia.</p></div>
+  <div><h2>Solo adultos</h2><p>Queremos mucho a sus hijos. Esta noche les pedimos que la disfruten ustedes.</p></div>
+  <div><h2>Mesa de regalos</h2><p>Su compañía es lo que más nos importa. Habrá un buzón para sobres en la recepción.</p></div>
+</div></section>
+<section class="conf"><div class="in">
+  <h2>Su respuesta</h2><p>Le agradeceremos confirmar antes del 10 de octubre.</p>
+  <form id="confirma">
+    <div><label class="t" for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" placeholder="Nombre y apellido"></div>
+    <fieldset aria-label="Asistencia"><label><input type="radio" name="va" id="si" checked>Sí voy</label><label><input type="radio" name="va" id="no">No puedo ir</label></fieldset>
+    <div id="cuantos"><span>¿Cuántos van?</span><button type="button" id="menos" aria-label="Quitar una persona">−</button><output id="num"></output><button type="button" id="mas" aria-label="Agregar una persona">+</button></div>
+    <p id="previa" aria-live="polite"></p>
+    <a class="btn" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+  </form>
+</div></section>
+</main>
+<footer><p class="g">Con cariño, Valeria y Andrés</p><p class="nota">Invitación de muestra. Los novios, el salón y los horarios son inventados. Las imágenes son renders; en la tuya van tus fotos.</p></footer>
+<button id="musica" aria-pressed="false"><i></i><i></i><i></i><span>Poner música</span></button>
+<script>
+window.INV={"inicio":"2027-11-06T18:00:00-06:00","fin":"2027-11-07T02:00:00-06:00","titulo":"Boda de Valeria y Andrés","evento":"la boda de Valeria y Andrés","negar":"No podré acompañarlos en la boda de Valeria y Andrés. Les mando un abrazo.","lugar":"Templo de San José de Gracia, Guadalajara, Jalisco","pulso":0.44,"onda":"sine","timbre":[[1,1],[2,0.3],[3,0.12]],"acordes":[[50,62,66,69],[45,61,64,69],[47,62,66,71],[42,61,66,69],[43,59,62,67],[50,62,66,69],[43,59,62,71],[45,61,64,67]],"melodia":[78,0,81,76,0,0,74,0,78,73,0,0,71,0,74,69,0,74,71,0,79,76,73,0]};
+</script>
+<script src="base.js"></script>
+</body>
+</html>

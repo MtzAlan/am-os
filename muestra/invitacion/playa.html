@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boda de Renata y Bruno</title>
+<meta name="claude:search" content="Invitación digital de boda en la playa, muestra con nombres inventados. Una concha en render 3D se abre y muestra los anillos. Turquesa, arena y coral.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12868A">
+<script>document.documentElement.className='cerrada'</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Outfit:wght@400;600&display=swap">
+<link rel="stylesheet" href="forma.css">
+<style>
+:root{--fondo:#12868A;--tinta:#0B3C44;--arena:#F6D79C;--coral:#E2502F;--espuma:#E3F6F3;--t:Caprasimo,Georgia,serif;--c:Outfit,system-ui,sans-serif;--r:26px;--foco:#0B3C44;--btn:var(--tinta);--btnt:#fff;--sel:#fff;--selt:#A83418;--previa:#A83418;--boton:#0B3C44}
+.porta{color:#fff}
+#escena img,#escena video{object-position:50% 50%}
+.texto{justify-content:flex-end;padding-bottom:max(64px,8svh)}.texto h1{font-size:clamp(30px,10.3vw,70px);line-height:1;margin-bottom:12px}.texto p{font-size:19px;line-height:1.4;font-weight:600}
+#abrir{justify-content:flex-end;padding-bottom:8svh}#abrir b{font-size:min(9vw,34px)}
+h2{font-size:clamp(38px,10.5vw,56px);line-height:1.02}h3{font-size:26px;line-height:1.15}
+.para{background:var(--fondo);color:#fff;padding-top:36px}.para .q{font-size:clamp(34px,10vw,50px);line-height:1.08;margin:4px 0 8px;color:var(--arena)}.para .msg{margin:26px 0 44px;font-size:21px;max-width:32ch}
+.dias{padding:0}.dia{padding:56px 24px 60px}.dia .in{display:grid;gap:18px}
+.dia h2{font-size:clamp(46px,13vw,68px)}.dia .cuando{font-weight:600;font-size:18px}
+.dia:nth-child(1){background:var(--arena)}.dia:nth-child(2){background:#F58A5B}.dia:nth-child(3){background:var(--espuma)}
+.dia li{display:grid;grid-template-columns:88px 1fr;gap:14px;padding:8px 0}.dia li b{font-weight:600;font-variant-numeric:tabular-nums}
+.dia .btn{justify-self:start}
+.det{background:#fff}.det div+div{margin-top:44px}.det h2{color:var(--fondo)}.det p{margin-top:12px;max-width:42ch}
+.det ul{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}.det li{background:var(--espuma);border-radius:22px;padding:9px 16px}
+.conf{background:var(--coral);color:#fff}.conf h2+p{margin-top:10px;font-weight:600}
+footer{background:var(--tinta);color:#fff}
+</style>
+</head>
+<body>
+<header class="porta">
+  <div id="escena"><img src="img/playa-2.webp" alt="Concha abierta con dos anillos de oro y perlas sobre la arena, junto al mar"><video src="img/playa.mp4" poster="img/playa-1.webp" muted playsinline preload="auto" aria-hidden="true"></video></div>
+  <div class="texto"><h1 id="titulo" tabindex="-1">Renata y Bruno</h1><p>Nos casamos descalzos en Sayulita<br>Sábado 8 de mayo de 2027</p></div>
+  <button id="abrir"><b>Tienes una invitación</b>Toca la concha para abrirla</button>
+</header>
+<main>
+<section class="para"><div class="in">
+  <p>Esta invitación es para</p><p class="q" id="para">Familia Ruiz Ortega</p><p id="pases"></p>
+  <p class="msg">Nos conocimos en una clase de surf en la que ninguno de los dos se pudo parar en la tabla. Volvemos a esa misma playa.</p>
+  <div id="cuenta" aria-label="Tiempo que falta"></div>
+</div></section>
+<section class="dias" aria-label="El fin de semana">
+  <div class="dia"><div class="in"><h2>Viernes</h2><p class="cuando">7 de mayo, para los que lleguen antes</p><ul><li><b>7:30 pm</b>Tacos de pescado y fogata en la playa</li></ul></div></div>
+  <div class="dia"><div class="in"><h2>Sábado</h2><p class="cuando">8 de mayo, la boda</p><ul><li><b>5:30 pm</b>Ceremonia frente al mar, Playa Los Muertos</li><li><b>7:15 pm</b>Brindis con la puesta de sol</li><li><b>8:00 pm</b>Cena en Terraza Caracola</li><li><b>10:00 pm</b>Cumbia hasta que cierren</li></ul><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Playa+Los+Muertos+Sayulita+Nayarit">Ver mapa de la playa</a><a class="btn" id="agenda" href="#">Guardar en mi calendario</a></div></div>
+  <div class="dia"><div class="in"><h2>Domingo</h2><p class="cuando">9 de mayo, la despedida</p><ul><li><b>11:00 am</b>Chilaquiles, café y agua de coco</li></ul></div></div>
+</section>
+<section class="det"><div class="in">
+  <div><h2>Qué llevar</h2><ul><li>Ropa fresca y clara</li><li>Sandalias</li><li>Algo ligero para la noche</li><li>Repelente</li></ul><p>La ceremonia es sobre arena. Deja los tacones en casa.</p></div>
+  <div><h2>Cómo llegar</h2><p>El aeropuerto más cercano es Puerto Vallarta, a cerca de una hora en coche. Desde Guadalajara saldrá una camioneta el viernes a las 9 de la mañana. Avísanos si quieres lugar.</p></div>
+  <div><h2>Dónde quedarse</h2><p>Apartamos 20 cuartos en Posada del Sol con precio especial. Di que vienes a la boda de Renata y Bruno.</p></div>
+</div></section>
+<section class="conf"><div class="in">
+  <h2>¿Te esperamos?</h2><p>Confirma antes del 1 de abril.</p>
+  <form id="confirma">
+    <div><label class="t" for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" placeholder="Nombre y apellido"></div>
+    <fieldset aria-label="Asistencia"><label><input type="radio" name="va" id="si" checked>Sí voy</label><label><input type="radio" name="va" id="no">No puedo ir</label></fieldset>
+    <div id="cuantos"><span>¿Cuántos van?</span><button type="button" id="menos" aria-label="Quitar una persona">−</button><output id="num"></output><button type="button" id="mas" aria-label="Agregar una persona">+</button></div>
+    <p id="previa" aria-live="polite"></p>
+    <a class="btn" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+  </form>
+</div></section>
+</main>
+<footer><p class="g">Nos vemos en el mar</p><p class="nota">Invitación de muestra. Los novios, la terraza, la posada y los horarios son inventados. Las imágenes son renders; en la tuya van tus fotos.</p></footer>
+<button id="musica" aria-pressed="false"><i></i><i></i><i></i><span>Poner música</span></button>
+<script>
+window.INV={"inicio":"2027-05-08T17:30:00-06:00","fin":"2027-05-09T02:00:00-06:00","titulo":"Boda de Renata y Bruno","evento":"la boda de Renata y Bruno","negar":"No podré acompañarlos en la boda de Renata y Bruno. Les mando un abrazo.","lugar":"Playa Los Muertos, Sayulita, Nayarit","compas":4,"pulso":0.27,"onda":"triangle","timbre":[[1,1],[2,0.15]],"acordes":[[48,64,67,72],[45,64,69,72],[41,65,69,72],[43,62,67,71]],"melodia":[76,0,79,0,84,0,79,76,0,81,0,79,76,0,0,0,77,0,81,0,84,0,81,77,79,0,74,0,71,0,0,0]};
+</script>
+<script src="base.js"></script>
+</body>
+</html>

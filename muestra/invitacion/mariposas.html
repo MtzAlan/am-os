@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XV años de Camila</title>
+<meta name="claude:search" content="Invitación digital de XV años con mariposas, muestra con nombres inventados. Al tocar la caja, en render 3D, salen mariposas que forman un aro con el nombre. Violeta, lila y ámbar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6A48C8">
+<script>document.documentElement.className='cerrada'</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="forma.css">
+<style>
+:root{--fondo:#6A48C8;--tinta:#2A1460;--lila:#EBDFFF;--ambar:#FFB84D;--hondo:#341A7A;--t:"Fleur De Leah","Snell Roundhand",cursive;--c:Quicksand,system-ui,sans-serif;--r:26px;--foco:#FFB84D;--btn:var(--ambar);--btnt:#2A1460;--sel:#FFB84D;--selt:#2A1460;--previa:#341A7A;--boton:#2A1460}
+body{font-weight:500}
+.porta{color:#fff}
+.texto,#abrir{inset:18svh 0 auto;height:44svh;justify-content:center}
+.texto h1{font-size:min(29vw,14svh);line-height:.8;margin-bottom:2.4svh}.texto p{font-size:18px;font-weight:700;line-height:1.35}
+#abrir{inset:0;height:100%;padding-bottom:20svh}#abrir span{max-width:230px}#abrir b{font-size:50px;line-height:.95}
+h2{font-size:clamp(60px,17vw,88px);line-height:.95}h3{font:700 21px/1.25 var(--c)}
+.para{background:var(--fondo);color:#fff;text-align:center;padding-top:44px}.para .q{font-size:clamp(56px,16vw,80px);line-height:.95;margin:10px 0 14px}.para .msg{margin:26px auto 44px;font-size:20px;max-width:32ch}
+#cuenta b{font:700 clamp(30px,9.5vw,46px)/1.15 var(--c)!important}
+.velas{background:var(--hondo);color:#fff}.velas h2{color:var(--ambar)}.velas .in>p{margin-top:16px}
+.velas ol{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 10px;margin-top:44px;text-align:center}
+.velas li{font-size:16px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:10px}
+.velas li::before{content:"";width:9px;height:14px;border-radius:60% 60% 50% 50%/80% 80% 40% 40%;background:var(--ambar);box-shadow:0 0 16px 5px rgba(255,184,77,.55);margin-bottom:-7px}
+.velas li i{width:13px;height:calc(34px + var(--h)*1px);background:var(--lila);border-radius:3px 3px 0 0}
+.velas li{justify-content:flex-start}
+.donde{background:var(--lila)}.lugar{margin-top:32px}.lugar p{margin:4px 0 16px}.lugar .hora{font-weight:700;color:var(--fondo);margin:0}
+.prog{background:#fff}.prog ol{margin:30px 0}.prog li{display:flex;gap:18px;padding:12px 0;font-size:19px;align-items:baseline}.prog li b{flex:0 0 62px;font-weight:700;color:var(--fondo);font-variant-numeric:tabular-nums}
+.det{background:var(--ambar)}.det div+div{margin-top:40px}.det p{margin-top:12px}
+.conf{background:var(--fondo);color:#fff}.conf h2+p{margin-top:12px}
+#num{font:700 28px/1 var(--c)}
+footer{background:var(--hondo);color:#fff}footer .g{font-size:60px;line-height:1}
+@media(min-width:760px){.velas ol{grid-template-columns:repeat(5,1fr)}.lugares{display:grid;grid-template-columns:1fr 1fr;gap:32px}}
+@media(min-width:760px) and (min-aspect-ratio:1/1){.texto h1{font-size:clamp(120px,14vw,220px)}}
+</style>
+</head>
+<body>
+<header class="porta">
+  <div id="escena"><img src="img/mariposas-2.webp" alt="Aro dorado rodeado de mariposas violetas y ámbar sobre una caja de regalo abierta"><video src="img/mariposas.mp4" poster="img/mariposas-1.webp" muted playsinline preload="auto" aria-hidden="true"></video></div>
+  <div class="texto"><h1 id="titulo" tabindex="-1">Camila</h1><p>Mis XV años<br>Sábado 21 de agosto<br>de 2027</p></div>
+  <button id="abrir"><span><b>Llegó algo para ti</b>Toca la caja para abrirla</span></button>
+</header>
+<main>
+<section class="para"><div class="in">
+  <p>Esta invitación es para</p><p class="q" id="para">Familia Ruiz Ortega</p><p id="pases"></p>
+  <p class="msg">De chiquita guardaba orugas en un frasco para verlas cambiar. Ahora me toca a mí, y quiero que lo veas de cerca.</p>
+  <div id="cuenta" aria-label="Tiempo que falta"></div>
+</div></section>
+<section class="velas"><div class="in">
+  <h2>Mis quince velas</h2><p>Esa noche voy a encender una por cada persona que me trajo hasta aquí.</p>
+  <ol><li><i style="--h:0"></i>Mi abuela Lupita</li><li><i style="--h:11"></i>Mi abuelo Ramón</li><li><i style="--h:22"></i>Mamá</li><li><i style="--h:7"></i>Papá</li><li><i style="--h:18"></i>Mi hermana Sofía</li><li><i style="--h:3"></i>Tía Carmen</li><li><i style="--h:14"></i>Tío Beto</li><li><i style="--h:25"></i>Mi madrina Alicia</li><li><i style="--h:10"></i>Mi padrino Óscar</li><li><i style="--h:21"></i>Valentina</li><li><i style="--h:6"></i>Danna</li><li><i style="--h:17"></i>Mis primos de Tepa</li><li><i style="--h:2"></i>La maestra Rosy</li><li><i style="--h:13"></i>Kira, mi perra</li><li><i style="--h:24"></i>La última es para ti</li></ol>
+</div></section>
+<section class="donde"><div class="in">
+  <h2>Dónde y a qué hora</h2>
+  <div class="lugares">
+  <div class="lugar"><p class="hora">5:30 de la tarde</p><h3>Misa</h3><p>Basílica de Zapopan, centro de Zapopan.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Bas%C3%ADlica+de+Zapopan+Jalisco">Ver mapa de la basílica</a></div>
+  <div class="lugar"><p class="hora">7:30 de la noche</p><h3>Fiesta</h3><p>Jardín Monarca, Tesistán. Hay estacionamiento.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tesist%C3%A1n+Zapopan+Jalisco">Ver mapa del jardín</a></div>
+  </div></div></section>
+<section class="prog"><div class="in">
+  <h2>La noche</h2>
+  <ol><li><b>7:30</b>Bienvenida y mesa de dulces</li><li><b>8:15</b>Las quince velas</li><li><b>8:45</b>Vals con mi papá y mi abuelo</li><li><b>9:15</b>Cena</li><li><b>10:15</b>Baile sorpresa</li><li><b>10:30</b>Pista abierta</li></ol>
+  <a class="btn" id="agenda" href="#">Guardar en mi calendario</a>
+</div></section>
+<section class="det"><div class="in">
+  <div><h2>Qué ponerse</h2><p>Formal de jardín. El violeta lo lleva Camila. En agosto llueve: la pista está techada, pero trae paraguas para llegar.</p></div>
+  <div><h2>Regalos</h2><p>Habrá un buzón para sobres junto a la entrada.</p></div>
+</div></section>
+<section class="conf"><div class="in">
+  <h2>¿Vienes?</h2><p>Confirma antes del 30 de julio.</p>
+  <form id="confirma">
+    <div><label class="t" for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" placeholder="Nombre y apellido"></div>
+    <fieldset aria-label="Asistencia"><label><input type="radio" name="va" id="si" checked>Sí voy</label><label><input type="radio" name="va" id="no">No puedo ir</label></fieldset>
+    <div id="cuantos"><span>¿Cuántos van?</span><button type="button" id="menos" aria-label="Quitar una persona">−</button><output id="num"></output><button type="button" id="mas" aria-label="Agregar una persona">+</button></div>
+    <p id="previa" aria-live="polite"></p>
+    <a class="btn" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+  </form>
+</div></section>
+</main>
+<footer><p class="g">Te espero</p><p class="nota">Invitación de muestra. La quinceañera, el jardín y los horarios son inventados. Las imágenes son renders; en la tuya van tus fotos.</p></footer>
+<button id="musica" aria-pressed="false"><i></i><i></i><i></i><span>Poner música</span></button>
+<script>
+window.INV={"inicio":"2027-08-21T17:30:00-06:00","fin":"2027-08-22T01:00:00-06:00","titulo":"XV años de Camila","evento":"los XV años de Camila","negar":"No podré ir a los XV años de Camila. Le mando un abrazo.","lugar":"Basílica de Zapopan, Zapopan, Jalisco","pulso":0.3,"onda":"sine","timbre":[[1,1],[4,0.2],[6.2,0.06]],"acordes":[[52,64,68,71],[47,63,66,71],[49,64,68,73],[45,64,69,73],[52,64,68,71],[54,64,69,73],[47,63,66,71],[47,63,69,71]],"melodia":[83,80,83,87,0,83,85,83,80,85,0,0,83,80,83,88,0,85,87,85,83,78,0,0]};
+</script>
+<script src="base.js"></script>
+</body>
+</html>

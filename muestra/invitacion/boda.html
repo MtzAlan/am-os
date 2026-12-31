@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boda de Mariana y Diego</title>
+<meta name="claude:search" content="Invitación digital de boda, muestra con nombres inventados. Se toca un papel picado doblado, en render 3D, para abrirla; trae fecha, cuenta regresiva, mapas, programa y confirmación por WhatsApp. Rosa bugambilia, blanco y azul agave.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#C2185F">
+<script>document.documentElement.className='cerrada'</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Elsie+Swash+Caps:wght@400;900&display=swap">
+<style>
+:root{--rosa:#C2185F;--hondo:#8E0D43;--blanco:#fff;--agave:#17525A;--claro:#DCEBEA;--flor:#FFB92E;--tinta:#3B0A20;--t:"Elsie Swash Caps",Georgia,serif}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--rosa);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.cerrada{overflow:hidden}
+body{color-scheme:light;font:400 18px/1.5 "Alegreya Sans",system-ui,sans-serif;color:var(--tinta);overflow-x:clip}
+h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(34px,9vw,48px)}h3{font-size:26px}
+a{color:inherit}svg{display:block}
+:focus-visible{outline:3px solid var(--flor);outline-offset:3px}h1:focus{outline:0}
+section,footer{padding:72px 24px}.in{max-width:560px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:4px;background:var(--rosa);color:#fff;font:700 17px/1.2 "Alegreya Sans",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.cl{background:#fff;color:var(--agave)}
+
+.porta{position:relative;height:max(100svh,600px);overflow:hidden;color:#fff;text-align:center;background:var(--rosa)}
+#escena,#escena img,#escena video{position:absolute;inset:0;width:100%;height:100%}#escena img,#escena video{object-fit:cover;object-position:50% 30%}
+#escena video{transition:opacity .35s}.lista #escena video{opacity:0}
+.cerrada #escena img{visibility:hidden}.cerrada.abierta #escena img{visibility:hidden}
+.texto{position:absolute;inset:auto 0 0;padding:0 24px 11svh;transition:opacity .8s 1.5s}
+.cerrada .texto{opacity:0;visibility:hidden}.cerrada.abierta .texto{opacity:1;visibility:visible}
+h1{font-size:clamp(50px,14.5vw,82px);line-height:.95;margin-bottom:14px}
+.texto p{font-size:20px;line-height:1.35;font-weight:500}
+#abrir{position:absolute;inset:0;width:100%;background:none;border:0;color:#fff;cursor:pointer;z-index:3;display:none;align-items:flex-end;justify-content:center;padding:0 24px 19svh;font:500 20px/1.35 "Alegreya Sans",sans-serif;transition:opacity .3s}
+#abrir b{display:block;font:400 36px/1.1 var(--t);margin-bottom:10px}
+.cerrada #abrir{display:flex}.abierta #abrir{opacity:0}
+.foto{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.tonos{display:flex;gap:0;margin-top:22px;height:64px}.tonos i{flex:1}
+
+.para{background:#fff;text-align:center}
+.para .q{font:400 clamp(32px,9vw,46px)/1.08 var(--t);color:var(--rosa);margin:6px 0 10px;overflow-wrap:anywhere}
+.para .msg{max-width:30ch;margin:28px auto 0;font-size:20px}
+#cuenta{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;font:400 32px/1.2 var(--t);color:var(--agave)}
+#cuenta span{display:block;font:400 16px/1.3 "Alegreya Sans",sans-serif}
+#cuenta b{display:block;font:400 clamp(34px,11vw,52px)/1 var(--t);font-variant-numeric:lining-nums tabular-nums}
+
+.donde{background:var(--agave);color:#fff}
+.lugar{margin-top:36px}.lugar p{margin:6px 0 16px}.hora{color:var(--flor);font-weight:700;font-size:20px}
+.prog{background:var(--claro)}
+.prog ol{list-style:none;padding:0;margin-top:32px}
+.prog li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:14px 0;font-size:20px;align-items:baseline}
+.prog li b{font:400 27px/1 var(--t);color:var(--rosa);font-variant-numeric:lining-nums}
+.nota{font-size:16px;color:#6B3A50;margin-top:10px}
+.det{background:var(--flor)}.det div+div{margin-top:40px}.det p{margin-top:10px;font-size:19px}
+.conf{background:var(--rosa);color:#fff}
+form{margin-top:28px;display:grid;gap:22px}
+label.t{display:block;font-weight:700;margin-bottom:6px}
+#nombre{width:100%;height:52px;border:0;border-radius:4px;padding:0 14px;font:400 18px "Alegreya Sans",sans-serif;color:var(--tinta);background:#fff}
+fieldset{border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset label{position:relative;display:grid;place-items:center;min-height:52px;border:2px solid #fff;border-radius:4px;font-weight:700;cursor:pointer;text-align:center;line-height:1.15;padding:6px}
+fieldset input{position:absolute;opacity:0}
+fieldset label:has(:checked){background:#fff;color:var(--rosa)}fieldset label:has(:focus-visible){outline:3px solid var(--flor);outline-offset:3px}
+#cuantos{display:flex;align-items:center;gap:14px}#cuantos[hidden]{display:none}#cuantos span{flex:1;font-weight:700}
+#cuantos button{width:50px;height:50px;border-radius:4px;border:2px solid #fff;background:none;color:#fff;font:700 24px/1 sans-serif;cursor:pointer}#cuantos button:disabled{opacity:.4}
+#num{font:400 34px/1 var(--t);width:44px;text-align:center;font-variant-numeric:lining-nums}
+#previa{background:var(--hondo);padding:14px 16px;border-radius:4px;font-size:17px}
+.conf .btn{background:#fff;color:var(--hondo);width:100%}
+footer{background:var(--hondo);color:#fff;text-align:center;padding:52px 24px 104px}footer .g{font:400 34px/1.1 var(--t);margin-bottom:22px}footer .nota{color:#FFD5E4}
+#musica{position:fixed;right:14px;bottom:14px;z-index:4;width:48px;height:48px;border:0;border-radius:50%;background:var(--tinta);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px}#musica i{width:3px;height:16px;border-radius:2px;background:#fff;transform:scaleY(.3)}#musica[aria-pressed=true] i{animation:son .7s infinite alternate ease-in-out}#musica i:nth-of-type(2){animation-delay:-.3s!important}#musica i:nth-of-type(3){animation-delay:-.5s!important}@keyframes son{to{transform:scaleY(1)}}#musica span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cerrada #musica{display:none}
+@media(min-width:760px) and (min-aspect-ratio:1/1){.porta{display:grid;grid-template-columns:56.25svh 1fr}#escena{position:relative;inset:auto;height:100%}.texto,#abrir{position:relative!important;inset:auto!important;grid-column:2;grid-row:1;width:100%;height:100%;padding:0 40px!important;display:flex;flex-direction:column;align-items:center;justify-content:center}.porta:not(:has(#abrir)) .texto{display:flex}h1{font-size:clamp(80px,9vw,150px)}html:not(.cerrada) #abrir{display:none}}
+@media(min-width:760px){.foto{aspect-ratio:21/9}.lugares{display:grid;grid-template-columns:1fr 1fr;gap:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="porta">
+  <div id="escena"><img src="img/boda-2.webp" alt="Papel picado blanco con dos palomas sobre un muro rosa con bugambilias"><video src="img/boda.mp4" poster="img/boda-1.webp" muted playsinline preload="auto" aria-hidden="true"></video></div>
+  <div class="texto">
+    <h1 id="titulo" tabindex="-1">Mariana y Diego</h1>
+    <p>Nos casamos en Tequila, Jalisco<br>Sábado 16 de octubre de 2027</p>
+  </div>
+  <button id="abrir"><span><b>Tienes una invitación</b>Toca el papel para abrirla</span></button>
+</header>
+
+<main>
+<section class="para"><div class="in">
+  <p>Esta invitación es para</p>
+  <p class="q" id="para">Familia Ruiz Ortega</p>
+  <p id="pases"></p>
+  <p class="msg">Después de nueve años, dos mudanzas y un perro, queremos celebrarlo con la gente que ha estado cerca.</p>
+  <div id="cuenta" aria-label="Tiempo que falta"></div>
+</div></section>
+
+<img class="foto" src="img/agave.webp" alt="Campo de agaves al atardecer" loading="lazy">
+<section class="donde"><div class="in">
+  <h2>Dónde y a qué hora</h2>
+  <div class="lugares">
+  <div class="lugar"><p class="hora">5:00 de la tarde</p><h3>Ceremonia</h3><p>Parroquia de Santiago Apóstol, frente a la plaza principal de Tequila.</p>
+    <a class="btn cl" href="https://www.google.com/maps/search/?api=1&query=Parroquia+Santiago+Ap%C3%B3stol+Tequila+Jalisco">Ver mapa de la parroquia</a></div>
+  <div class="lugar"><p class="hora">7:00 de la noche</p><h3>Fiesta</h3><p>Hacienda El Mezquital, a diez minutos de la parroquia. Hay estacionamiento.</p>
+    <a class="btn cl" href="https://www.google.com/maps/search/?api=1&query=Tequila+Jalisco">Ver mapa de la hacienda</a></div>
+  </div></div>
+</section>
+
+<section class="prog"><div class="in">
+  <h2>El programa</h2>
+  <ol><li><b>5:00</b>Ceremonia religiosa</li><li><b>6:15</b>Callejoneada con mariachi hasta la hacienda</li><li><b>7:00</b>Coctel de bienvenida</li><li><b>8:00</b>Cena</li><li><b>9:30</b>Primer baile</li><li><b>10:00</b>Banda y pista abierta</li><li><b>1:00</b>Torta ahogada para el camino</li></ol>
+  <p style="margin-top:28px"><a class="btn" id="agenda" href="#">Guardar en mi calendario</a></p>
+</div></section>
+
+<img class="foto" src="img/anillos.webp" alt="Dos anillos de oro sobre papel picado" loading="lazy">
+<section class="det"><div class="in">
+  <div><h2>Qué ponerse</h2><p>Formal de jardín. La fiesta es sobre pasto, así que conviene tacón ancho. De noche refresca: lleva algo para cubrirte.</p><p>Estos colores van con la fiesta:</p><div class="tonos" role="img" aria-label="Bugambilia, naranja, azul agave y vino"><i style="background:#C2185F"></i><i style="background:#F07F2E"></i><i style="background:#17525A"></i><i style="background:#5B1130"></i></div></div>
+  <div><h2>Regalos</h2><p>Que vengan ya es suficiente. Si quieren darnos algo, habrá un buzón para sobres en la entrada.</p></div>
+</div></section>
+
+<section class="conf"><div class="in">
+  <h2>¿Nos acompañas?</h2>
+  <p style="margin-top:10px">Confirma antes del 15 de septiembre.</p>
+  <form id="confirma">
+    <div><label class="t" for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" placeholder="Nombre y apellido"></div>
+    <fieldset aria-label="Asistencia"><label><input type="radio" name="va" id="si" checked>Sí voy</label><label><input type="radio" name="va" id="no">No puedo ir</label></fieldset>
+    <div id="cuantos"><span>¿Cuántos van?</span><button type="button" id="menos" aria-label="Quitar una persona">−</button><output id="num"></output><button type="button" id="mas" aria-label="Agregar una persona">+</button></div>
+    <p id="previa" aria-live="polite"></p>
+    <a class="btn" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+  </form>
+</div></section>
+</main>
+<footer><p class="g">Nos vemos en Tequila</p><p class="nota">Invitación de muestra. Los novios, la hacienda y los horarios son inventados. Las imágenes son renders; en la tuya van tus fotos.</p></footer>
+<button id="musica" aria-pressed="false"><i></i><i></i><i></i><span>Poner música</span></button>
+
+<script>
+{
+window.INV={inicio:'2027-10-16T17:00:00-06:00',fin:'2027-10-17T02:00:00-06:00',titulo:'Boda de Mariana y Diego',negar:'No podré acompañarlos en la boda de Mariana y Diego. Les mando un abrazo.',evento:'la boda de Mariana y Diego',lugar:'Parroquia de Santiago Apóstol, Tequila, Jalisco',pulso:.36,onda:'triangle',timbre:[[1,1],[2,.25]],
+ acordes:[[43,55,59,62],[43,55,59,62],[40,55,59,64],[40,55,59,64],[36,55,60,64],[36,55,60,64],[38,54,57,62],[38,54,57,62]],
+ melodia:[74,0,71, 74,0,79, 76,0,71, 76,0,0, 72,74,76, 79,0,76, 74,0,72, 69,0,0, 71,0,74, 79,0,83, 81,0,79, 76,0,0, 84,0,79, 76,0,72, 74,0,78, 79,0,0]};
+}
+</script>
+<script src="base.js"></script>
+</body>
+</html>

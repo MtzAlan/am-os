@@ -1,0 +1,40 @@
+/* Estructura común de las invitaciones sobre, playa, mariposas y disco.
+   Cada página define sus colores y letras en :root y su propio diseño de secciones. */
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--fondo);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.cerrada{overflow:hidden}
+body{color-scheme:light;font:400 18px/1.55 var(--c);color:var(--tinta);overflow-x:clip}
+h1,h2,h3,.q,.g{font-family:var(--t);font-weight:400;text-wrap:balance}
+a{color:inherit}ol,ul{list-style:none;padding:0}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px}h1:focus{outline:0}
+section,footer{padding:76px 24px}.in{max-width:600px;margin:auto}
+.q{overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:var(--r);background:var(--btn);color:var(--btnt);font:600 17px/1.2 var(--c);text-decoration:none;text-align:center}
+.porta{position:relative;height:max(100svh,600px);overflow:hidden;text-align:center;background:var(--fondo)}
+#escena,#escena img,#escena video{position:absolute;inset:0;width:100%;height:100%}#escena img,#escena video{object-fit:cover}
+#escena video{transition:opacity .35s}.lista #escena video{opacity:0}.cerrada #escena img{visibility:hidden}
+.texto{position:absolute;inset:0;padding:0 24px;display:flex;flex-direction:column;align-items:center;transition:opacity .8s 1.4s}
+.cerrada .texto{opacity:0;visibility:hidden}.cerrada.abierta .texto{opacity:1;visibility:visible}
+#abrir{position:absolute;inset:0;width:100%;background:none;border:0;color:inherit;cursor:pointer;z-index:3;display:none;flex-direction:column;align-items:center;padding:0 24px;font:500 19px/1.4 var(--c);transition:opacity .3s}
+#abrir b{display:block;font:400 34px/1.15 var(--t);margin-bottom:8px}
+.cerrada #abrir{display:flex}.abierta #abrir{opacity:0}
+#cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+#cuenta span{display:block;font:400 16px/1.3 var(--c)}#cuenta b{display:block;font:400 clamp(34px,11vw,54px)/1.1 var(--t);font-variant-numeric:lining-nums tabular-nums}
+form{margin-top:28px;display:grid;gap:22px;text-align:left}
+label.t{display:block;font-weight:600;margin-bottom:6px}
+form input:not([type=radio]){width:100%;height:52px;border:0;border-radius:var(--r);padding:0 18px;font:400 18px var(--c);color:var(--tinta);background:#fff}
+fieldset{border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset label{position:relative;display:grid;place-items:center;min-height:52px;border:2px solid currentColor;border-radius:var(--r);font-weight:600;cursor:pointer;text-align:center;line-height:1.15;padding:6px}
+fieldset input{position:absolute;opacity:0}fieldset label:has(:checked){background:var(--sel);color:var(--selt);border-color:var(--sel)}
+fieldset label:has(:focus-visible){outline:3px solid var(--foco);outline-offset:3px}
+#cuantos{display:flex;align-items:center;gap:12px}#cuantos[hidden]{display:none}#cuantos span{flex:1;font-weight:600}
+#cuantos button{width:50px;height:50px;border-radius:var(--r);border:2px solid currentColor;background:none;color:inherit;font:600 24px/1 var(--c);cursor:pointer}#cuantos button:disabled{opacity:.45}
+#num{font:400 32px/1 var(--t);width:44px;text-align:center;font-variant-numeric:lining-nums}
+#previa{background:var(--previa);padding:14px 18px;border-radius:min(var(--r),18px);font-size:17px}
+form .btn{width:100%}
+footer{text-align:center;padding:56px 24px 104px}footer .g{font-size:36px;line-height:1.15;margin-bottom:18px}footer .nota{font-size:16px;max-width:44ch;margin:auto}
+#musica{position:fixed;right:14px;bottom:14px;z-index:4;width:48px;height:48px;border:0;border-radius:50%;background:var(--boton);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
+#musica i{width:3px;height:16px;border-radius:2px;background:#fff;transform:scaleY(.3)}#musica[aria-pressed=true] i{animation:son .7s infinite alternate ease-in-out}#musica i:nth-of-type(2){animation-delay:-.3s!important}#musica i:nth-of-type(3){animation-delay:-.5s!important}@keyframes son{to{transform:scaleY(1)}}
+#musica span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cerrada #musica{display:none}
+@media(min-width:760px) and (min-aspect-ratio:1/1){.porta{display:grid;grid-template-columns:56.25svh 1fr}#escena{position:relative;inset:auto;height:100%}.texto,#abrir{position:relative!important;inset:auto!important;grid-column:2;grid-row:1;height:100%!important;width:100%!important;padding:0 40px!important;justify-content:center!important}html:not(.cerrada) #abrir{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
