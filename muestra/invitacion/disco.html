@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XV años de Ximena</title>
+<meta name="claude:search" content="Invitación digital de XV años estilo noche disco, muestra con nombres inventados. Al tocarla baja una bola de espejos, en render 3D, y se encienden las luces. Violeta eléctrico, rosa y plata.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14002F">
+<script>document.documentElement.className='cerrada'</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Sora:wght@400;700&display=swap">
+<link rel="stylesheet" href="forma.css">
+<style>
+:root{--fondo:#14002F;--tinta:#14002F;--rosa:#FF3D9A;--azul:#4A22E8;--plata:#DAD6EA;--t:Shrikhand,"Cooper Black",serif;--c:Sora,system-ui,sans-serif;--r:12px;--foco:#fff;--btn:#fff;--btnt:#14002F;--sel:#fff;--selt:#3A12C9;--previa:#14002F;--boton:#14002F}
+body{font-size:17px}
+.porta{color:#fff}
+.texto{inset:50svh 0 17svh;justify-content:center}.texto h1{font-size:clamp(56px,18vw,120px);line-height:1;margin-bottom:8px;text-shadow:0 3px 0 #B3126A,0 0 40px rgba(20,0,47,.9)}.texto p{font-weight:700;font-size:17px;text-shadow:0 0 14px #14002F,0 0 4px #14002F}
+#abrir{justify-content:center;padding-top:20svh}#abrir b{font-size:38px}
+h2{font-size:clamp(42px,12vw,64px);line-height:1.02}h3{font:700 21px/1.25 var(--c)}
+.para{background:var(--fondo);color:#fff;padding-top:40px}.para .q{font-size:clamp(38px,11vw,58px);line-height:1.08;margin:6px 0 10px;color:var(--rosa)}.para .msg{margin:26px 0 44px;font-size:19px;max-width:32ch}
+.disco{background:var(--rosa)}.disco .in>p{margin-top:14px}
+.lados{display:grid;gap:36px;margin:34px 0}.lado{background:var(--fondo);color:#fff;border-radius:var(--r);padding:24px 20px}
+.lado h3{font:400 28px/1 var(--t);color:var(--rosa);margin-bottom:12px}
+.lado li{display:grid;grid-template-columns:1fr auto;gap:14px;padding:11px 0}.lado li b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--plata)}
+.donde{background:var(--plata)}.lugar{margin-top:32px}.lugar p{margin:4px 0 16px}.lugar .hora{font-weight:700;color:var(--azul);margin:0}.donde .btn,.disco .btn{background:var(--fondo);color:#fff}
+.det{background:var(--fondo);color:#fff}.det div+div{margin-top:44px}.det h2{color:var(--rosa)}.det p{margin-top:12px}
+.conf{background:var(--azul);color:#fff}.conf h2+p{margin-top:10px}
+footer{background:var(--fondo);color:#fff}
+@media(min-width:760px){.lados,.lugares{grid-template-columns:1fr 1fr}.lugares{display:grid;gap:32px}}
+</style>
+</head>
+<body>
+<header class="porta">
+  <div id="escena"><img src="img/disco-2.webp" alt="Bola de espejos encendida entre cortinas violetas, estrellas y globos metálicos"><video src="img/disco.mp4" poster="img/disco-1.webp" muted playsinline preload="auto" aria-hidden="true"></video></div>
+  <div class="texto"><h1 id="titulo" tabindex="-1">Ximena</h1><p>Mis XV años<br>Sábado 25 de septiembre<br>de 2027</p></div>
+  <button id="abrir"><span><b>Prende la pista</b>Toca la bola de espejos</span></button>
+</header>
+<main>
+<section class="para"><div class="in">
+  <p>Esta invitación es para</p><p class="q" id="para">Familia Ruiz Ortega</p><p id="pases"></p>
+  <p class="msg">Mi papá dice que nadie baila mejor que él. Esa noche lo vamos a comprobar, y necesito testigos.</p>
+  <div id="cuenta" aria-label="Tiempo que falta"></div>
+</div></section>
+<section class="disco"><div class="in">
+  <h2>El disco de la noche</h2><p>Llega para el lado A. El lado B es para los que aguantan.</p>
+  <div class="lados">
+    <div class="lado"><h3>Lado A</h3><ol><li>Entrada con luces<b>8:00</b></li><li>Vals con mi mamá<b>8:30</b></li><li>Papá contra todos<b>8:50</b></li><li>Cena<b>9:15</b></li></ol></div>
+    <div class="lado"><h3>Lado B</h3><ol><li>Coreografía sorpresa<b>10:15</b></li><li>DJ y pista abierta<b>10:30</b></li><li>Esquites y papas<b>12:00</b></li><li>La última y nos vamos<b>1:30</b></li></ol></div>
+  </div>
+  <a class="btn" id="agenda" href="#">Guardar en mi calendario</a>
+</div></section>
+<section class="donde"><div class="in">
+  <h2>Dónde y a qué hora</h2>
+  <div class="lugares">
+  <div class="lugar"><p class="hora">6:30 de la tarde</p><h3>Misa</h3><p>Parroquia de San Pedro Apóstol, centro de Tlaquepaque.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Parroquia+San+Pedro+Ap%C3%B3stol+Tlaquepaque+Jalisco">Ver mapa de la parroquia</a></div>
+  <div class="lugar"><p class="hora">8:00 de la noche</p><h3>Fiesta</h3><p>Salón Espejo, a cinco minutos de la parroquia.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tlaquepaque+Jalisco">Ver mapa del salón</a></div>
+  </div></div></section>
+<section class="det"><div class="in">
+  <div><h2>Algo que brille</h2><p>Lentejuela, plata, un saco metálico, unos aretes. Con una sola cosa que brille ya estás dentro. Trae tenis para el lado B.</p></div>
+  <div><h2>Regalos</h2><p>Habrá un buzón para sobres junto a la cabina de fotos.</p></div>
+</div></section>
+<section class="conf"><div class="in">
+  <h2>¿Bailas?</h2><p>Confirma antes del 4 de septiembre.</p>
+  <form id="confirma">
+    <div><label class="t" for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" placeholder="Nombre y apellido"></div>
+    <fieldset aria-label="Asistencia"><label><input type="radio" name="va" id="si" checked>Sí voy</label><label><input type="radio" name="va" id="no">No puedo ir</label></fieldset>
+    <div id="cuantos"><span>¿Cuántos van?</span><button type="button" id="menos" aria-label="Quitar una persona">−</button><output id="num"></output><button type="button" id="mas" aria-label="Agregar una persona">+</button></div>
+    <div><label class="t" for="cancion">Pide una canción</label><input id="cancion" placeholder="La que te hace levantarte" maxlength="80"></div>
+    <p id="previa" aria-live="polite"></p>
+    <a class="btn" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+  </form>
+</div></section>
+</main>
+<footer><p class="g">Nos vemos en la pista</p><p class="nota">Invitación de muestra. La quinceañera, el salón y los horarios son inventados. Las imágenes son renders; en la tuya van tus fotos.</p></footer>
+<button id="musica" aria-pressed="false"><i></i><i></i><i></i><span>Poner música</span></button>
+<script>
+window.INV={"inicio":"2027-09-25T18:30:00-06:00","fin":"2027-09-26T02:00:00-06:00","titulo":"XV años de Ximena","evento":"los XV años de Ximena","negar":"No podré ir a los XV años de Ximena. Le mando un abrazo.","lugar":"Parroquia de San Pedro Apóstol, Tlaquepaque, Jalisco","compas":4,"pulso":0.235,"onda":"triangle","timbre":[[1,1],[2,0.35],[3,0.1]],"acordes":[[45,69,72,76],[45,69,72,76],[50,69,74,77],[50,69,74,77],[43,67,71,74],[43,67,71,74],[48,67,72,76],[40,68,71,76]],"melodia":[81,0,81,84,0,81,0,79,77,0,77,81,0,77,0,76,74,0,74,79,0,74,0,72,76,0,79,0,83,0,80,0]};
+</script>
+<script src="base.js"></script>
+</body>
+</html>
