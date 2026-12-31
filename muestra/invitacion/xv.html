@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XV años de Regina</title>
+<meta name="claude:search" content="Invitación digital de XV años, muestra con nombres inventados. Al tocarla se abre el vestido rojo de la quinceañera y suena un vals; trae fecha, cuenta regresiva, corte de honor, mapas, programa y confirmación por WhatsApp. Celeste y rojo cereza.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#B9D3F5">
+<script>document.documentElement.className='cerrada'</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gwendolyn:wght@700&family=Mulish:wght@400;600;800&display=swap">
+<style>
+:root{--cielo:#B9D3F5;--rojo:#CF1F3C;--vino:#8D0F2B;--noche:#1D2A63;--rosa:#FFD9DE;--oro:#E9B949;--t:"Gwendolyn","Segoe Script",cursive}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--cielo);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.cerrada{overflow:hidden}
+body{color-scheme:light;font:400 17px/1.55 Mulish,system-ui,sans-serif;color:var(--noche);overflow-x:clip}
+h1,h2{font-family:var(--t);font-weight:700;line-height:1}
+h2{font-size:clamp(50px,14vw,70px)}h3{font-size:20px;line-height:1.25;font-weight:800}
+a{color:inherit}svg{display:block}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}h1:focus{outline:0}
+section,footer{padding:72px 24px}.in{max-width:560px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:25px;background:var(--rojo);color:#fff;font:800 16px/1.2 Mulish,sans-serif;text-decoration:none}
+
+.porta{height:max(100svh,640px);position:relative;overflow:hidden;background:var(--cielo)}
+.vestido{position:absolute;left:50%;top:5svh;height:calc(100% - 5svh);width:calc(max(100svh,640px)*.594);transform:translateX(-50%)}
+.vestido svg{width:100%;height:100%;overflow:visible}
+.capa{transform-box:fill-box;transform-origin:50% 0;transition:transform 1.5s cubic-bezier(.2,1.25,.4,1)}
+.cerrada .capa{transform:scale(.27,.5)}.cerrada.abierta .capa{transform:none}
+.nombre{position:absolute;inset:auto 0 0;padding:0 24px 76px;color:#fff;text-align:center;transition:opacity .7s 1s}
+.cerrada .nombre{opacity:0;visibility:hidden}.cerrada.abierta .nombre{opacity:1;visibility:visible}
+h1{font-size:clamp(112px,34vw,170px);line-height:.8;margin-bottom:44px}
+.nombre p{font-size:18px;font-weight:600;line-height:1.45}
+#abrir{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer;color:var(--noche);z-index:3;display:none;align-items:flex-end;justify-content:center;padding:0 24px 5svh;font:600 17px/1.4 Mulish,sans-serif;transition:opacity .3s}
+#abrir b{display:block;font:700 44px/1 var(--t);margin-bottom:8px}
+.cerrada #abrir{display:flex}.abierta #abrir{opacity:0}
+
+.para{background:var(--vino);color:#fff;text-align:center}
+.para .q{font:700 clamp(48px,14vw,68px)/1 var(--t);margin:6px 0 10px;overflow-wrap:anywhere}
+.para .msg{max-width:32ch;margin:28px auto 0;font-size:19px}
+#cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:44px;font-weight:800}
+#cuenta span{display:block;font-weight:400;font-size:15px}
+#cuenta b{display:block;font:800 clamp(30px,9.5vw,44px)/1.1 Mulish,sans-serif;font-variant-numeric:tabular-nums}
+.gracias{background:var(--rosa);text-align:center}.gracias p{margin-top:18px}.gracias h3+p{margin-top:2px}.gracias h3{margin-top:26px;color:var(--vino)}
+.donde{background:var(--noche);color:#fff}
+.lugar{margin-top:36px}.lugar p{margin:4px 0 16px}.hora{color:var(--oro);font-weight:800}
+.donde .btn{background:var(--cielo);color:var(--noche)}
+.prog{background:var(--cielo)}
+.prog ol{list-style:none;padding:0;margin:30px 0}
+.prog li{display:grid;grid-template-columns:44px 64px 1fr;gap:12px;align-items:center;min-height:64px;font-size:18px;line-height:1.3}
+.prog li b{font-weight:800;color:var(--vino);font-variant-numeric:tabular-nums}
+.prog svg{width:40px;height:40px;fill:none;stroke:var(--rojo);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.det{background:#fff}.det div+div{margin-top:44px}.det h2{color:var(--rojo)}.det p{margin-top:12px}
+.conf{background:var(--rojo);color:#fff}
+form{margin-top:28px;display:grid;gap:22px}
+label.t{display:block;font-weight:800;margin-bottom:6px}
+#nombre{width:100%;height:52px;border:0;border-radius:26px;padding:0 20px;font:400 17px Mulish,sans-serif;color:var(--noche);background:#fff}
+fieldset{border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset label{position:relative;display:grid;place-items:center;min-height:52px;border:2px solid #fff;border-radius:26px;font-weight:800;cursor:pointer;text-align:center;line-height:1.15;padding:6px}
+fieldset input{position:absolute;opacity:0}
+fieldset label:has(:checked){background:#fff;color:var(--rojo)}fieldset label:has(:focus-visible){outline:3px solid var(--oro);outline-offset:3px}
+#cuantos{display:flex;align-items:center;gap:12px}#cuantos[hidden]{display:none}#cuantos span{flex:1;font-weight:800}
+#cuantos button{width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font:800 24px/1 Mulish,sans-serif;cursor:pointer}#cuantos button:disabled{opacity:.45}
+#num{font:800 28px/1 Mulish,sans-serif;width:40px;text-align:center}
+#previa{background:var(--vino);padding:14px 18px;border-radius:18px;font-size:16px}
+.conf .btn{background:#fff;color:var(--vino);width:100%}
+footer{background:var(--vino);color:#fff;text-align:center;padding:52px 24px 104px}footer .g{font:700 50px/1 var(--t);margin-bottom:20px}footer .nota{font-size:15px;color:var(--rosa)}
+#musica{position:fixed;right:16px;bottom:16px;z-index:4;min-height:46px;padding:0 18px;border:0;border-radius:23px;background:var(--noche);color:#fff;font:800 14px Mulish,sans-serif;cursor:pointer}.cerrada #musica{display:none}
+@media(min-width:760px){.lugares{display:grid;grid-template-columns:1fr 1fr;gap:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="porta">
+  <div class="vestido" aria-hidden="true"><svg id="v" viewBox="0 0 500 800" preserveAspectRatio="xMidYMin slice"></svg></div>
+  <div class="nombre"><h1 id="titulo" tabindex="-1">Regina</h1><p>Mis XV años<br>Sábado 12 de junio de 2027<br>Guadalajara</p></div>
+  <button id="abrir"><span><b>Tienes una invitación</b>Toca el vestido para que empiece el vals</span></button>
+</header>
+<main>
+<section class="para"><div class="in">
+  <p>Esta invitación es para</p>
+  <p class="q" id="para">Familia Ruiz Ortega</p>
+  <p id="pases"></p>
+  <p class="msg">Llevo un año ensayando este vals y todavía me equivoco en la última vuelta. Quiero que estés ahí para verlo.</p>
+  <div id="cuenta" aria-label="Tiempo que falta"></div>
+</div></section>
+<section class="gracias"><div class="in">
+  <h2>Con quienes camino</h2>
+  <h3>Mis papás</h3><p>Laura Méndez y Arturo Solís</p>
+  <h3>Mis padrinos</h3><p>Teresa Solís y Raúl Navarro</p>
+  <h3>Mis chambelanes</h3><p>Emiliano, Santiago, Leonardo y mi hermano Mateo</p>
+</div></section>
+<section class="donde"><div class="in">
+  <h2>Dónde y a qué hora</h2>
+  <div class="lugares">
+  <div class="lugar"><p class="hora">6:00 de la tarde</p><h3>Misa de acción de gracias</h3><p>Templo Expiatorio, colonia Americana, Guadalajara.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Templo+Expiatorio+Guadalajara+Jalisco">Ver mapa del templo</a></div>
+  <div class="lugar"><p class="hora">8:00 de la noche</p><h3>Fiesta</h3><p>Salón Las Jacarandas, Zapopan. Hay valet en la entrada.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Zapopan+Jalisco">Ver mapa del salón</a></div>
+  </div>
+</div></section>
+<section class="prog"><div class="in">
+  <h2>La noche</h2>
+  <ol id="noche"></ol>
+  <a class="btn" id="agenda" href="#">Guardar en mi calendario</a>
+</div></section>
+<section class="det"><div class="in">
+  <div><h2>Qué ponerse</h2><p>Formal. Usa el color que quieras menos el rojo, que esa noche es de Regina.</p></div>
+  <div><h2>Regalos</h2><p>Habrá lluvia de sobres. Encontrarás el buzón junto a la mesa de dulces.</p></div>
+</div></section>
+<section class="conf"><div class="in">
+  <h2>¿Vienes?</h2><p style="margin-top:10px">Confirma antes del 20 de mayo.</p>
+  <form id="confirma">
+    <div><label class="t" for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" placeholder="Nombre y apellido"></div>
+    <fieldset aria-label="Asistencia"><label><input type="radio" name="va" id="si" checked>Sí voy</label><label><input type="radio" name="va" id="no">No puedo ir</label></fieldset>
+    <div id="cuantos"><span>¿Cuántos van?</span><button type="button" id="menos" aria-label="Quitar una persona">−</button><output id="num"></output><button type="button" id="mas" aria-label="Agregar una persona">+</button></div>
+    <p id="previa" aria-live="polite"></p>
+    <a class="btn" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+  </form>
+</div></section>
+</main>
+<footer><p class="g">Nos vemos en la pista</p><p class="nota">Invitación de muestra. La quinceañera, el salón y los horarios son inventados.</p></footer>
+<button id="musica" aria-pressed="false"><span>Poner música</span></button>
+<script>
+{
+/* Vestido: capas de tul con orilla ondulada, de abajo hacia arriba */
+const tonos=['#8D0F2B','#A81631','#CF1F3C','#B81935','#D93850','#C41C39','#E25266'];
+const capa=(y,h,a,b,n,c)=>{ // y inicio, h alto, a medio ancho arriba, b medio ancho abajo
+  let p=`M${250-a} ${y}Q250 ${y-10} ${250+a} ${y}Q${250+b*.86} ${y+h*.35} ${250+b} ${y+h}`;const w=2*b/n;
+  const yy=(x)=>y+h+38*(1-((x-250)/b)**2);
+  for(let i=1;i<=n;i++){const x=250+b-i*w;p+=`Q${x+w/2} ${yy(x+w/2)+30} ${x} ${yy(x)}`}
+  const pl=Array.from({length:n-1},(_,i)=>{const x=250-b+(i+1)*w;return `M${x} ${yy(x)}Q${250+(x-250)*.8} ${y+h*.5} ${250+(x-250)*a/b} ${y+4}`}).join('');
+  return `<g class="capa"><path d="${p}Q${250-b*.86} ${y+h*.35} ${250-a} ${y}Z" fill="${c}"/><path d="${pl}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.6"/></g>`};
+const L=[[262,560,40,470,17],[256,450,38,420,15],[252,345,36,350,13],[248,250,34,272,11],[244,168,32,196,9],[240,98,30,126,7],[236,44,28,72,5]];
+const flor=(x,y,s,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}">${[0,72,144,216,288].map(r=>`<ellipse cy="-6" rx="4.4" ry="6" transform="rotate(${r})"/>`).join('')}<circle r="2.6" fill="#E9B949"/></g>`;
+const piel='#C98A64',pelo='#2B1712';
+document.getElementById('v').innerHTML=`${L.map((l,i)=>capa(...l,tonos[i])).join('')}
+<g><path d="M205 132C182 150 166 178 160 206C164 224 184 236 205 243L209 233C194 224 182 214 180 206C186 188 200 172 214 160Z" fill="${piel}"/><path d="M295 132C318 150 334 178 340 206C336 224 316 236 295 243L291 233C306 224 318 214 320 206C314 188 300 172 286 160Z" fill="${piel}"/>
+<path d="M238 92H262V114Q284 119 298 134L288 172H212L202 134Q216 119 238 114Z" fill="${piel}"/>
+<path d="M208 152Q230 166 250 150Q270 166 292 152Q288 196 279 240Q250 252 221 240Q212 196 208 152Z" fill="#CF1F3C"/>
+<path d="M243 172L257 184M257 172L243 184M243 190L257 202M257 190L243 202M243 208L257 220M257 208L243 220" stroke="#FFD9DE" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M193 150Q200 136 214 146Q212 160 198 162Z M307 150Q300 136 286 146Q288 160 302 162Z" fill="#E25266"/>
+<ellipse cx="250" cy="72" rx="24" ry="30" fill="${pelo}"/><circle cx="250" cy="60" r="21" fill="${pelo}"/><path d="M236 52Q250 66 264 52M234 64Q250 78 266 64" stroke="#5A352A" stroke-width="2" fill="none"/>
+<path d="M227 88Q220 104 226 122M273 88Q280 104 274 122" stroke="${pelo}" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g transform="translate(0 14)"><path d="M224 38L229 12L240 27L250 4L260 27L271 12L276 38Q250 28 224 38Z" fill="#E9B949"/><circle cx="250" cy="5" r="3.4" fill="#fff"/><circle cx="229" cy="12" r="2.8" fill="#fff"/><circle cx="271" cy="12" r="2.8" fill="#fff"/></g>
+<path d="M203 233Q218 232 228 244Q219 252 203 243ZM297 233Q282 232 272 244Q281 252 297 243Z" fill="${piel}"/>${flor(231,80,.9)}${flor(269,80,.9)}${flor(250,240,1.5)}${flor(232,238,1.1,'#FFD9DE')}${flor(268,238,1.1,'#FFD9DE')}</g>`;
+const ic={
+ misa:'<path d="M20 4V14M16 8H24M8 36V22L20 14L32 22V36ZM17 36V29a3 3 0 0 1 6 0V36"/>',
+ copa:'<path d="M12 6H28L26 17a6 6 0 0 1-12 0ZM20 23V34M13 34H27"/>',
+ vals:'<path d="M15 31V9L31 6V28"/><circle cx="11" cy="31" r="4"/><circle cx="27" cy="28" r="4"/>',
+ zap:'<path d="M5 13C12 15 17 22 24 25C29 27 35 27 35 32H22L11 24V33H8C8 24 5 20 5 13Z"/>',
+ mun:'<circle cx="20" cy="11" r="6"/><path d="M20 17L31 35H9ZM14 27H26"/>',
+ disco:'<circle cx="20" cy="22" r="13"/><path d="M20 9V3M8 18H32M8 27H32M20 9C13 17 13 27 20 35C27 27 27 17 20 9"/>'};
+document.getElementById('noche').innerHTML=[['misa','6:00','Misa'],['copa','8:00','Recepción y brindis'],['vals','9:00','Vals con chambelanes y con papá'],['zap','9:30','Cambio de zapatillas'],['mun','9:45','Última muñeca'],['disco','10:00','Cena y pista abierta']].map(([i,h,t])=>`<li><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><b>${h}</b>${t}</li>`).join('');
+window.INV={inicio:'2027-06-12T18:00:00-06:00',fin:'2027-06-13T02:00:00-06:00',titulo:'XV años de Regina',evento:'los XV años de Regina',negar:'No podré ir a los XV años de Regina. Le mando un abrazo.',lugar:'Templo Expiatorio, Guadalajara, Jalisco',apertura:1900,pulso:.32,onda:'sine',timbre:[[1,1],[3,.22],[5.4,.07]],
+ acordes:[[53,65,69,72],[53,65,69,72],[50,65,69,74],[50,65,69,74],[55,65,70,74],[55,65,70,74],[48,64,70,72],[48,64,70,72]],
+ melodia:[81,0,84, 89,0,88, 86,0,81, 81,0,0, 82,0,86, 91,0,89, 88,0,84, 84,0,0, 81,0,84, 89,0,93, 91,0,89, 86,0,0, 82,86,89, 94,0,91, 88,91,88, 89,0,0]};
+}
+</script>
+<script src="base.js"></script>
+</body>
+</html>
